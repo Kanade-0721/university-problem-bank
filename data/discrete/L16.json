@@ -1,0 +1,142 @@
+[
+  {
+    "id": "DM16-01",
+    "type": "选择题",
+    "title": "限制联结词",
+    "topics": [
+      "等值演算",
+      "德摩根律"
+    ],
+    "difficulty": "基础",
+    "page": 9,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第3题",
+    "statementZh": "只使用否定与合取，哪一式等值于 $p\\to q$？",
+    "solution": "A。蕴含仅在 $p$ 真而 $q$ 假时为假，故取 $p\\wedge\\neg q$ 的否定。",
+    "options": [
+      "$\\neg(p\\wedge\\neg q)$",
+      "$\\neg(\\neg p\\wedge q)$",
+      "$p\\wedge\\neg q$",
+      "$\\neg(p\\wedge q)$"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "DM16-02",
+    "type": "判断题",
+    "title": "范式是否唯一",
+    "topics": [
+      "析取范式",
+      "主析取范式"
+    ],
+    "difficulty": "基础",
+    "page": 28,
+    "ref": "ln",
+    "origin": "考点拓展",
+    "location": "第1题",
+    "statementZh": "固定变项集合后，一个公式的任意两个析取范式只能相差项的排列顺序。",
+    "solution": "错误。$p$ 和 $(p\\wedge q)\\vee(p\\wedge\\neg q)$ 在变项集合 $\\{p,q\\}$ 上等值，却有不同项数。一般析取范式不要求每项含全部变项。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM16-03",
+    "type": "填空题",
+    "title": "从赋值写极大项",
+    "topics": [
+      "极大项",
+      "二进制编号"
+    ],
+    "difficulty": "基础",
+    "page": 27,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第2题",
+    "statementZh": "按 $p,q,r$ 从高位到低位编号。仅在 $101$ 上为假的极大项是 $M_{\\_\\_}=$ ____。",
+    "solution": "$M_5=\\neg p\\vee q\\vee\\neg r$。要使析取为假，每个文字都必须是假。"
+  },
+  {
+    "id": "DM16-04",
+    "type": "计算题",
+    "title": "从分配律到主范式",
+    "topics": [
+      "主析取范式",
+      "主合取范式"
+    ],
+    "difficulty": "中等",
+    "page": 31,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第1题",
+    "statementZh": "对 $F=(p\\wedge q)\\vee\\neg r$，写出一个合取范式，并按 $p,q,r$ 顺序用编号给出两种主范式。",
+    "solution": "合取范式为 $(p\\vee\\neg r)\\wedge(q\\vee\\neg r)$。$r=0$ 时全真，$r=1$ 时仅 111 为真，故主析取为 $\\bigvee_{i\\in\\{0,2,4,6,7\\}}m_i$，主合取为 $M_1\\wedge M_3\\wedge M_5$。"
+  },
+  {
+    "id": "DM16-05",
+    "type": "计算题",
+    "title": "由成真行求成假行",
+    "topics": [
+      "真值表",
+      "主范式"
+    ],
+    "difficulty": "中等",
+    "page": 47,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第2题",
+    "statementZh": "三变项公式按 $p,q,r$ 排列，仅在 001、010、100 上为真。写出展开的主析取范式、主合取范式的编号及其否定式的极小项编号。",
+    "solution": "主析取为 $(\\neg p\\wedge\\neg q\\wedge r)\\vee(\\neg p\\wedge q\\wedge\\neg r)\\vee(p\\wedge\\neg q\\wedge\\neg r)$。主合取的极大项编号与否定式的极小项编号均为 $0,3,5,6,7$。"
+  },
+  {
+    "id": "DM16-06",
+    "type": "构造题",
+    "title": "全加器的进位条件",
+    "topics": [
+      "全加器",
+      "主析取范式"
+    ],
+    "difficulty": "中等",
+    "page": 43,
+    "ref": "lc",
+    "origin": "考点拓展",
+    "location": "真值表的应用",
+    "statementZh": "输入位 $p,q$ 与低位进位 $r$ 相加。构造进位输出的主析取范式，再写成仅含三项、每项两个文字的析取式。",
+    "solution": "至少两位为 1 时进位，依次对应 011、101、110、111，故为 $m_3\\vee m_5\\vee m_6\\vee m_7$。按哪两位为 1 分组得 $(p\\wedge q)\\vee(p\\wedge r)\\vee(q\\wedge r)$。"
+  },
+  {
+    "id": "DM16-07",
+    "type": "证明题",
+    "title": "删去只含单一极性的子句",
+    "topics": [
+      "合取范式",
+      "可满足性"
+    ],
+    "difficulty": "困难",
+    "page": 23,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第5题",
+    "statementZh": "合取范式 $F$ 中出现文字 $p$，但没有 $\\neg p$。删除所有含 $p$ 的子句得到 $G$，空合取视为真。证明两式同可满足，并说明它们是否一定等值。",
+    "solution": "满足 $F$ 的赋值满足其全部保留子句。反之，把满足 $G$ 的赋值扩充或修改为 $p=1$，保留子句不受影响，删除的子句都变真。两式未必等值，例如 $F=p\\wedge q,G=q$ 在 01 上真值不同。"
+  },
+  {
+    "id": "DM16-08",
+    "type": "计算题",
+    "title": "消去等价和析取",
+    "topics": [
+      "联结词",
+      "等值演算"
+    ],
+    "difficulty": "困难",
+    "page": 24,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第3(1)题",
+    "statementZh": "把 $(p\\leftrightarrow q)\\vee r$ 改写为只含 $\\neg,\\wedge$ 的公式，并在 $r=0$ 时列出使该式为真的 $(p,q)$。",
+    "solution": "令 $T=\\neg(p\\wedge\\neg q)\\wedge\\neg(q\\wedge\\neg p)$，这就是双向蕴含。利用德摩根律可写为 $\\neg(\\neg T\\wedge\\neg r)$，将 $T$ 按上式代入即可。$r=0$ 时仅 $(0,0),(1,1)$ 满足。"
+  }
+]

@@ -1,0 +1,237 @@
+{
+  "cg": {
+    "university": "剑桥大学",
+    "source": "Graph Theory · Sheet 1 (2021)",
+    "sourceUrl": "https://www.dpmms.cam.ac.uk/study/II/Graphs/2020-2021/example-sheets-1.pdf#page=1"
+  },
+  "ch": {
+    "university": "剑桥大学",
+    "source": "Graph Theory · Sheet 2 (2024–25)",
+    "sourceUrl": "https://www.dpmms.cam.ac.uk/study/II/Graphs/2024-2025/GphThySheet2.pdf#page=1"
+  },
+  "sg": {
+    "university": "上海师范大学",
+    "source": "离散数学 2025 · 第12次作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2025w/homework/DM-homework-12-answer.pdf#page=1"
+  },
+  "se": {
+    "university": "上海师范大学",
+    "source": "离散数学 2025 · 第13次作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2025w/homework/DM-homework-13-answer.pdf#page=1"
+  },
+  "st": {
+    "university": "上海师范大学",
+    "source": "离散数学 2024 · 第14周作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2024w/homework/DM-hw13sol.pdf#page=1"
+  },
+  "sa": {
+    "university": "上海师范大学",
+    "source": "离散数学 2023 · 第13周作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2023w/homework/DM-hw11sol.pdf#page=1"
+  },
+  "mp": {
+    "university": "麻省理工学院",
+    "source": "6.042J · 2005 Week 5 Friday",
+    "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/87886f23f8214487510ceddec88016f8_cp5fsol.pdf#page=1"
+  },
+  "ep": {
+    "university": "电子科技大学",
+    "source": "图论习题6 · 自对偶与三角化",
+    "sourceUrl": "https://i.study.uestc.edu.cn/storage/pdfs/2021-12-07/tMJf9vD2y2mfodHHMDRnRDCyEfv33hbODZ9JaXfv.pdf#page=9"
+  },
+  "ec": {
+    "university": "华东师范大学",
+    "source": "ECNU Online Judge · 支配集、覆盖集与独立集（社区资料）",
+    "sourceUrl": "https://acm.ecnu.edu.cn/blog/entry/42/"
+  },
+  "tb": {
+    "university": "天津大学",
+    "source": "应用组合数学 · 排列与组合",
+    "sourceUrl": "https://cic.tju.edu.cn/faculty/hyh/combinators/lecture2.pdf#page=10"
+  },
+  "mc": {
+    "university": "麻省理工学院",
+    "source": "6.042J · 2010 Recitation 16",
+    "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/92126efe49394a8564aa0bf70aea3f37_MIT6_042JF10_rec16_sol.pdf#page=1"
+  },
+  "sc": {
+    "university": "上海师范大学",
+    "source": "组合计数基础 · 非负整数解",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2024w/slides/DMLec12-handout.pdf#page=45"
+  },
+  "tr": {
+    "university": "天津大学",
+    "source": "应用组合数学 · 递推关系",
+    "sourceUrl": "https://cic.tju.edu.cn/faculty/hyh/combinators/lecture4.pdf#page=1"
+  },
+  "me": {
+    "university": "麻省理工学院",
+    "source": "18.310 · Exam 1 练习题",
+    "sourceUrl": "https://ocw.mit.edu/courses/18-310-principles-of-discrete-applied-mathematics-fall-2013/613c051a8fcc487c36dd83e85d32f699_MIT18_310F13_PracExam1.pdf#page=1"
+  },
+  "mg": {
+    "university": "麻省理工学院",
+    "source": "6.042J · §15.2 Counting with Generating Functions",
+    "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=638"
+  },
+  "no": {
+    "university": "南京大学",
+    "source": "离散数学 · 代数系统的运算",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2017/parts/11.pdf#page=12"
+  },
+  "mb": {
+    "university": "明尼苏达州立大学穆尔黑德分校",
+    "source": "Math 476 · Binary Operations",
+    "sourceUrl": "https://web.mnstate.edu/fulghesu/Math476-Worksheet01.pdf#page=4"
+  },
+  "mi": {
+    "university": "明尼苏达州立大学穆尔黑德分校",
+    "source": "Math 476 · Binary Operations",
+    "sourceUrl": "https://web.mnstate.edu/fulghesu/Math476-Worksheet01.pdf#page=5"
+  },
+  "nh": {
+    "university": "南京大学",
+    "source": "离散数学 · 循环群与群同构",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2017/parts/18.pdf#page=3"
+  },
+  "nc": {
+    "university": "南京大学",
+    "source": "离散数学 · 循环群的生成元",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2017/parts/18.pdf#page=11"
+  },
+  "ca": {
+    "university": "剑桥大学",
+    "source": "Groups · Sheet 2 (2014)",
+    "sourceUrl": "https://www.dpmms.cam.ac.uk/study/IA/Groups/2014-2015/GroupsSheet2-2014.pdf#page=1"
+  },
+  "cb": {
+    "university": "剑桥大学",
+    "source": "Groups, Rings and Modules · Sheet 1 (2023)",
+    "sourceUrl": "https://www.dpmms.cam.ac.uk/study/IB/GroupsRings%2BModules/2022-2023/Example%20sheet%201.pdf#page=1"
+  },
+  "sr": {
+    "university": "圣迭戈州立大学",
+    "source": "Groups, Rings, Fields · 环的直积",
+    "sourceUrl": "https://mosullivan.sdsu.edu/Teaching/GroupsRingsFields24f/GroupsRingsFields-Ch4.pdf#page=12"
+  },
+  "np": {
+    "university": "南京大学",
+    "source": "组合数学 · Pólya 计数",
+    "sourceUrl": "https://tcs.nju.edu.cn/slides/comb2023/Polya.pdf#page=26"
+  },
+  "nb": {
+    "university": "南京大学",
+    "source": "离散数学 · 布尔代数与格",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2017/parts/11.pdf#page=55"
+  },
+  "ul": {
+    "university": "康涅狄格大学",
+    "source": "Solomon · 格与布尔代数基础练习",
+    "sourceUrl": "https://www2.math.uconn.edu/~solomon/notes/pinotes.pdf#page=2"
+  },
+  "lc": {
+    "university": "剑桥大学",
+    "source": "Discrete Mathematics I · Sheet 1",
+    "sourceUrl": "https://www.cl.cam.ac.uk/teaching/0809/DiscMathI/notes.pdf#page=59"
+  },
+  "ls": {
+    "university": "上海师范大学",
+    "source": "离散数学 2025 · 第1次作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2025w/homework/DM-homework-1-noblank.pdf#page=1"
+  },
+  "ln": {
+    "university": "上海师范大学",
+    "source": "离散数学 2024 · 第3周作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2024w/homework/DM-hw3-noblank.pdf#page=1"
+  },
+  "lo": {
+    "university": "牛津大学",
+    "source": "More Exercises · §6 Natural Deduction",
+    "sourceUrl": "https://users.ox.ac.uk/~logicman/exercises/exercises_peter.pdf#page=45"
+  },
+  "lf": {
+    "university": "剑桥大学",
+    "source": "Discrete Mathematics I · Sheet 2",
+    "sourceUrl": "https://www.cl.cam.ac.uk/teaching/1112/DiscMathI/exercises.pdf#page=3"
+  },
+  "lq": {
+    "university": "上海师范大学",
+    "source": "离散数学 2023 · 第6周作业",
+    "sourceUrl": "https://basics.sjtu.edu.cn/~yangqizhe/pdf/dm2023w/homework/DM-hw5.pdf#page=1"
+  },
+  "uc": {
+    "university": "芝加哥大学",
+    "source": "CMSC 28000 · Homework 4",
+    "sourceUrl": "https://klasses.cs.uchicago.edu/archive/2013/fall/28000-1/homeworks/hw4.pdf#page=1"
+  },
+  "ng": {
+    "university": "南京大学",
+    "source": "编译原理 · 语法分析",
+    "sourceUrl": "https://cs.nju.edu.cn/tiantan/courses/compiler-2025/lectures/4-syntax.pdf#page=20"
+  },
+  "om": {
+    "university": "奥克兰大学（美国）",
+    "source": "ECE 2700 · Homework 4 (2024)",
+    "sourceUrl": "https://www.secs.oakland.edu/~llamocca/Courses/ECE2700/F24/Solutions%20-%20Homework%204.pdf#page=3"
+  },
+  "tm": {
+    "university": "清华大学出版社",
+    "source": "《数字逻辑与数字系统设计》· 例5-2",
+    "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095499-01.pdf#page=6"
+  },
+  "pu": {
+    "university": "普渡大学",
+    "source": "ECE 468 · Exam 1 (2014)",
+    "sourceUrl": "https://engineering.purdue.edu/~milind/ece468/2014fall/exam-1-sol.pdf#page=3"
+  },
+  "ud": {
+    "university": "加州大学圣迭戈分校",
+    "source": "CSE 105 · Homework 1 (2008)",
+    "sourceUrl": "https://cseweb.ucsd.edu/classes/wi08/cse105/HW1sol/hw1s.pdf#page=1"
+  },
+  "td": {
+    "university": "清华大学",
+    "source": "正则表达式 · 子集构造法",
+    "sourceUrl": "https://hep.tsinghua.edu.cn/~orv/teaching/physics-data/pa.pdf#page=16"
+  },
+  "n5": {
+    "university": "南京大学",
+    "source": "离散数学图论作业 3 · 图的连通性",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2019/parts/GraphPS3.pdf#page=1"
+  },
+  "n6": {
+    "university": "南京大学",
+    "source": "离散数学图论作业 4 · 欧拉图",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2019/parts/GraphPS4.pdf#page=1"
+  },
+  "n9": {
+    "university": "南京大学",
+    "source": "离散数学图论作业 7 · 二部图匹配",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2019/parts/GraphPS7.pdf#page=1"
+  },
+  "c8": {
+    "university": "剑桥大学",
+    "source": "Graph Theory · Examples 3 (2018)",
+    "sourceUrl": "https://www.dpmms.cam.ac.uk/study/II/Graphs/2018-2019/18sheet3.pdf#page=1"
+  },
+  "n14": {
+    "university": "南京大学",
+    "source": "离散数学 · 布尔代数与格",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2017/parts/11.pdf#page=47"
+  },
+  "n15": {
+    "university": "南京大学",
+    "source": "离散数学 · Problem Set 1",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2019/parts/h1.pdf#page=1"
+  },
+  "n18": {
+    "university": "南京大学",
+    "source": "离散数学 · Problem Set 3",
+    "sourceUrl": "https://cs.nju.edu.cn/shiyh/DM2019/parts/h3.pdf#page=2"
+  },
+  "co": {
+    "university": "哥伦比亚大学",
+    "source": "CSEE W3827 · Homework 3",
+    "sourceUrl": "https://www.cs.columbia.edu/~martha/courses/3827/sp16/hw3.pdf#page=1"
+  }
+}

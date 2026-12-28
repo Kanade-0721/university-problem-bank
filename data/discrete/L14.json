@@ -1,0 +1,143 @@
+[
+  {
+    "id": "DM14-01",
+    "type": "选择题",
+    "title": "正因子格中的并",
+    "topics": [
+      "因子格",
+      "上确界"
+    ],
+    "difficulty": "基础",
+    "page": 5,
+    "ref": "ul",
+    "origin": "考点拓展",
+    "location": "上确界与下确界",
+    "statementZh": "在 60 的正因子按整除排序形成的格中，12 和 10 的并是多少？",
+    "solution": "D。并为最小公倍数，交为最大公因数。$\\mathrm{lcm}(12,10)=60$。",
+    "options": [
+      "2",
+      "20",
+      "30",
+      "60"
+    ],
+    "correct": 3
+  },
+  {
+    "id": "DM14-02",
+    "type": "判断题",
+    "title": "补元是否总是唯一",
+    "topics": [
+      "有补格",
+      "分配格"
+    ],
+    "difficulty": "中等",
+    "page": 27,
+    "ref": "ul",
+    "origin": "考点拓展",
+    "location": "补元的定义",
+    "statementZh": "在任一有界格中，同一元素如果有补元，它的补元就唯一。",
+    "solution": "错误。在五元钻石格 $M_3$ 中，三个中间元素互不可比，任意两个的交为底、并为顶。因此每个中间元素都有两个补元。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM14-03",
+    "type": "填空题",
+    "title": "从原子数恢复规模",
+    "topics": [
+      "原子",
+      "布尔代数"
+    ],
+    "difficulty": "基础",
+    "page": 36,
+    "ref": "nb",
+    "origin": "考点拓展",
+    "location": "布尔代数结构",
+    "statementZh": "有限布尔代数恰有 5 个原子。元素总数为 ____，其中恰为两个不同原子之并的元素有 ____ 个。",
+    "solution": "32 和 10。每个元素唯一对应一个原子子集，故分别为 $2^5$ 和 $\\binom52$。"
+  },
+  {
+    "id": "DM14-04",
+    "type": "计算题",
+    "title": "逐一求因子格的补元",
+    "topics": [
+      "补元",
+      "因子格"
+    ],
+    "difficulty": "中等",
+    "page": 27,
+    "ref": "ul",
+    "origin": "考点拓展",
+    "location": "补元条件",
+    "statementZh": "列出 12 的正因子格中所有有补元的元素及其补元。该格是否为布尔代数？",
+    "solution": "要使最大公因数为 1、最小公倍数为 12，质因数幂 4 和 3 必须整块分配。互补对是 $(1,12),(3,4)$。2 与 6 均无补元，故不是布尔代数。"
+  },
+  {
+    "id": "DM14-05",
+    "type": "计算题",
+    "title": "化简布尔表达式",
+    "topics": [
+      "德摩根律",
+      "吸收律"
+    ],
+    "difficulty": "中等",
+    "page": 32,
+    "ref": "nb",
+    "origin": "考点拓展",
+    "location": "德摩根律",
+    "statementZh": "在布尔代数中化简 $(x\\wedge y)\\vee(x\\wedge\\neg y)\\vee(\\neg x\\wedge z)$，再写出其补元。",
+    "solution": "前两项合并为 $x$。其余化为 $(x\\vee\\neg x)\\wedge(x\\vee z)=x\\vee z$，补元是 $\\neg x\\wedge\\neg z$。"
+  },
+  {
+    "id": "DM14-06",
+    "type": "证明题",
+    "title": "由偏序定义推吸收律",
+    "topics": [
+      "吸收律",
+      "偏序"
+    ],
+    "difficulty": "中等",
+    "page": 11,
+    "ref": "ul",
+    "origin": "习题改编",
+    "location": "格的代数律练习",
+    "statementZh": "仅用上下确界定义证明 $x\\wedge(x\\vee y)=x$ 和 $x\\vee(x\\wedge y)=x$，说明是否依赖分配律。",
+    "solution": "因为 $x\\le x\\vee y$，$x$ 本身是两者的下界且任何下界不大于 $x$，故交为 $x$。又 $x\\wedge y\\le x$，同理最小上界为 $x$。均无需分配律。"
+  },
+  {
+    "id": "DM14-07",
+    "type": "证明题",
+    "title": "分配律如何限制补元",
+    "topics": [
+      "补元",
+      "分配格"
+    ],
+    "difficulty": "困难",
+    "page": 29,
+    "ref": "nb",
+    "origin": "考点拓展",
+    "location": "补元唯一性",
+    "statementZh": "在有界分配格中，若 $b,c$ 都是 $a$ 的补元，证明 $b=c$。进一步证明若 $x\\le y$ 且都有补元，则 $y'\\le x'$。",
+    "solution": "$b=b\\wedge(a\\vee c)=(b\\wedge a)\\vee(b\\wedge c)=b\\wedge c$，交换 $b,c$ 得 $c=b\\wedge c$。又 $y'\\wedge x\\le y'\\wedge y=0$，故 $y'=y'\\wedge(x\\vee x')=y'\\wedge x'\\le x'$。"
+  },
+  {
+    "id": "DM14-08",
+    "type": "证明题",
+    "title": "从代数格恢复偏序",
+    "topics": [
+      "格",
+      "偏序",
+      "吸收律"
+    ],
+    "difficulty": "困难",
+    "page": 15,
+    "ref": "n14",
+    "origin": "习题改编",
+    "location": "第47页作业",
+    "statementZh": "设交、并满足格的交换律、结合律、幂等律和吸收律。令 $x\\preceq y$ 当且仅当 $x\\wedge y=x$。证明这是偏序，并证明 $x\\wedge y$ 为两者的最大下界。",
+    "solution": "幂等律给自反性，交换律给反对称性。若 $x\\preceq y\\preceq z$，则 $x\\wedge z=(x\\wedge y)\\wedge z=x\\wedge(y\\wedge z)=x$，故传递。由交换、结合和幂等律，$x\\wedge y$ 与任一因子取交仍等于自身。若 $u$ 为公共下界，$u\\wedge(x\\wedge y)=(u\\wedge x)\\wedge y=u$，所以它是最大下界。"
+  }
+]

@@ -1,0 +1,72 @@
+:root {
+  --bg-paper: #f7f6f2;
+  --bg-card: #ffffff;
+  --ink-primary: #1a202c;
+  --ink-secondary: #4a5568;
+  --accent: #1e40af;
+  --accent-soft: #eff6ff;
+  --border-subtle: #e2e8f0;
+}
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+.academic-prose {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Georgia", "Times New Roman", serif;
+  line-height: 1.9;
+  font-size: 1.02rem;
+  color: #1f2937;
+  letter-spacing: 0.01em;
+}
+.academic-prose-en {
+  font-family: "Georgia", "Times New Roman", "Cambria", serif;
+  line-height: 1.78;
+  font-size: 0.96rem;
+  color: #334155;
+}
+.academic-prose p, .academic-prose-en p {
+  margin-bottom: 0.75rem;
+}
+.academic-prose p:last-child, .academic-prose-en p:last-child {
+  margin-bottom: 0;
+}
+/* Standard academic TeX / Computer Modern sizing via KaTeX */
+.katex {
+  font-size: 1.07em;
+  font-family: KaTeX_Main, "Computer Modern Serif", "Latin Modern Roman", "Times New Roman", serif;
+}
+.katex-display {
+  margin: 0.85em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0.25rem;
+}
+.katex-display > .katex {
+  font-size: 1.12em;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #ffffff !important; }
+  .print-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+}
+  
+.academic-prose, .academic-prose-en { overflow-wrap: anywhere; overflow-x: auto; }
+.choice { display:flex; text-align:left; gap:.65rem; align-items:baseline; padding:.45rem .8rem; border:1px solid #cbd5e1; border-radius:.6rem; background:white; font-size:.96rem; }
+.choice:hover { border-color:#3b82f6; }
+.choice[aria-pressed=true] { background:#fff1f2; border-color:#fb7185; }
+.choice[aria-pressed=true][data-right=true] { background:#ecfdf5; border-color:#34d399; }
+@media print {
+  .choice { background:white!important; border-color:#cbd5e1!important; }
+}

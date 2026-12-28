@@ -1,0 +1,142 @@
+[
+  {
+    "id": "DM20-01",
+    "type": "选择题",
+    "title": "识别右线性产生式",
+    "topics": [
+      "文法类型",
+      "右线性文法"
+    ],
+    "difficulty": "基础",
+    "page": 19,
+    "ref": "uc",
+    "origin": "习题改编",
+    "location": "0.4",
+    "statementZh": "$S,A,B$ 是非终结符，$a,b$ 是终结符。哪条产生式满足右线性文法要求？",
+    "solution": "B。右部至多含一个非终结符，若有则必须位于最右端。",
+    "options": [
+      "$S\\to Aa$",
+      "$S\\to aB$",
+      "$S\\to aAb$",
+      "$S\\to AB$"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM20-02",
+    "type": "判断题",
+    "title": "推导顺序与二义性",
+    "topics": [
+      "派生树",
+      "二义性"
+    ],
+    "difficulty": "中等",
+    "page": 23,
+    "ref": "ng",
+    "origin": "考点拓展",
+    "location": "语法树与二义性",
+    "statementZh": "同一终结串存在两条不同的推导序列，就足以断定上下文无关文法有二义性。",
+    "solution": "错误。$S\\to AB,A\\to a,B\\to b$ 中先展开 $A$ 或 $B$ 有两条推导，但 $ab$ 的派生树唯一。应比较不同的树或不同的最左推导。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM20-03",
+    "type": "填空题",
+    "title": "数产生式的使用次数",
+    "topics": [
+      "派生",
+      "递归"
+    ],
+    "difficulty": "基础",
+    "page": 12,
+    "ref": "uc",
+    "origin": "考点拓展",
+    "location": "文法构造",
+    "statementZh": "文法 $S\\to aSb\\mid ab$ 从 $S$ 推导 $aaaabbbb$，共应用产生式 ____ 次。",
+    "solution": "4 次。递归产生式使用 3 次，最后用 $S\\to ab$ 收尾。"
+  },
+  {
+    "id": "DM20-04",
+    "type": "计算题",
+    "title": "二义表达式的不同取值",
+    "topics": [
+      "派生树",
+      "二义性"
+    ],
+    "difficulty": "中等",
+    "page": 25,
+    "ref": "ng",
+    "origin": "考点拓展",
+    "location": "表达式语法树",
+    "statementZh": "文法 $E\\to E+E\\mid E\\times E\\mid 2\\mid 3\\mid 4$ 中，串 $2+3\\times4$ 有几棵派生树？按各树计算数值。",
+    "solution": "根运算符只能是加或乘。$2+(3\\times4)=14$，$(2+3)\\times4=20$，每个子表达式的剩余结构唯一，共两棵。"
+  },
+  {
+    "id": "DM20-05",
+    "type": "构造题",
+    "title": "用 BNF 定义列表",
+    "topics": [
+      "BNF",
+      "递归"
+    ],
+    "difficulty": "中等",
+    "page": 27,
+    "ref": "ng",
+    "origin": "考点拓展",
+    "location": "语法的递归表示",
+    "statementZh": "用巴科斯–诺尔范式描述以逗号隔开的非空名字列表。名字仅允许 a、b，不能以逗号结尾。给出生成 a,b,a 的结构。",
+    "solution": "可写为 $\\langle L\\rangle::=\\langle N\\rangle\\mid\\langle N\\rangle\\,\\text{,}\\,\\langle L\\rangle$，$\\langle N\\rangle::=a\\mid b$。连续两次使用列表递归分支，末次使用单名分支，三个名字依次选 a、b、a。"
+  },
+  {
+    "id": "DM20-06",
+    "type": "构造题",
+    "title": "计数不相等的语言",
+    "topics": [
+      "上下文无关文法",
+      "构造"
+    ],
+    "difficulty": "困难",
+    "page": 15,
+    "ref": "uc",
+    "origin": "习题改编",
+    "location": "0.1",
+    "statementZh": "为 $\\{a^ib^j:i,j\\ge0,\\ i\\ne j\\}$ 构造上下文无关文法，说明怎样排除两段等长的串。",
+    "solution": "可取 $S\\to aSb\\mid A\\mid B$，$A\\to aA\\mid a$，$B\\to bB\\mid b$。外层配对生成相同数量的 a 和 b，中间必须补至少一个同类字符。反之先配对 $\\min(i,j)$ 次，中间补差额即可。"
+  },
+  {
+    "id": "DM20-07",
+    "type": "证明题",
+    "title": "从右线性文法读出语言",
+    "topics": [
+      "语言证明",
+      "右线性文法"
+    ],
+    "difficulty": "困难",
+    "page": 13,
+    "ref": "uc",
+    "origin": "习题改编",
+    "location": "0.4",
+    "statementZh": "文法 $S\\to aS\\mid bA,\\ A\\to bA\\mid a$ 的终结符只有 a、b。证明它生成且仅生成 $a^ib^ja$，其中 $i\\ge0,j\\ge1$。",
+    "solution": "任一终结推导先用若干次 $S\\to aS$，再用一次 $S\\to bA$，此后只能重复 $A\\to bA$ 并以 $A\\to a$ 收尾。反向给定 $i,j$，分别重复两种自递归规则 $i$ 和 $j-1$ 次，中间切换并收尾即可。"
+  },
+  {
+    "id": "DM20-08",
+    "type": "构造题",
+    "title": "两段失衡与自由后缀",
+    "topics": [
+      "文法构造",
+      "语言的并"
+    ],
+    "difficulty": "挑战",
+    "page": 16,
+    "ref": "uc",
+    "origin": "习题改编",
+    "location": "0.1",
+    "statementZh": "构造上下文无关文法生成所有 $a^ib^jc^k$，其中 $i,j,k\\ge0$，且 $i\\ne j$ 或 $j\\ne k$。注意“或”允许两者同时成立。",
+    "solution": "取 $S\\to XC\\mid AY$，$A\\to aA\\mid\\varepsilon$，$C\\to cC\\mid\\varepsilon$。再令 $X\\to aXb\\mid aA\\mid bB$，$Y\\to bYc\\mid bB\\mid cC$，$B\\to bB\\mid\\varepsilon$。$X$ 外层配对、中间补至少一个 a 或 b，恰对应 $i\\ne j$。$Y$ 同理处理 $j\\ne k$。两分支分别补任意后缀或前缀，取并即所求。"
+  }
+]

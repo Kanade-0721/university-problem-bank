@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多课程高校经典题库系统 · University Problem Bank</title>
+  <!-- ASSETS -->
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-blue-800 text-white flex items-center justify-center font-serif font-bold text-lg shrink-0 shadow-sm">
+          &int;
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">高校经典题库系统</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
+              离线版
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">多课程可扩展 · 学术级 LaTeX/TeX 公式排版 · 高校资料溯源</p>
+        </div>
+      </div>
+
+      <!-- Course Switcher & Primary Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center bg-slate-100 rounded-lg px-2.5 py-1.5 border border-slate-200">
+          <span class="text-xs font-medium text-slate-500 mr-2 whitespace-nowrap">当前课程</span>
+          <select id="courseSelect" class="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[180px] sm:max-w-[230px]"></select>
+        </div>
+
+        <button id="btnNewCourse" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+          <i data-lucide="folder-plus" class="w-4 h-4 text-blue-700"></i>
+          <span>新建课程</span>
+        </button>
+
+        <button id="btnNewQuestion" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-blue-800 text-white hover:bg-blue-900 transition shadow-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>录入新题</span>
+        </button>
+
+        <button id="btnImportExport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+          <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
+          <span class="hidden sm:inline">导入/导出</span>
+        </button>
+
+        <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+          <button id="btnModeBrowse" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition">题库浏览</button>
+          <button id="btnModePractice" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition">专注刷题</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+    <!-- Left Sidebar (Filters & Course Units) -->
+    <aside id="sidebarPanel" class="no-print w-full lg:w-72 shrink-0 space-y-4">
+      <!-- Mobile Filter Toggle -->
+      <button id="btnToggleFilters" type="button" class="lg:hidden w-full flex items-center justify-between px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 shadow-sm">
+        <span class="flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-700"></i> 课程单元与条件筛选</span>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </button>
+
+      <div id="filterDrawer" class="hidden lg:block space-y-4">
+        <!-- Course Info Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div id="courseCodeBadge" class="text-[11px] font-mono uppercase tracking-wider text-blue-700 font-semibold"></div>
+              <h2 id="courseNameHeading" class="text-base font-bold text-slate-900 mt-0.5"></h2>
+            </div>
+            <button id="btnEditUnits" type="button" title="管理当前课程单元" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-700 hover:bg-blue-50 transition">
+              <i data-lucide="settings-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="courseDescText" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Study Status Filter -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">练习状态</h3>
+          <div id="statusFilterGroup" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <div id="typePanel" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-xs font-bold text-slate-500 mb-2.5">题型</h3>
+          <div id="typeFilterGroup" class="grid grid-cols-2 gap-1.5"></div>
+          <select id="originSelect" aria-label="题目来源类型" class="w-full mt-3 text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2"></select>
+        </div>
+        <!-- Difficulty Filter -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">难度分级</h3>
+          <div id="difficultyFilterGroup" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- University Filter -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">参考来源</h3>
+          <select id="universitySelect" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+        </div>
+
+        <!-- Dynamic Course Units -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">课程单元 / 章节</h3>
+            <span id="unitCountLabel" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div id="unitListContainer" class="space-y-1 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Topic Tags -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">高频考点标签</h3>
+            <button id="btnClearTopic" type="button" class="text-[11px] text-blue-700 hover:underline hidden">清除</button>
+          </div>
+          <div id="topicTagCloud" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto custom-scroll"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 space-y-4">
+      <!-- KPI Dashboard -->
+      <section class="no-print grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-xs text-slate-500">当前课程总题数</div>
+          <div id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-xs text-slate-500">已掌握</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiMastered" class="text-2xl font-bold text-emerald-700">0</span>
+            <span id="kpiMasteredPct" class="text-xs text-slate-400">0%</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-xs text-slate-500">待复习 / 收藏</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiReview" class="text-2xl font-bold text-amber-600">0</span>
+            <span id="kpiBookmarked" class="text-xs text-slate-400">收藏 0</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-xs text-slate-500">单元覆盖率</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiUnitCoverage" class="text-2xl font-bold text-blue-800">0/0</span>
+            <span class="text-xs text-slate-400">单元</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BROWSE VIEW -->
+      <div id="browseView" class="space-y-4">
+        <!-- Search & Sort Toolbar -->
+        <div class="no-print bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="搜索题干、考点、高校、课程编号或题号..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="sortSelect" class="text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="unit">按课程单元排序</option>
+              <option value="diff_asc">按难度：基础 → 挑战</option>
+              <option value="diff_desc">按难度：挑战 → 基础</option>
+              <option value="university">按高校名称排序</option>
+            </select>
+            <select id="pageSizeSelect" class="text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="15" selected>每页 15 题</option>
+              <option value="30">每页 30 题</option>
+              <option value="all">全部显示</option>
+            </select>
+            <button id="btnResetFilters" type="button" class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              重置筛选
+            </button>
+            <button id="btnPrintList" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>打印当前题单</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary -->
+        <div id="activeFilterBar" class="no-print flex items-center justify-between text-xs text-slate-500 px-1">
+          <span id="resultCountText">共找到 0 道题目</span>
+          <span id="activeFilterSummary" class="text-blue-700 font-medium"></span>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div id="questionList" class="space-y-4"></div>
+        <div id="paginationBar" class="no-print flex flex-wrap items-center justify-between gap-2 pt-2"></div>
+      </div>
+
+      <!-- PRACTICE / EXAM VIEW -->
+      <div id="practiceView" class="hidden space-y-4">
+        <div class="no-print bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="pen-tool" class="w-4 h-4 text-blue-700"></i> 专注刷题 / 随机组卷
+            </span>
+            <select id="practiceCountSelect" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <option value="3">抽选 3 题</option>
+              <option value="5" selected>抽选 5 题</option>
+              <option value="10">抽选 10 题</option>
+              <option value="all">全部当前筛选题</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+              <input id="practiceShuffleChk" type="checkbox" checked class="rounded border-slate-300 text-blue-700 focus:ring-blue-500" />
+              <span>随机打乱顺序</span>
+            </label>
+            <button id="btnGenerateQuiz" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-800 text-white hover:bg-blue-900 transition">
+              生成新练习卷
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200" id="timerDisplay">00:00</div>
+            <button id="btnTimerToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">开始计时</button>
+            <button id="btnTimerReset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">清零</button>
+          </div>
+        </div>
+
+        <div id="practiceStage"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: New Course -->
+  <div id="modalNewCourse" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">新建课程题库</h3>
+        <button type="button" data-close-modal="modalNewCourse" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formNewCourse" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">课程名称 *</label>
+            <input id="ncName" type="text" required placeholder="例如：电动力学 / 离散数学" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">课程编号</label>
+            <input id="ncCode" type="text" placeholder="例如：PHYS-301" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">课程简介</label>
+          <input id="ncDesc" type="text" placeholder="一句话说明该课程的知识范围或参考教材" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">课程单元 / 章节列表（每行一个，格式如“第1章 静电场”）*</label>
+          <textarea id="ncUnits" rows="5" required placeholder="第1章 集合与关系&#10;第2章 数理逻辑&#10;第3章 图论基础" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modalNewCourse" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">取消</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900">创建并切换课程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Manage Course Units -->
+  <div id="modalManageUnits" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">管理当前课程单元</h3>
+        <button type="button" data-close-modal="modalManageUnits" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formManageUnits" class="p-5 space-y-4">
+        <p class="text-xs text-slate-500">每行定义一个单元，格式为 <code class="bg-slate-100 px-1 rounded">单元代码 | 单元名称</code>（或直接写名称）。新增或重命名单元不会丢失已有题目。</p>
+        <textarea id="muUnitsText" rows="10" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="modalManageUnits" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">取消</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900">保存单元结构</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add New Question -->
+  <div id="modalNewQuestion" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <h3 class="text-base font-bold text-slate-900">录入新题至当前课程</h3>
+        <button type="button" data-close-modal="modalNewQuestion" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formNewQuestion" class="p-5 space-y-4 overflow-y-auto custom-scroll">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">题目标题 *</label>
+            <input id="nqTitle" type="text" required placeholder="例如：圆锥摆的小振动频率" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">难度 *</label>
+            <select id="nqDifficulty" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="基础">基础</option>
+              <option value="中等" selected>中等</option>
+              <option value="困难">困难</option>
+              <option value="挑战">挑战</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">所属课程单元 *</label>
+            <select id="nqUnit" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">高校名称 *</label>
+            <input id="nqUniversity" type="text" required placeholder="例如：北京大学 / 麻省理工学院 (MIT)" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">考点标签（逗号分隔）*</label>
+            <input id="nqTopics" type="text" required placeholder="例如：角动量守恒, 有效势, 微振动" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">详细出处 *</label>
+            <input id="nqSource" type="text" required placeholder="例如：MIT 8.012 Fall 2008, Problem Set 5, Q3" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">原始出处链接（可选）</label>
+            <input id="nqSourceUrl" type="url" placeholder="https://..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">完整题干（支持 LaTeX：$行内公式$ 与 $$独立公式$$）*</label>
+          <textarea id="nqStatementZh" rows="5" required placeholder="粘贴完整未删节题干，如：设质量为 $m$ 的质点受有心力 $F(r)=-\frac{k}{r^2}$ 作用..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <label class="block text-xs font-semibold text-slate-700">题型
+          <select id="nqType" class="mt-1 border rounded-lg p-2 text-sm w-full"></select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-700">参考答案与解析（选填）
+          <textarea id="nqSolution" rows="3" class="mt-1 border rounded-lg p-2 text-sm w-full"></textarea>
+        </label>
+        <!-- Live KaTeX Preview -->
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">学术公式实时渲染预览</div>
+          <div id="nqPreview" class="academic-prose text-sm text-slate-700 min-h-[42px]">在此输入题干后自动预览公式排版...</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">外文原题干（可选，支持 LaTeX）</label>
+          <textarea id="nqStatementOrig" rows="3" placeholder="若为外文翻译题，可在此保留原文供对照" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">题目配图 / 受力图截图（可选，支持选择图片文件）</label>
+          <input id="nqImageFile" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 hover:file:bg-slate-100" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modalNewQuestion" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">取消</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900">保存题目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Import / Export JSON -->
+  <div id="modalImportExport" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">题库数据导入 / 导出（支持扩展新课程）</h3>
+        <button type="button" data-close-modal="modalImportExport" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto custom-scroll">
+        <div class="flex flex-wrap gap-2">
+          <button id="btnExportCourseJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-blue-800 text-white hover:bg-blue-900 transition">
+            <i data-lucide="download" class="w-4 h-4"></i> 导出当前课程 JSON
+          </button>
+          <button id="btnExportAllJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition">
+            <i data-lucide="archive" class="w-4 h-4"></i> 导出全部课程备份
+          </button>
+          <button id="btnLoadTemplateJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+            <i data-lucide="file-code" class="w-4 h-4"></i> 填充新课程 JSON 模板
+          </button>
+          <button id="btnResetDefaultData" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition ml-auto">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 恢复初始默认题库
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-700">粘贴课程 JSON（单个课程对象 `{id, name, units, questions}` 或课程数组，支持一键新增课程或覆盖同 ID 课程）</label>
+          <textarea id="importJsonArea" rows="10" placeholder='{"id": "electrodynamics", "name": "电动力学", "code": "PHYS-302", "description": "...", "units": [{"id": "U1", "code": "第1章", "name": "电磁现象的普遍规律"}], "questions": [...]}' class="w-full text-xs font-mono border border-slate-300 rounded-lg p-3 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> 从本地 .json 文件读取
+            <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btnDoImportJson" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition">
+            解析并导入题库
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Figure Lightbox -->
+  <div id="modalLightbox" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-2xl border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <span id="lightboxCaption" class="text-sm font-semibold text-slate-800">题目配图</span>
+        <button type="button" data-close-modal="modalLightbox" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="lightboxBody" class="flex items-center justify-center max-h-[72vh] overflow-auto p-2 bg-slate-50 rounded-xl"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Attach / Paste Figure Screenshot -->
+  <div id="modalAttachFigure" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">附上题目示意图 / 受力图截图</h3>
+        <button type="button" data-close-modal="modalAttachFigure" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <input id="afQuestionId" type="hidden" />
+        <div id="afPasteZone" tabindex="0" class="border-2 border-dashed border-blue-300 bg-blue-50/40 rounded-xl p-5 text-center space-y-2 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+          <div class="text-sm font-semibold text-blue-900">点击此处后按 Ctrl+V 直接粘贴原卷受力图/示意图截图</div>
+          <div class="text-xs text-slate-500">或点击下方按钮从本地选择 PNG / JPG / WebP 图片</div>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer mt-1">
+            <i data-lucide="image-plus" class="w-4 h-4 text-blue-700"></i> 选择图片文件
+            <input id="afFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">图片说明（可选）</label>
+          <input id="afCaption" type="text" placeholder="例如：原卷受力分析与几何示意图" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div id="afPreviewWrap" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-3 text-center">
+          <img id="afPreviewImg" src="" alt="配图预览" class="max-h-52 mx-auto rounded-lg object-contain" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="btnRemoveFigure" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100">清除自定义截图</button>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="modalAttachFigure" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">取消</button>
+            <button id="btnSaveFigure" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900">保存配图</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm shadow-xl transition-all">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- COURSES -->
+  <!-- APP -->
+</body>
+</html>

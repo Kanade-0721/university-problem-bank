@@ -1,0 +1,142 @@
+[
+  {
+    "id": "DM18-01",
+    "type": "选择题",
+    "title": "限定量词的范围",
+    "topics": [
+      "特性谓词",
+      "符号化"
+    ],
+    "difficulty": "基础",
+    "page": 10,
+    "ref": "lf",
+    "origin": "习题改编",
+    "location": "谓词形式化",
+    "statementZh": "论域为所有人，$S(x)$ 表示学生，$R(x)$ 表示读过某书。“并非每个学生都读过该书”是哪一式？",
+    "solution": "B。否定全称命题得到存在反例。反例必须既是学生又没有读过该书。",
+    "options": [
+      "$\\forall x(S(x)\\to\\neg R(x))$",
+      "$\\exists x(S(x)\\wedge\\neg R(x))$",
+      "$\\exists x(S(x)\\to\\neg R(x))$",
+      "$\\neg\\exists x(S(x)\\wedge R(x))$"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM18-02",
+    "type": "判断题",
+    "title": "每人一个与共用一个",
+    "topics": [
+      "量词次序",
+      "二元谓词"
+    ],
+    "difficulty": "基础",
+    "page": 18,
+    "ref": "lf",
+    "origin": "考点拓展",
+    "location": "多重量词",
+    "statementZh": "若 $\\forall x\\exists y\\,R(x,y)$ 为真，则 $\\exists y\\forall x\\,R(x,y)$ 必为真。",
+    "solution": "错误。在 $\\{1,2\\}$ 上令 $R(x,y)$ 表示 $x=y$。每个 $x$ 都有自己的见证，但没有同时等于两数的 $y$。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM18-03",
+    "type": "填空题",
+    "title": "有限域上的全称量词",
+    "topics": [
+      "有限论域",
+      "量词消去"
+    ],
+    "difficulty": "基础",
+    "page": 12,
+    "ref": "lq",
+    "origin": "习题改编",
+    "location": "第1题",
+    "statementZh": "论域为 $\\{a,b,c\\}$。把 $\\forall x(P(x)\\to Q(x))$ 展开成不含量词的公式，结果是 ____。",
+    "solution": "$(P(a)\\to Q(a))\\wedge(P(b)\\to Q(b))\\wedge(P(c)\\to Q(c))$。全称量词要求三个实例同时成立。"
+  },
+  {
+    "id": "DM18-04",
+    "type": "计算题",
+    "title": "逐行逐列找见证",
+    "topics": [
+      "有限论域",
+      "量词次序"
+    ],
+    "difficulty": "中等",
+    "page": 17,
+    "ref": "lq",
+    "origin": "习题改编",
+    "location": "第1题",
+    "statementZh": "在 $\\{1,2,3\\}$ 上，$R$ 的矩阵按行给出为 $110,011,101$，行是 $x$，列是 $y$。求 $\\forall x\\exists yR(x,y)$、$\\exists y\\forall xR(x,y)$ 及 $\\exists x\\forall y\\neg R(x,y)$ 的真值。",
+    "solution": "依次为真、假、假。每一行至少一个 1，没有全 1 列，也没有全 0 行。"
+  },
+  {
+    "id": "DM18-05",
+    "type": "构造题",
+    "title": "把选课关系写成公式",
+    "topics": [
+      "符号化",
+      "特性谓词"
+    ],
+    "difficulty": "中等",
+    "page": 17,
+    "ref": "lf",
+    "origin": "习题改编",
+    "location": "形式化练习",
+    "statementZh": "论域含人和课程。$S,C,E$ 分别表示学生、课程、选修关系。表示“有一门课每个学生都选了，但没有学生选了所有课”。",
+    "solution": "$\\exists y(C(y)\\wedge\\forall x(S(x)\\to E(x,y)))$ 与 $\\neg\\exists x(S(x)\\wedge\\forall y(C(y)\\to E(x,y)))$ 取合取。前一式要求同一个课程见证，后一式排除选齐者。"
+  },
+  {
+    "id": "DM18-06",
+    "type": "证明题",
+    "title": "见证也在论域中",
+    "topics": [
+      "存在量词",
+      "全称量词"
+    ],
+    "difficulty": "中等",
+    "page": 18,
+    "ref": "lo",
+    "origin": "习题改编",
+    "location": "6.2(i)",
+    "statementZh": "用语义说明，若 $\\exists x(P(x)\\wedge\\forall yR(x,y))$ 为真，则存在某个 $z$ 使 $P(z)\\wedge R(z,z)$ 为真。逆向成立吗？",
+    "solution": "取见证 $a$，由 $\\forall yR(a,y)$ 令 $y=a$ 即得结论。逆向不成立，在两元域上令 $P$ 恒真、$R$ 为相等关系，各点只与自己有关。"
+  },
+  {
+    "id": "DM18-07",
+    "type": "证明题",
+    "title": "见证能否分开选",
+    "topics": [
+      "量词分配",
+      "反例"
+    ],
+    "difficulty": "困难",
+    "page": 19,
+    "ref": "lf",
+    "origin": "考点拓展",
+    "location": "谓词表达与真假",
+    "statementZh": "证明 $\\exists x(P(x)\\wedge Q(x))$ 蕴含 $(\\exists xP(x))\\wedge(\\exists xQ(x))$。再求让逆命题失败的最小非空论域大小，并证明最小性。",
+    "solution": "同一见证分别满足两个谓词，正向成立。单元素域中两次存在只能共用同一个元素，逆向也成立。两元素域上让 $P$ 仅在第一点成立、$Q$ 仅在第二点成立，逆向失败。因此最小为 2。"
+  },
+  {
+    "id": "DM18-08",
+    "type": "计算题",
+    "title": "负数上的全称约束",
+    "topics": [
+      "有限论域",
+      "量词消去"
+    ],
+    "difficulty": "中等",
+    "page": 12,
+    "ref": "n18",
+    "origin": "习题改编",
+    "location": "Problem 3(e)",
+    "statementZh": "在 $D=\\{-2,-1,0,1,2\\}$ 上消去 $(\\exists x\\neg P(x))\\wedge\\forall x(x<0\\to P(x))$ 中的量词并化简。五个个体的谓词真值有几种安排使之成立？",
+    "solution": "负数必须都满足 $P$，所以存在的反例只能来自其余三点。等值式为 $P(-2)\\wedge P(-1)\\wedge(\\neg P(0)\\vee\\neg P(1)\\vee\\neg P(2))$。后三位除全真外均可，共 $2^3-1=7$ 种。"
+  }
+]

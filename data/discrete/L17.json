@@ -1,0 +1,142 @@
+[
+  {
+    "id": "DM17-01",
+    "type": "选择题",
+    "title": "从前提选出必然结论",
+    "topics": [
+      "推理有效性",
+      "拒取式"
+    ],
+    "difficulty": "基础",
+    "page": 13,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第6题",
+    "statementZh": "已知 $(p\\wedge q)\\to r,\\neg r,q$。哪一结论必然成立？",
+    "solution": "D。拒取式给出 $\\neg(p\\wedge q)$，与 $q$ 合用推出 $\\neg p$。",
+    "options": [
+      "$p$",
+      "$\\neg q$",
+      "$r$",
+      "$\\neg p$"
+    ],
+    "correct": 3
+  },
+  {
+    "id": "DM17-02",
+    "type": "判断题",
+    "title": "矛盾前提的推理",
+    "topics": [
+      "有效性",
+      "矛盾"
+    ],
+    "difficulty": "基础",
+    "page": 7,
+    "ref": "lc",
+    "origin": "考点拓展",
+    "location": "相容性与有效性",
+    "statementZh": "在经典命题逻辑中，前提集为 $\\{p,\\neg p\\}$、结论为任意 $q$ 的推理有效。",
+    "solution": "正确。不存在所有前提同真而结论为假的赋值，因此符合有效性的定义。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "DM17-03",
+    "type": "填空题",
+    "title": "补齐推理链",
+    "topics": [
+      "假言三段论",
+      "拒取式"
+    ],
+    "difficulty": "基础",
+    "page": 20,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第8题",
+    "statementZh": "由 $p\\to q,q\\to r$ 先用假言三段论得到 ____，再结合 $\\neg r$ 用拒取式得到 ____。",
+    "solution": "$p\\to r$ 和 $\\neg p$。前一步连接两个蕴含，后一步否定后件，推出前件的否定。"
+  },
+  {
+    "id": "DM17-04",
+    "type": "计算题",
+    "title": "枚举无效推理的反例",
+    "topics": [
+      "反例",
+      "真值表"
+    ],
+    "difficulty": "中等",
+    "page": 6,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第7题",
+    "statementZh": "前提为 $p\\to(q\\vee r),\\neg p$，结论为 $\\neg q\\wedge\\neg r$。按 $p,q,r$ 排列列出全部反例赋值。",
+    "solution": "前提同时为真当且仅当 $p=0$。此时结论为假要求 $q,r$ 至少一个为 1，共有 001、010、011 三个反例。"
+  },
+  {
+    "id": "DM17-05",
+    "type": "证明题",
+    "title": "附加前提法",
+    "topics": [
+      "附加前提",
+      "拒取式"
+    ],
+    "difficulty": "中等",
+    "page": 25,
+    "ref": "lo",
+    "origin": "习题改编",
+    "location": "6.1(iii)",
+    "statementZh": "从 $(p\\vee\\neg q)\\to r$ 出发，用附加前提法证明 $\\neg r\\to(q\\wedge\\neg p)$。",
+    "solution": "暂设 $\\neg r$。由拒取式得 $\\neg(p\\vee\\neg q)$，德摩根律给出 $\\neg p\\wedge\\neg\\neg q$。双重否定和合取交换得到 $q\\wedge\\neg p$。解除假设即得结论。"
+  },
+  {
+    "id": "DM17-06",
+    "type": "证明题",
+    "title": "归谬法逼出结论",
+    "topics": [
+      "归谬法",
+      "自然推理"
+    ],
+    "difficulty": "困难",
+    "page": 27,
+    "ref": "lo",
+    "origin": "习题改编",
+    "location": "6.1(ii)",
+    "statementZh": "仅以 $\\neg((p\\to\\neg q)\\vee\\neg r)$ 为前提，用归谬法推出 $p\\wedge q$。",
+    "solution": "假设 $\\neg(p\\wedge q)$，由德摩根律得 $\\neg p\\vee\\neg q$，等值于 $p\\to\\neg q$。加入析取项 $\\neg r$ 就与前提矛盾。故 $\\neg\\neg(p\\wedge q)$，消去双重否定即可。"
+  },
+  {
+    "id": "DM17-07",
+    "type": "证明题",
+    "title": "同一条件下替换结论",
+    "topics": [
+      "自然推理",
+      "双向蕴含"
+    ],
+    "difficulty": "困难",
+    "page": 23,
+    "ref": "lo",
+    "origin": "习题改编",
+    "location": "6.1(i)",
+    "statementZh": "由 $s\\to(p\\leftrightarrow q)$ 证明 $(s\\wedge p)\\leftrightarrow(s\\wedge q)$。分别写出两个方向。",
+    "solution": "假设 $s\\wedge p$，分离出 $s,p$。由 $s$ 和前提推出 $p\\leftrightarrow q$，由 $p$ 得 $q$，合取得 $s\\wedge q$，解除假设。反向从 $s\\wedge q$ 分离出 $s,q$，再由等价式推得 $p$，合取并解除假设。两蕴含合成等价式。"
+  },
+  {
+    "id": "DM17-08",
+    "type": "构造题",
+    "title": "区分后承和逆推",
+    "topics": [
+      "推理有效性",
+      "反例"
+    ],
+    "difficulty": "困难",
+    "page": 9,
+    "ref": "ln",
+    "origin": "习题改编",
+    "location": "第6题",
+    "statementZh": "给定前提 $p\\leftrightarrow q$ 与 $q\\to r$。仅用 $p,r$ 各写一个有效和一个无效的蕴含式结论，并给出证明或反例。",
+    "solution": "有效结论可取 $p\\to r$，由等价式得 $p\\to q$ 再用假言三段论。无效结论取 $r\\to p$，令 $(p,q,r)=(0,0,1)$，前提均真而结论假。"
+  }
+]

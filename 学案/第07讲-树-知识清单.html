@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 讲　树｜知识清单与易错训练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161616;background:#e9ece8;font:16px/1.84 "Times New Roman","SimSun","Songti SC",serif}
+main{max-width:794px;margin:auto}section{position:relative;min-height:1122px;background:#fff;padding:41px 66px 72px;margin:22px auto;box-shadow:0 2px 10px #1a39251b;scroll-margin-top:64px}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between}
+nav{position:sticky;top:0;z-index:2;background:#fdfefd;border-bottom:1px solid #cbd2ca;padding:10px max(14px,calc((100% - 741px)/2));gap:10px;font:14px "Microsoft YaHei",sans-serif}
+nav b{color:#276638}nav a,a{color:#196233;text-underline-offset:3px}nav a{text-decoration:none}
+button,select{font:inherit;background:#fff;border:1px solid #b9c5bb;color:#183820;border-radius:4px;cursor:pointer;padding:6px 9px}button:hover{background:#eef6ea}
+header{font:12px "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#60665c;border-bottom:1px solid #cfcfcf;padding-bottom:5px;margin-bottom:18px}
+header a{color:inherit;text-decoration:none}footer{bottom:27px;left:66px;right:66px;position:absolute;justify-content:center;color:#555;font:13px Georgia}
+h1{text-align:center;color:#78932b;font:700 25px/1.5 "Microsoft YaHei",sans-serif;margin:2px 0 15px}
+h2{font:700 21px/35px "Microsoft YaHei",sans-serif;position:relative;width:196px;height:44px;margin:0 0 19px;background:linear-gradient(transparent 22%,#d5a73c 22%);text-align:center;color:white;isolation:isolate}
+h2 span{display:block;background:#37a344;width:152px;height:38px;margin:auto;border-radius:3px 3px 17px 17px}
+h2:before,h2:after{content:"";position:absolute;top:0;border-bottom:10px solid #547626;z-index:-1}h2:before{left:12px;border-left:10px solid transparent}h2:after{right:12px;border-right:10px solid transparent}
+h3{font:bold 18px/1.65 "SimSun","Songti SC",serif;margin:19px 0 9px 1.6em}h3 span{background:#d9d9d9;padding:1px 2px}
+small{color:#646864;font:13px "Microsoft YaHei",sans-serif}h3 small{margin-left:13px}
+p{margin:5px 0}i{font-family:"Times New Roman","Cambria Math",serif}sub,sup{line-height:0}
+.form{text-align:center;font-size:17px;margin:7px 0}.example{margin-top:12px}.example b,.practice b{font-family:"SimSun","Songti SC",serif}
+figure{margin:10px auto 7px;text-align:center;break-inside:avoid}svg{display:block;width:100%;height:auto;max-height:136px;margin:auto}
+figcaption{font-size:14px;color:#424242;margin-top:4px}
+.pair{display:flex;align-items:center;justify-content:space-evenly;gap:12px}.pair>div{width:47%;min-width:0}
+.pair svg{max-height:128px}
+.matrix{display:inline-grid;grid-template-columns:repeat(4,1.25em);border-left:1.5px solid;border-right:1.5px solid;border-radius:12px;padding:3px 8px;font:18px/1.44 "Cambria Math",serif;vertical-align:middle}
+.error{margin:16px 0 11px;font:700 18px/1.55 "Microsoft YaHei",sans-serif;color:#0070c0}
+.note{background:#ecf2da;padding:2px 8px 6px;font:16px/1.78 "KaiTi","STKaiti","SimSun",serif}
+.note strong{display:block;text-align:center;color:#c00000;font:bold 16px/1.8 "SimSun",serif}
+.note p{margin:1px 0}.practice{margin-top:10px}.work{display:block;background:transparent;width:100%;height:var(--space,105px);border:none;resize:vertical;font:16px/1.8 "KaiTi","STKaiti",serif;padding:6px 8px;color:#133b78}
+.work:focus{outline:1px dashed #9eb795}.work::placeholder{font:13px "Microsoft YaHei",sans-serif;color:#757d78}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0 14px;font:13px "Microsoft YaHei",sans-serif}
+.actions button{color:#25672e;background:#f6faf4;border:1px solid #c4d5be}
+.hint,.check{font:15px/1.65 "KaiTi","SimSun",serif;background:#f0f6ec;padding:9px 13px;margin:7px 0}
+.task{margin:13px 0 5px;break-inside:avoid}.task p{margin:2px 0}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 8px;margin:3px 0 4px 14px}
+.options.two{grid-template-columns:1fr 1fr}.options label{cursor:pointer;display:flex;gap:4px;align-items:baseline}.options label:has(:checked){color:#185f25;background:#e8f3de}
+.options input{margin:0 4px 0 0;accent-color:#2f843b}
+.answer p{margin:7px 0}.answer h4{margin:16px 0 6px;font:bold 17px "Microsoft YaHei",sans-serif;color:#0070c0}
+.link{font:13px "Microsoft YaHei",sans-serif;display:inline-block;text-decoration:none;padding-left:10px}
+#s7 .task{margin:8px 0}#s7 .options{margin-bottom:2px}
+#s8 .task{margin:9px 0}
+@media screen and (max-width:720px){
+section{padding:22px 18px 58px;margin:10px auto;min-height:auto}header{font-size:11px;letter-spacing:0}nav{font-size:13px;padding:9px;gap:6px}nav b{display:none}nav select{max-width:45vw}h1{font-size:22px}h2{font-size:18px}h3{font-size:17px;margin-left:0}h3 small{display:block;margin:4px 0}.options{grid-template-columns:1fr 1fr;margin-left:0}.options.two{grid-template-columns:1fr}.pair svg{max-height:130px}.pair{gap:2px;flex-wrap:wrap}.pair>div{width:100%;margin-bottom:8px}.actions{flex-wrap:wrap}.work{height:90px}}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{width:210mm}section{width:210mm;height:296.8mm;min-height:0;box-shadow:none;break-after:page;margin:0}section:last-child{break-after:auto}nav,.actions,.link,.screen,.hint,.check,.options input{display:none!important}
+a{color:inherit;text-decoration:none}.options label:has(:checked){color:inherit;background:none}.work{resize:none;visibility:hidden}
+}
+@media print{#s7{line-height:1.69}#s7 .task{margin:7px 0}#s3{line-height:1.77}#s8 .work{height:78px}}
+@media screen{.work{border:1px dashed #d7ded5;margin:6px 0;background:#fdfefc;padding:8px}.work:focus{border-color:#77976a}.work.short{height:52px}}
+</style>
+<style>
+.study-ui { display:none }
+@media screen {
+:root{--ink:#152e39;--teal:#087b70;--muted:#5d7280;--wash:#e1f3ee;--line:#dfe8e8;--paper:#f3f7f7;--accent:#b95721;--text:17px;--bar:68px;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{font:15px/1.65 var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.study-ui{display:block}button,select,textarea{font-family:inherit}
+*{scroll-margin-top:calc(var(--bar) + 24px)}
+:focus-visible{outline:3px solid #0fa68f;outline-offset:4px}
+.ico{width:19px;height:19px;display:inline-block;flex:none;vertical-align:middle;margin:0;max-height:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+a{text-decoration:none;color:var(--teal)}a:hover{text-decoration:underline}
+button{border:0;background:none;color:inherit;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:8px 11px;line-height:1.4;transition:background .15s ease}
+button:hover{background:#e7efee}
+.top{background:#fff;border:0;padding:0;position:sticky;top:0;z-index:12;box-shadow:0 1px var(--line);display:block}
+.top .inner,.spread{max-width:1256px;margin:0 auto;padding:0 32px}
+.top .inner,.top .left,.tools,.brand,.settings,.tools a{display:flex;align-items:center}
+.top .inner{height:var(--bar);justify-content:space-between;gap:12px}
+.left,.tools{gap:15px;font:14px var(--sans);color:var(--muted)}
+.brand{font-size:19px;font-weight:730;gap:10px;color:var(--ink);letter-spacing:.4px}
+.brand svg{width:36px;height:36px}
+.brand:hover,.tools a:hover{text-decoration:none}
+.sep{height:20px;width:1px;background:var(--line);margin:0 5px}
+.left .ico{width:14px}.left .current{font-weight:600;color:#344c58}
+.tools a{color:var(--muted);gap:6px;font-weight:500}
+.tools a:hover{color:var(--teal)}
+.settings{gap:1px;background:var(--paper);padding:2px;border-radius:9px;color:#314957}
+.settings button{height:30px;min-width:35px;letter-spacing:.5px;font-weight:600;padding:5px}
+.settings span{min-width:29px;font:13px/1.5 Consolas,monospace;text-align:center;color:var(--muted)}
+.settings button:disabled{opacity:.35;cursor:default}
+button.primary,.actions #score{background:var(--teal);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border:0;border-radius:9px}
+button.primary:hover,.actions #score:hover{background:#045d56}
+.reading{height:2px;position:absolute;bottom:-1px;background:#139487;left:0;width:0}
+#openMenu,#dim,#closeMenu{display:none}
+.spread{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;align-items:start}
+#side{position:sticky;top:calc(var(--bar) + 26px);max-height:calc(100dvh - var(--bar) - 48px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d1dfdc transparent;margin-top:28px;padding:4px 0 8px}
+.side-title{font-weight:600;font-size:14px;display:flex;color:var(--muted);align-items:center;justify-content:space-between;padding:5px 12px 11px}
+.side-title span{display:inline-flex;align-items:center;gap:8px}
+.side-title .ico{width:17px}
+.chapter{margin:3px 0;padding-bottom:4px}
+.chapter>button{font-size:16px;font-weight:650;width:100%;justify-content:flex-start;text-align:left;gap:10px;padding:10px 12px}
+.chapter>button .ico:last-child{margin-left:auto;width:16px;color:var(--muted);transform:rotate(-90deg)}
+.chapter>button[aria-expanded=true] .ico:last-child{transform:none}
+.chapter.active>button,.chapter>button .ico:first-child{color:var(--teal)}
+.chapter.active>button .ico:last-child{color:var(--teal)}
+.subnav{position:relative;padding:2px 0 2px 0}
+.subnav a{font-size:14px;display:flex;align-items:center;gap:10px;padding:9px 9px 9px 21px;border-radius:8px;color:#536a77;line-height:1.55;position:relative;margin:1px 0}
+.subnav a::before{content:"";position:absolute;width:1px;background:#d2dfdf;left:21px;top:0;bottom:0}
+.subnav a:hover{background:#e8efef;text-decoration:none}
+.subnav a[aria-current]{background:#dceeea;color:#056e65;font-weight:600}
+.subnav a[aria-current]::before{background:var(--teal);width:3px;top:9px;bottom:9px;border-radius:5px}
+.subnav a em{font:13px Consolas,monospace;opacity:.78;min-width:22px;margin-left:13px}
+.progress{margin:21px 10px 5px;padding-top:21px;border-top:1px solid #d5e2e0;font-size:13px;color:var(--muted)}
+.progress div{display:flex;justify-content:space-between;align-items:center}
+.progress b{font:600 13px Consolas,monospace;color:var(--teal)}
+.track{height:6px;border-radius:5px;background:#dde7e6;margin:9px 0 11px;overflow:hidden}
+.track span{height:100%;background:var(--teal);border-radius:6px;transition:width .2s}
+.progress small{font:12px var(--sans);display:inline-flex;align-items:center;gap:5px;color:#607780}
+.progress small .ico{width:15px}
+main{max-width:none;width:100%;min-width:0;padding:0 0 50px;margin:28px 0 0;font:var(--text)/1.97 var(--sans);color:#283e49;letter-spacing:.012em}
+section{min-height:0;margin:0;background:white;padding:0 clamp(25px,3.7vw,54px) 30px;border:1px solid var(--line);border-bottom:none;border-top:0;box-shadow:0 6px 18px #203c4603;overflow-wrap:anywhere}
+#s1,#s4,#s7,#s9{padding-top:31px;border-top:1px solid var(--line);border-radius:18px 18px 0 0}
+#s3,#s6,#s8,#s10{border-radius:0 0 18px 18px;border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:28px}
+#s10{margin-bottom:0}
+section header,section footer,h1,#s10 h2{display:none}
+h2{width:auto;height:auto;background:none;text-align:left;color:var(--ink);font:700 27px/1.5 var(--sans);margin:0 0 25px;border-bottom:1px solid var(--line);padding:0 0 22px;display:flex;align-items:center;gap:12px}
+h2:before,h2:after{content:none}h2 span{background:none;display:inline;height:auto;margin:0;width:auto}
+h2 .ico{height:25px;width:25px;color:var(--teal);stroke-width:2.1}
+.source{display:inline-flex;align-items:center;gap:6px;font:13px var(--sans);color:#58717a;margin-left:auto}
+.source .ico{height:16px;width:16px;color:inherit}
+h3,.error{font:700 22px/1.5 var(--sans);margin:0 0 15px;color:var(--ink);display:flex;align-items:center;gap:11px}
+h3 span,.error em{font:600 16px/30px Consolas,monospace;background:var(--wash);color:var(--teal);padding:0 7px;border-radius:7px;flex:none}
+h3 small{margin-left:0;color:var(--teal);font:600 12px/1.7 var(--sans);padding:1px 8px;border-radius:6px;background:#ebf7f3;flex:none}
+h3 small.later{background:#eef0fc;color:#5b5e9c}
+h3:not(:first-of-type),.error:not(:first-of-type){margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+section>p{margin:13px 0}
+section>p b,.practice b{color:var(--ink)}
+i,.matrix{font:italic 1.15em "Cambria Math",Georgia,serif}
+.matrix{font-style:normal}
+.form{font-size:1.02em;background:#edf7f6;color:#13695f;padding:12px;border-radius:12px;margin:20px 0}
+figure{background:#f6fafa;margin:21px 0;border:1px solid #e1ebeb;padding:19px 13px 12px;border-radius:14px}
+figure svg,.pair svg{max-height:158px}
+figcaption{font:13px/1.6 var(--sans);color:#637d86;margin:13px auto 0}
+figure:not(.lab) circle[fill="#1c4365"]{fill:#176c70}
+figure:not(.lab) line[stroke="#262626"]{stroke:#415d6b}
+.lab{padding:0;overflow:hidden;background:#f6fbfa}
+.labbox{display:grid;grid-template-columns:minmax(0,1fr) 202px;align-items:stretch}
+.canvas{background-image:radial-gradient(#cde1dd .82px,transparent .9px);background-size:16px 16px;background-position:4px 5px;padding:21px 20px;display:flex;align-items:center;justify-content:center}
+.canvas svg{max-width:405px;max-height:187px;overflow:visible}
+.canvas .edge{stroke:#77959d;stroke-width:2.3;transition:stroke .18s}
+.canvas .edge.lit{stroke:#008a7b;stroke-width:3.4}
+.canvas .station{cursor:pointer;outline:none}
+.station circle{fill:white;stroke:#7f9ca2;stroke-width:2;transition:stroke .18s,fill .18s}
+.station text{fill:#325465;font:600 15px "Segoe UI",sans-serif;pointer-events:none}
+.station.neighbor circle{stroke:#008b7a;fill:#e4f6f1}
+.station.neighbor text{fill:#006d60}
+.station[aria-pressed=true] circle{fill:#057d70;stroke:#057d70;filter:drop-shadow(0 0 5px #008e7955)}
+.station[aria-pressed=true] text{fill:#fff}
+.station:hover circle,.station:focus-visible circle{stroke:#e5873b;stroke-width:3}
+.readout{text-align:left;background:#ecf6f3;border-left:1px solid #deebe8;padding:18px 21px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.readout small{font:13px var(--sans);color:#51746d}
+.readout .degree{color:#07665f;font:italic 25px Georgia,serif;white-space:nowrap;margin:0 0 6px}
+.degree strong{font:600 32px Georgia,serif}
+.edges{display:flex;gap:6px;flex-wrap:wrap}
+.edges span{font:600 13px/23px Consolas,monospace;letter-spacing:.5px;border-radius:5px;background:#fff;padding:0 8px;color:#146c63;border:1px solid #d4e8e3}
+.lab figcaption{padding:10px 18px;background:#fff;border-top:1px solid var(--line);margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lab figcaption span{display:inline-flex;align-items:center;gap:6px;color:var(--teal)}
+.lab figcaption .ico{width:16px}
+.example,.example+p{padding:16px 21px;background:#f5f7fb;margin:0;border-left:3px solid #6982aa}
+.example{margin-top:22px;border-radius:0 12px 0 0;font-weight:550;color:var(--ink)}
+.example b,.example+p>b:first-child{font:650 14px var(--sans);color:#405f8f;display:inline-block;margin-right:4px}
+.example+p{padding-top:0;border-radius:0 0 12px 0;color:#405569;font-size:.95em}
+.example+p.hide-solution{display:none}
+.example .example-control{background:none;color:#42628d;display:flex;font:600 13px var(--sans);padding:5px 0 0;margin:4px 0 0;cursor:pointer}
+.example .example-control .ico{width:15px}
+.error em{color:#ab4c1a;background:#fff0df}
+.note{background:#fff6e9;padding:15px 21px 17px;border-radius:11px;font:.95em/1.92 var(--sans);color:#704322}
+.note strong{color:#a44918;text-align:left;font:650 15px/1.75 var(--sans);display:flex;align-items:center;gap:7px}
+.practice{margin-top:19px}
+.practice b{font-family:var(--sans);color:var(--teal)}
+.work,.work.short{background:#fbfcfd;border:1px solid #d2dfe2;border-radius:11px;font:1em/1.8 var(--sans);margin:15px 0 10px;padding:13px 15px;height:var(--space,104px)}
+.work.short{height:62px}.work:focus{outline:2px solid #157e73;outline-offset:0;background:#fff}
+.work::placeholder{color:#72828b;font:14px/1.7 var(--sans)}
+.actions{color:var(--muted);font:14px var(--sans);align-items:center;margin-top:10px}
+.actions button{font-weight:600;border:0;background:#e3f3ef;color:var(--teal);padding:9px 15px}
+.actions button:hover{background:#d5ece6}
+.hint,.check{font:.94em/1.85 var(--sans);border-radius:10px;padding:12px 17px;color:#155e52;background:#eaf7f2}
+.check[data-status=wrong]{color:#9a471b;background:#fff3e5}.check[data-status=missing]{color:var(--muted);background:var(--paper)}
+#s7 .task,#s8 .task{padding:18px 0 24px;margin:0;border-bottom:1px solid var(--line)}
+.task p:first-child>b:first-child{color:var(--teal)}
+#s7 .options,.options{grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0 0;gap:10px}
+.options label{border:1px solid #dbe4e5;align-items:center;padding:9px 13px;gap:8px;border-radius:10px;font-size:.94em;line-height:1.6}
+.options input{width:17px;height:17px;flex:none;accent-color:var(--teal)}
+.options label:has(:checked){border-color:#0d907f;background:#e9f6f2;color:#075d57}
+.options label:hover{border-color:#64a99e}
+#s7 .actions{margin:26px 0 0}
+.answer h4{font:600 19px/1.55 var(--sans);color:var(--teal);margin:23px 0 8px}
+.answer p{margin:10px 0 16px}
+.answer p b{color:#11695f}
+.answer .screen{margin-top:24px;border-top:1px solid var(--line);padding-top:17px;font-size:14px}
+#topBtn{position:fixed;right:20px;bottom:22px;background:#fff;padding:12px;box-shadow:0 2px 12px #0c3e4021;color:var(--teal);border:1px solid var(--line);border-radius:12px}
+[hidden]{display:none!important}
+}
+</style>
+<style>
+@media screen and (max-width:1050px){
+.spread{grid-template-columns:215px minmax(0,1fr);gap:20px}
+.top .inner,.spread{padding:0 20px}
+section{padding-inline:28px}
+.labbox{grid-template-columns:minmax(0,1fr) 170px}.readout{padding:15px}
+.subnav a{padding-right:4px;padding-left:13px;font-size:13px}
+}
+@media screen and (max-width:900px) {
+:root{--bar:60px}
+#side{position:fixed;z-index:14;top:0;bottom:0;left:0;margin:0;background:#fff;width:min(310px,87vw);max-height:none;padding:20px 18px;display:none}
+body.menu{overflow:hidden}
+.menu #side{display:block}
+.menu #dim{display:block;position:fixed;inset:0;background:#102f4066;z-index:13;border-radius:0;width:100%}
+#openMenu,#closeMenu{display:flex;color:var(--ink);padding:8px}
+.spread{display:block;max-width:832px}
+.top .inner{padding:0 15px}
+main{margin-top:18px}.left,.tools{gap:10px}
+#side .subnav a{font-size:15px;padding-left:22px}
+#side .side-title{padding-bottom:7px}
+.brand svg{display:none}
+.tools .sep{display:none}
+}
+@media screen and (max-width:720px) {
+.top .inner{gap:4px;padding-inline:6px 12px}
+.left,.tools{gap:5px}
+.top .left{display:grid;grid-template-columns:auto auto auto;gap:1px 6px;align-items:center}
+#openMenu{grid-row:1/3;grid-column:1}
+.brand,.left .crumb{font-size:11px;line-height:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.left>.current{grid-column:2/4;font-size:15px;line-height:20px}
+.left>.sep,.left>.ico,.tools a span,.primary span,h3 .source{display:none}
+.tools a{padding:6px}
+.tools .primary{padding:7px 9px}
+.settings button{min-width:28px;font-size:13px;padding:4px}
+.settings span{display:none}
+.spread{padding:0}
+main{margin:0;font-size:calc(var(--text) - 1px)}
+section,#s1,#s3,#s4,#s6,#s7,#s8,#s9,#s10{border:0;border-radius:0;padding:0 20px 22px}
+#s1,#s4,#s7,#s9{padding-top:22px}
+#s3,#s6,#s8{margin-bottom:10px}
+h2{font-size:22px;padding-bottom:15px;gap:9px;margin-bottom:19px}h2 .ico{height:22px;width:22px}
+h3,.error{font-size:19px;gap:8px;flex-wrap:wrap}
+h3 span,.error em{font-size:14px;line-height:26px}
+.source{font-size:12px}
+figure{margin-block:17px}
+.labbox{grid-template-columns:1fr}
+.canvas{padding:16px}.canvas svg{max-height:166px}
+.readout{border-left:0;border-top:1px solid #daece8;display:grid;grid-template-columns:1fr 1fr;gap:4px 9px;padding:12px 16px;align-items:center}
+.readout .degree{grid-row:2;font-size:20px;margin:0}.degree strong{font-size:24px}
+.readout small{font-size:12px}
+.lab figcaption{font-size:12px;padding:9px 7px;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.pair{flex-direction:row;flex-wrap:wrap}.pair>div{width:100%}
+section .options,#s7 .options{grid-template-columns:1fr 1fr;gap:8px}
+section .options.two,#s7 .options.two{grid-template-columns:1fr}
+.options label{padding:10px 8px;gap:4px;font-size:14px}
+.options label input{width:15px;height:15px}
+.example,.example+p,.note{padding-inline:14px}
+#topBtn{right:11px;bottom:13px}
+}
+@media screen and (max-width:400px){h3 small{font-size:11px;padding:1px 5px}.tools{gap:4px}.edges span{padding:0 5px}.readout{padding-inline:11px;grid-template-columns:.85fr 1.15fr}.error{display:block}.error em{display:inline-block;margin-right:8px}}
+@media screen and (min-width:721px){#s1 h2 .source{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.print-block{display:contents}.study-ui,.labbox,.example-control,.source{display:none!important}.spread{display:contents}.example+p{display:block!important}}
+</style>
+<style>
+@media screen{
+.print-only{display:none!important}
+h3>.study-ui,.error>.study-ui{display:contents}
+h3 em{font:600 16px/30px Consolas,monospace;background:var(--wash);color:var(--teal);padding:0 7px;border-radius:7px}
+h3>.study-ui{padding:0;background:none;font:inherit;color:inherit}
+.formula{white-space:nowrap}
+h3 b{font-weight:690}
+#openMenu .ico{width:20px}
+.tools .primary .ico{width:17px;height:17px}
+.example .example-control[aria-expanded=true] svg{transform:rotate(180deg)}
+.error{align-items:baseline;flex-wrap:nowrap}
+.lab .print-only{display:none}
+#s4,#s7,#s9{scroll-margin-top:calc(var(--bar) + 16px)}
+}
+@media print{svg.ico,.study-ui,.screen,#side{display:none!important}.print-only{display:contents}svg.print-only{display:block}}
+</style>
+</head><body><nav class="top" aria-label="学案工具"><div class="inner"><div class="left">
+<button id="openMenu" aria-label="打开目录" aria-controls="side" aria-expanded="false"></button>
+<a class="brand" href="#s1"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#087b70"/><path d="M10 24 17 10 31 17 23 30 10 24 31 17" stroke="#e4fff6" stroke-width="1.7" fill="none"/><g fill="#fff"><circle cx="10" cy="24" r="3.6"/><circle cx="17" cy="10" r="3.4"/><circle cx="23" cy="30" r="3.4"/></g><circle cx="31" cy="17" r="3.8" fill="#ffcc7a"/></svg>离散数学</a>
+<span class="sep"></span><span class="crumb">第 07 讲</span><span data-icon="next"></span><span class="current">树</span></div>
+<div class="tools"><a href="../university_problem_bank.html" aria-label="打开题库" title="打开题库"><span data-icon="bank"></span><span>题库</span></a><div class="sep"></div>
+<div class="settings" role="group" aria-label="正文字号"><button id="less" aria-label="减小字号">A−</button><span id="fontSize" aria-live="polite">17</span><button id="more" aria-label="增大字号">A+</button></div>
+<button class="primary" aria-label="打印学案" onclick="print()"><span data-icon="print"></span><span>打印学案</span></button></div></div><div class="reading"></div></nav>
+<div class="spread"><button class="study-ui" id="dim" aria-label="收起目录" tabindex="-1"></button><aside class="study-ui" id="side" aria-label="本讲目录">
+<div class="side-title"><span><span data-icon="list"></span>本讲目录</span><button id="closeMenu" aria-label="收起目录"></button></div>
+<div id="sections"></div>
+<div class="progress"><div>答题进度<b id="count"></b></div><div class="track"><span id="bar"></span></div><small><span data-icon="save"></span><span id="autosave">作答自动保存在本机</span></small></div></aside>
+<main><section id="s1" data-title="1　树与等价刻画"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=2">第 7 讲　树　｜　课件第 2–9 页</a></header><h1>第 7 讲　树</h1><h2><span>知识盘点</span></h2>
+<h3><span>知识点一、</span>无向树与森林的基本概念<small>必学　课件 2 页</small></h3>
+<p>1、连通且无回路的无向图称作<b>无向树</b>，简称<b>树</b>。每个连通分支都是树的无向图称作<b>森林</b>。只有一个顶点的零图（平凡图）称作<b>平凡树</b>。</p>
+<p>2、在无向树中，度数为 1 的悬挂顶点称作<b>树叶</b>，度数大于等于 2 的顶点称作<b>分支点</b>。特别地，只有一个分支点且其度数为 <span class="formula"><i>n</i> − 1</span>（<span class="formula"><i>n</i> ≥ 3</span>）的无向树称为<b>星形图</b>，该分支点称为<b>星心</b>。</p>
+<figure><div class="pair"><div><svg role="img" aria-label="左图为6阶无向树，边为AB、BC、BD、CE、CF" viewBox="0 0 340 158"><line x1="42" y1="79" x2="124" y2="79" stroke="#262626" stroke-width="2.5"/><line x1="124" y1="79" x2="206" y2="42" stroke="#262626" stroke-width="2.5"/><line x1="124" y1="79" x2="206" y2="118" stroke="#262626" stroke-width="2.5"/><line x1="206" y1="42" x2="292" y2="26" stroke="#262626" stroke-width="2.5"/><line x1="206" y1="42" x2="292" y2="76" stroke="#262626" stroke-width="2.5"/><circle cx="42" cy="79" r="16" fill="#b35620"/><text x="42" y="84.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">A</text><circle cx="124" cy="79" r="16" fill="#1c4365"/><text x="124" y="84.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">B</text><circle cx="206" cy="42" r="16" fill="#1c4365"/><text x="206" y="47.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">C</text><circle cx="206" cy="118" r="16" fill="#b35620"/><text x="206" y="123.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">D</text><circle cx="292" cy="26" r="16" fill="#b35620"/><text x="292" y="31.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">E</text><circle cx="292" cy="76" r="16" fill="#b35620"/><text x="292" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">F</text></svg></div><div><svg role="img" aria-label="右图为森林，包含三阶树PQR、两阶树ST及孤立点U" viewBox="0 0 340 158"><line x1="36" y1="114" x2="90" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="90" y1="44" x2="144" y2="114" stroke="#262626" stroke-width="2.5"/><line x1="204" y1="44" x2="204" y2="114" stroke="#262626" stroke-width="2.5"/><circle cx="36" cy="114" r="16" fill="#b35620"/><text x="36" y="119.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">P</text><circle cx="90" cy="44" r="16" fill="#1c4365"/><text x="90" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">Q</text><circle cx="144" cy="114" r="16" fill="#b35620"/><text x="144" y="119.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">R</text><circle cx="204" cy="44" r="16" fill="#b35620"/><text x="204" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">S</text><circle cx="204" cy="114" r="16" fill="#b35620"/><text x="204" y="119.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">T</text><circle cx="292" cy="79" r="16" fill="#1c4365"/><text x="292" y="84.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">U</text></svg></div></div><figcaption>图 1　左为 6 阶无向树（橙色为树叶），右为由 3 棵树组成的 6 阶森林（含平凡树 U）</figcaption></figure>
+<p class="example"><b>【例 1】</b>分别写出图 1 左图的树叶与分支点；右图为什么不是树？平凡树 U 有树叶吗？</p><p><b>【解析】</b>左图连通且无回路，A、D、E、F 的度为 1，是 4 片树叶；B、C 的度均为 3，是 2 个分支点。右图虽无回路，但有 {P,Q,R}、{S,T}、{U} 三个连通分支，不连通，故它是森林而非树。平凡树 U 只有 1 个顶点，度为 0，既不是树叶也不是分支点。</p>
+<h3><span>知识点二、</span>树的六个等价刻画定理<small>必学　课件 3–9 页</small></h3>
+<p>设 <span class="formula"><i>G</i> = ⟨<i>V</i>, <i>E</i>⟩</span> 是 <i>n</i> 阶 <i>m</i> 条边的无向简单图，则下列 6 个命题两两等价（定理 7.1.1）：</p>
+<p>① <i>G</i> 是树（连通且无回路）；　② <i>G</i> 中任意两个顶点之间存在<b>唯一</b>的路径；</p>
+<p>③ <i>G</i> 中无回路且 <span class="formula"><i>m</i> = <i>n</i> − 1</span>；　④ <i>G</i> 是连通的且 <span class="formula"><i>m</i> = <i>n</i> − 1</span>；</p>
+<p>⑤ <i>G</i> 是连通的且任何边均为<b>桥</b>；　⑥ <i>G</i> 无回路，但在任意两不同顶点间加一条新边后，所得图有<b>唯一</b>一个含新边的圈。</p>
+<div class="form"><b>树 ⇔ 连通 + 无回路 ⇔ 无回路 + (<i>m</i> = <i>n</i> − 1) ⇔ 连通 + (<i>m</i> = <i>n</i> − 1)</b></div>
+<figure><div class="pair"><div><svg role="img" aria-label="左图为5阶树，边为AB、BC、CD、CE" viewBox="0 0 340 150"><line x1="42" y1="76" x2="124" y2="76" stroke="#262626" stroke-width="2.5"/><line x1="124" y1="76" x2="210" y2="76" stroke="#262626" stroke-width="2.5"/><line x1="210" y1="76" x2="294" y2="34" stroke="#262626" stroke-width="2.5"/><line x1="210" y1="76" x2="294" y2="118" stroke="#262626" stroke-width="2.5"/><circle cx="42" cy="76" r="16" fill="#1c4365"/><text x="42" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">A</text><circle cx="124" cy="76" r="16" fill="#1c4365"/><text x="124" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">B</text><circle cx="210" cy="76" r="16" fill="#1c4365"/><text x="210" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">C</text><circle cx="294" cy="34" r="16" fill="#1c4365"/><text x="294" y="39.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">D</text><circle cx="294" cy="118" r="16" fill="#1c4365"/><text x="294" y="123.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">E</text></svg></div><div><svg role="img" aria-label="右图在5阶树上添加新边BD，形成唯一圈BCD" viewBox="0 0 340 150"><line x1="42" y1="76" x2="124" y2="76" stroke="#262626" stroke-width="2.5"/><line x1="124" y1="76" x2="210" y2="76" stroke="#b35620" stroke-width="4"/><line x1="210" y1="76" x2="294" y2="34" stroke="#b35620" stroke-width="4"/><line x1="124" y1="76" x2="294" y2="34" stroke="#b35620" stroke-width="3.5" stroke-dasharray="7 5"/><line x1="210" y1="76" x2="294" y2="118" stroke="#262626" stroke-width="2.5"/><circle cx="42" cy="76" r="16" fill="#1c4365"/><text x="42" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">A</text><circle cx="124" cy="76" r="16" fill="#b35620"/><text x="124" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">B</text><circle cx="210" cy="76" r="16" fill="#b35620"/><text x="210" y="81.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">C</text><circle cx="294" cy="34" r="16" fill="#b35620"/><text x="294" y="39.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">D</text><circle cx="294" cy="118" r="16" fill="#1c4365"/><text x="294" y="123.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">E</text></svg></div></div><figcaption>图 2　在树中添新边 BD（虚线），与原唯一路径 B—C—D 闭合出唯一圈 B—C—D—B</figcaption></figure>
+<p class="example"><b>【例 2】</b>设 <i>G</i> 是 6 阶无向简单图。仅知 <i>G</i> 有 5 条边，能否断定 <i>G</i> 是树？若再补充“<i>G</i> 无回路”呢？</p><p><b>【解析】</b>仅知有 5 条边不能断定是树：例如一个三角形（3 点 3 边）再加一条三点路径（3 点 2 边），总计 6 点 5 边，却既含圈又不连通。若补充“<i>G</i> 无回路”，由定理 7.1.1 的第 ③ 条，无回路且 <span class="formula"><i>m</i> = 6 − 1 = 5</span> 足以保证 <i>G</i> 是树。</p><footer>1　/　10</footer></section>
+<section id="s2" data-title="2　森林与树叶计算"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=5">第 7 讲　树　｜　课件第 5–10 页</a></header>
+<h3><span>知识点三、</span>森林边数公式与连通分支<small>必学　课件 5 页</small></h3>
+<p>1、设森林 <i>F</i> 有 <i>n</i> 个顶点、<i>m</i> 条边、<i>k</i> 个连通分支 <span class="formula"><i>T</i><sub>1</sub>, <i>T</i><sub>2</sub>, …, <i>T<sub>k</sub></i></span>。每个分支 <i>T<sub>i</sub></i> 都是树，故其边数满足 <span class="formula"><i>m<sub>i</sub></i> = <i>n<sub>i</sub></i> − 1</span>。对所有分支求和即得森林的边数公式：</p>
+<div class="form"><b>森林边数公式：<i>m</i> = <i>n</i> − <i>k</i>　　　连通分支数：<i>k</i> = <i>n</i> − <i>m</i></b></div>
+<p>2、<b>加边合并原则</b>：要将 <i>k</i> 个连通分支连成 1 棵树，每在两个不同分支之间添 1 条边，分支数恰减少 1 且不产生圈。因此至少且恰好需要再添 <span class="formula"><i>k</i> − 1</span> 条跨分支的边。</p>
+<p>3、<b>删边分裂原则</b>：从一棵树中删去 <i>r</i> 条边，由于每条边都是桥，连通分支数会从 1 增加到 <span class="formula"><i>r</i> + 1</span>，得到由 <span class="formula"><i>r</i> + 1</span> 棵树组成的森林。</p>
+<p class="example"><b>【例 3】</b>一片无向森林有 20 个顶点、14 条边，它包含几棵树？至少再添几条边才能连成一棵树？</p><p><b>【解析】</b>由森林边数公式得连通分支数 <span class="formula"><i>k</i> = <i>n</i> − <i>m</i> = 20 − 14 = 6</span>，即由 6 棵树组成。每条新边至多合并两个分支（使分支数减 1），依次用跨分支的边把 6 棵树接起来，至少需添 <span class="formula">6 − 1 = 5</span> 条边。</p>
+<h3><span>知识点四、</span>树叶数下界与度数计算<small>必学　课件 10、12 页</small></h3>
+<p>1、<b>树叶数下界（定理 7.1.2）</b>：设 <i>T</i> 是 <i>n</i> 阶<b>非平凡</b>无向树（<span class="formula"><i>n</i> ≥ 2</span>），则 <i>T</i> 至少有 <b>2 片树叶</b>。</p>
+<p>证明思路：设树叶有 <i>x</i> 片，其余 <span class="formula"><i>n</i> − <i>x</i></span> 个分支点度数均 <span class="formula">≥ 2</span>。由握手定理与 <span class="formula"><i>m</i> = <i>n</i> − 1</span>，得 <span class="formula">2(<i>n</i> − 1) = ∑<i>d</i>(<i>v<sub>i</sub></i>) ≥ <i>x</i> + 2(<i>n</i> − <i>x</i>) = 2<i>n</i> − <i>x</i></span>，整理即得 <span class="formula"><i>x</i> ≥ 2</span>。当且仅当所有非叶顶点度均为 2 时取等号，此时 <i>T</i> 是一条路径。</p>
+<p>2、<b>由分支点度数反推树叶数</b>：设树中度为 <i>i</i> 的顶点有 <i>n<sub>i</sub></i> 个，联立顶点数 <span class="formula">∑<i>n<sub>i</sub></i> = <i>n</i></span> 与握手定理 <span class="formula">∑<i>i</i>·<i>n<sub>i</sub></i> = 2(<i>n</i> − 1)</span>，消去 <i>n</i> 即可直接得出树叶数公式：</p>
+<div class="form"><b><i>n</i><sub>1</sub> = 2 + ∑<sub><i>i</i> ≥ 3</sub> (<i>i</i> − 2) <i>n<sub>i</sub></i> = 2 + <i>n</i><sub>3</sub> + 2<i>n</i><sub>4</sub> + 3<i>n</i><sub>5</sub> + …</b></div>
+<p>公式表明：<b>二度点的个数 <i>n</i><sub>2</sub> 不影响树叶数</b>（在边上插入一个二度点，边数与点数各加 1，树叶数不变）；但求总顶点数 <i>n</i> 与总边数 <span class="formula"><i>n</i> − 1</span> 时必须把 <i>n</i><sub>2</sub> 计入。</p>
+<p class="example"><b>【例 4】</b>一棵无向树有 3 个三度点、2 个四度点和 4 个二度点，其余顶点全为树叶。求树叶数、总顶点数和总边数。</p><p><b>【解析】</b>方法一（用公式）：树叶数 <span class="formula"><i>n</i><sub>1</sub> = 2 + (3 − 2)×3 + (4 − 2)×2 = 2 + 3 + 4 = 9</span>。方法二（列握手方程）：设树叶数为 <i>l</i>，总顶点数 <span class="formula"><i>n</i> = <i>l</i> + 3 + 2 + 4 = <i>l</i> + 9</span>，度数和 <span class="formula"><i>l</i> + 9 + 8 + 8 = 2(<i>l</i> + 9 − 1)</span>，解得 <span class="formula"><i>l</i> = 9</span>。于是总顶点数为 18，总边数为 17。</p><footer>2　/　10</footer></section>
+<section id="s3" data-title="3　度数列、同构与二部性"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=10">第 7 讲　树　｜　课件第 10–13 页</a></header>
+<h3><span>知识点五、</span>树的度数列与非同构树枚举<small>巩固　课件 10–13 页</small></h3>
+<p>1、<b>树的度数列充要条件</b>：当 <span class="formula"><i>n</i> ≥ 2</span> 时，正整数列 <span class="formula">(<i>d</i><sub>1</sub>, <i>d</i><sub>2</sub>, …, <i>d<sub>n</sub></i>)</span> 能实现为一棵 <i>n</i> 阶无向树的度数列，当且仅当每个 <span class="formula"><i>d<sub>i</sub></i> ≥ 1</span> 且总和等于 <span class="formula">2<i>n</i> − 2</span>。</p>
+<div class="form"><b><i>n</i> ≥ 2 时，正整数列成树 ⇔ <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> + … + <i>d<sub>n</sub></i> = 2<i>n</i> − 2</b></div>
+<p>2、<b>非同构树的枚举策略</b>：先列出所有满足 <span class="formula"><i>d<sub>i</sub></i> ≥ 1</span> 且和为 <span class="formula">2<i>n</i> − 2</span> 的不增度数列（可按最大度 Δ 从大到小分类），再检查同一度数列是否对应多种不同连接方式。例如课件例 7.1.1 中，6 阶非同构树共有 6 棵；课件例 7.1.2 中，饱和碳氢化合物 C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub> 以 4 度碳原子、1 度氢原子构成 <span class="formula">3<i>n</i> + 2</span> 阶树，<i>n</i> = 4 时有正丁烷与异丁烷 2 种同分异构体。</p>
+<figure><svg role="img" aria-label="5阶全部3棵非同构无向树：星形图、三叉带延长边、路径" viewBox="0 0 600 148"><g stroke="#262626" stroke-width="2.4"><line x1="90" y1="74" x2="90" y2="24"/><line x1="90" y1="74" x2="142" y2="74"/><line x1="90" y1="74" x2="90" y2="124"/><line x1="90" y1="74" x2="38" y2="74"/><line x1="230" y1="74" x2="290" y2="74"/><line x1="290" y1="74" x2="345" y2="34"/><line x1="290" y1="74" x2="345" y2="114"/><line x1="345" y1="34" x2="395" y2="34"/><line x1="450" y1="74" x2="485" y2="74"/><line x1="485" y1="74" x2="520" y2="74"/><line x1="520" y1="74" x2="555" y2="74"/><line x1="555" y1="74" x2="590" y2="74"/></g><g fill="#1c4365"><circle cx="90" cy="74" r="10"/><circle cx="90" cy="24" r="10"/><circle cx="142" cy="74" r="10"/><circle cx="90" cy="124" r="10"/><circle cx="38" cy="74" r="10"/><circle cx="230" cy="74" r="10"/><circle cx="290" cy="74" r="10"/><circle cx="345" cy="34" r="10"/><circle cx="345" cy="114" r="10"/><circle cx="395" cy="34" r="10"/><circle cx="450" cy="74" r="10"/><circle cx="485" cy="74" r="10"/><circle cx="520" cy="74" r="10"/><circle cx="555" cy="74" r="10"/><circle cx="590" cy="74" r="10"/></g><text x="90" y="145" text-anchor="middle" font-size="13" fill="#424242">(4,1,1,1,1) 星形图</text><text x="312" y="145" text-anchor="middle" font-size="13" fill="#424242">(3,2,1,1,1) 三叉带延边</text><text x="520" y="145" text-anchor="middle" font-size="13" fill="#424242">(2,2,2,1,1) 路径</text></svg><figcaption>图 3　5 阶非同构无向树恰有 3 棵，各对应唯一一种度数列</figcaption></figure>
+<p class="example"><b>【例 5】</b>证明 5 阶非同构无向树恰有 3 棵，并写出各自的边集。</p><p><b>【解析】</b>5 阶树度数和为 <span class="formula">2×5 − 2 = 8</span>，且 5 个顶点度均 <span class="formula">≥ 1</span>。把多出的 <span class="formula">8 − 5 = 3</span> 份度数分配给顶点，仅有 3、2+1、1+1+1 三种拆法，对应度数列 (4,1,1,1,1)、(3,2,1,1,1)、(2,2,2,1,1)。每列均唯一确定一棵树，边集依次为 {12,13,14,15}、{12,13,14,45}、{12,23,34,45}，故恰有 3 棵。</p>
+<h3><span>知识点六、</span>树的二部性与唯一完美匹配<small>巩固　课件 3–10 页</small></h3>
+<p>1、<b>树的二部性</b>：树中无回路，因而必然不含奇圈，故任何 <span class="formula"><i>n</i> ≥ 2</span> 阶树都是<b>二部图</b>。具体做法是任取一个固定顶点 <i>r</i>，按到 <i>r</i> 的唯一路径长度的奇偶性将顶点分成两组；由于树连通，这种二部划分（不计两组互换）是唯一的。</p>
+<p>2、<b>添边成圈的奇偶性</b>：在二部划分的<b>同侧</b>两不同顶点间添新边，原唯一路径长为偶数，闭合后得唯一<b>奇圈</b>；在<b>异侧</b>两点间添新边，原路径长为奇数，闭合后得唯一<b>偶圈</b>。</p>
+<p>3、<b>完美匹配的唯一性</b>：若一组两两无公共端点的边恰好覆盖图的全部顶点，称其为<b>完美匹配</b>。在有限树中，每片树叶只有唯一关联边，该边必被选入完美匹配；删去该边及其两端点后，对剩余森林重复“剥叶”操作，每一步选边都被强制决定，因此<b>有限树若存在完美匹配，则必唯一</b>。</p>
+<p class="example"><b>【例 6】</b>设 5 阶路径树为 A—B—C—D—E。写出它的二部划分；若添边 AE，新圈长度是奇数还是偶数？该树存在完美匹配吗？</p><p><b>【解析】</b>按到 A 的距离奇偶性分组，得 {A, C, E}（偶数步）与 {B, D}（奇数步）。A、E 同在第一组，原路径长 4，添边 AE 得长度为 5 的奇圈。完美匹配要求顶点数为偶数，5 阶树顶点数为奇数，不可能存在完美匹配。</p><footer>3　/　10</footer></section>
+<section id="s4" data-title="4　易错点 1、2"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=2">第 7 讲　树　｜　课件第 2–9 页</a></header><h2><span>易错汇总</span></h2><div class="error">易错点 1　只看边数 m = n − 1 就断定是树</div><div class="note"><strong>易错提醒</strong><p>1、定理 7.1.1 要求“无回路且 m = n − 1”或“连通且 m = n − 1”，两个条件缺一不可。</p><p>2、若只满足 m = n − 1，图可能一边多出圈、另一边断开成孤立分支，两处边数恰好互相抵消。</p></div><div class="practice"><b>【对点训练】1．</b>请构造一个 6 阶 5 条边、但<b>不是树</b>的简单无向图（写出顶点集和边集）。<p>（1）指出它违背了“连通”和“无回路”中的哪几条？</p><p>（2）能否找到一个 6 阶 5 条边、且只违背“连通”而不违背“无回路”的简单图？说明理由。</p></div><textarea class="work" style="--space:131px" id="wd1" aria-label="第d1题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a1">查看解析</button></div><div hidden class="hint" id="a1">取 V={1,2,3,4,5,6}，E={12,23,31,45,56}（三角形与三点路径的不交并）。（1）它既不连通，又含圈 1-2-3-1，两条全违背。（2）不能。若无回路且 m=n-1，由定理 7.1.1 它必连通，从而一定是树。</div><div class="error">易错点 2　漏掉平凡树或误算树叶与分支点</div><div class="note"><strong>易错提醒</strong><p>1、1 阶零图是平凡树，它的唯一顶点度数为 0，既不是树叶（度为 1），也不是分支点（度 ≥ 2）。</p><p>2、“至少有 2 片树叶”仅对非平凡树（n ≥ 2）成立；2 阶树有 2 片树叶、0 个分支点。</p></div><div class="practice"><b>【对点训练】2．</b>判断下列命题正误，错误的请举出反例，正确的简述理由。<p>（1）任何无向树都至少有 2 片树叶。</p><p>（2）非平凡树中，每个顶点要么是树叶，要么是分支点。</p><p>（3）若非平凡树恰有 2 片树叶，则它必是一条路径。</p></div><textarea class="work" style="--space:135px" id="wd2" aria-label="第d2题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a2">查看解析</button></div><div hidden class="hint" id="a2">（1）错，1 阶平凡树有 0 片树叶。（2）对，非平凡树连通且 n≥2，无孤立点，故每点度至少为 1，非 1 即 ≥2。（3）对，由树叶公式 2 = 2 + ∑(i−2)n_i 知无度 ≥3 的点，其余点度全为 2，连通图只能是路径。</div><footer>4　/　10</footer></section>
+<section id="s5" data-title="5　易错点 3、4"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=5">第 7 讲　树　｜　课件第 5–10 页</a></header><div class="error">易错点 3　求森林分支数或添边数时错用 n − 1</div><div class="note"><strong>易错提醒</strong><p>1、森林满足 m = n − k，故连通分支数 k = n − m。孤立点自己也是一棵平凡树，算一个分支。</p><p>2、要把 k 个分支连成 1 棵树，需要添 k − 1 条跨分支的边，不要多算成 k 条。</p></div><div class="practice"><b>【对点训练】3．</b>一片无向森林有 15 个顶点、9 条边。<p>（1）这片森林由几棵树组成？</p><p>（2）至少再添几条边才能得到一棵树？</p><p>（3）若在同一棵树的两个不相邻顶点之间添一条边，分支数会减少吗？所得图还是森林吗？</p></div><textarea class="work" style="--space:135px" id="wd3" aria-label="第d3题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a3">查看解析</button></div><div hidden class="hint" id="a3">（1）k = 15 − 9 = 6 棵树。（2）至少再添 6 − 1 = 5 条跨分支的边。（3）不会减少，仍在同一分支内部；且该分支内会产生唯一一个圈，不再是森林。</div><div class="error">易错点 4　把二度点算进树叶公式或漏记总顶点数</div><div class="note"><strong>易错提醒</strong><p>1、树叶数公式 n₁ = 2 + ∑(i − 2)nᵢ 中，二度点的系数是 2 − 2 = 0，因此二度点不改变树叶数。</p><p>2、求总顶点数 n 和总边数 m = n − 1 时，千万别漏加二度点的个数！</p></div><div class="practice"><b>【对点训练】4．</b>一棵无向树有 4 个三度点、2 个四度点和 5 个二度点，其余顶点全为树叶。<p>（1）求树叶数；</p><p>（2）求这棵树的总顶点数与总边数，并用握手定理验算。</p></div><textarea class="work" style="--space:145px" id="wd4" aria-label="第d4题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a4">查看解析</button></div><div hidden class="hint" id="a4">（1）n₁ = 2 + 1×4 + 2×2 = 10 片树叶。（2）总顶点数 n = 10 + 4 + 2 + 5 = 21，总边数 m = 20。验算：度数和 10×1 + 5×2 + 4×3 + 2×4 = 40 = 2×20。</div><footer>5　/　10</footer></section>
+<section id="s6" data-title="6　易错点 5、6"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=10">第 7 讲　树　｜　课件第 10–13 页</a></header><div class="error">易错点 5　度数列含 0 或枚举非同构树时重复遗漏</div><div class="note"><strong>易错提醒</strong><p>1、检验 n ≥ 2 阶树的度数列，不仅要查总和等于 2n − 2，还必须查每个分量 ≥ 1（有 0 就不连通）。</p><p>2、度数列相同不代表同构！从 6 阶开始，同一度数列可能对应多棵非同构树，需检查分支点与树叶的相邻关系。</p></div><div class="practice"><b>【对点训练】5．</b>（1）数列 (3, 2, 2, 1, 0) 和 (3, 2, 1, 1, 1) 能否分别作为 5 阶无向树的度数列？<p>（2）6 阶度数列 (3, 2, 2, 1, 1, 1) 对应两棵非同构树，写出它们的边集并指出结构区别。</p></div><textarea class="work" style="--space:118px" id="wd5" aria-label="第d5题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a5">查看解析</button></div><div hidden class="hint" id="a5">（1）前者含 0（有孤立点），不能；后者全为正整数且和为 8 = 2×5 − 2，能。（2）两棵树边集可取 {12,13,14,25,56} 与 {12,13,14,25,36}：前者三度点 1 仅邻接 1 个二度点（另一支长为 2），后者三度点 1 邻接 2 个二度点。</div><div class="error">易错点 6　误判树中添边后的圈长奇偶性</div><div class="note"><strong>易错提醒</strong><p>树是二部图。二部划分同侧两点间路径长为偶数，添边成奇圈；异侧两点间路径长为奇数，添边成偶圈。不要把“路径长”和“圈长”的奇偶性记反。</p></div><div class="practice"><b>【对点训练】6．</b>看图 4 所示 6 阶树。（1）写出它的二部划分；（2）添边 AE 后，形成的新圈长度是奇数还是偶数？（3）添边 AF 后，形成的新圈是什么？</div><figure><svg role="img" aria-label="图4为6阶树，边为AB、BC、BD、DE、DF" viewBox="0 0 360 144"><line x1="36" y1="72" x2="120" y2="72" stroke="#262626" stroke-width="2.5"/><line x1="120" y1="72" x2="208" y2="30" stroke="#262626" stroke-width="2.5"/><line x1="120" y1="72" x2="208" y2="102" stroke="#262626" stroke-width="2.5"/><line x1="208" y1="102" x2="310" y2="72" stroke="#262626" stroke-width="2.5"/><line x1="208" y1="102" x2="310" y2="124" stroke="#262626" stroke-width="2.5"/><circle cx="36" cy="72" r="16" fill="#1c4365"/><text x="36" y="77.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">A</text><circle cx="120" cy="72" r="16" fill="#1c4365"/><text x="120" y="77.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">B</text><circle cx="208" cy="30" r="16" fill="#1c4365"/><text x="208" y="35.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">C</text><circle cx="208" cy="102" r="16" fill="#1c4365"/><text x="208" y="107.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">D</text><circle cx="310" cy="72" r="16" fill="#1c4365"/><text x="310" y="77.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">E</text><circle cx="310" cy="124" r="16" fill="#1c4365"/><text x="310" y="129.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">F</text></svg><figcaption>图 4　对点训练 6 用图</figcaption></figure><textarea class="work" style="--space:98px" id="wd6" aria-label="第d6题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a6">查看解析</button></div><div hidden class="hint" id="a6">（1）二部划分为 {A, C, D} 与 {B, E, F}。（2）A 与 E 在异侧，路径 A—B—D—E 长为 3，添边 AE 成长度为 4 的偶圈。（3）添边 AF 成偶圈 A—B—D—F—A，长度也为 4。</div><footer>6　/　10</footer></section>
+<section id="s7" data-title="7　易错训练 1–11"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=2">第 7 讲　树　｜　课件第 2–13 页</a></header><h2><span>易错训练</span></h2><div class="task" id="q1"><p><b>1．</b>以下哪项足以保证一个 6 阶简单无向图是树？（　　）</p><div class="options two"><label><input type="radio" name="q1" value="A">A．有 5 条边</label><label><input type="radio" name="q1" value="B">B．没有奇圈</label><label><input type="radio" name="q1" value="C">C．恰有两个度为 1 的点</label><label><input type="radio" name="q1" value="D">D．无回路且有 5 条边</label></div></div><div class="task" id="q2"><p><b>2．</b>一棵无向树有 10 个顶点，则它的边数和所有顶点度数之和分别为（　　）</p><div class="options "><label><input type="radio" name="q2" value="A">A．9 条、18</label><label><input type="radio" name="q2" value="B">B．9 条、20</label><label><input type="radio" name="q2" value="C">C．10 条、18</label><label><input type="radio" name="q2" value="D">D．10 条、20</label></div></div><div class="task" id="q3"><p><b>3．</b>一片无向森林有 12 个顶点、4 个连通分支，则它的边数为（　　）</p><div class="options "><label><input type="radio" name="q3" value="A">A．7</label><label><input type="radio" name="q3" value="B">B．8</label><label><input type="radio" name="q3" value="C">C．9</label><label><input type="radio" name="q3" value="D">D．11</label></div></div><div class="task" id="q4"><p><b>4．</b>一棵树有 2 个四度点、3 个三度点和若干二度点，其余全为树叶，则该树的树叶数为（　　）</p><div class="options "><label><input type="radio" name="q4" value="A">A．7</label><label><input type="radio" name="q4" value="B">B．8</label><label><input type="radio" name="q4" value="C">C．9</label><label><input type="radio" name="q4" value="D">D．10</label></div></div><div class="task" id="q5"><p><b>5．</b>下列哪一列能作为 6 阶无向树的度数列？（　　）</p><div class="options two"><label><input type="radio" name="q5" value="A">A．(4, 2, 2, 1, 1, 1)</label><label><input type="radio" name="q5" value="B">B．(3, 3, 2, 1, 1, 0)</label><label><input type="radio" name="q5" value="C">C．(3, 2, 2, 1, 1, 1)</label><label><input type="radio" name="q5" value="D">D．(2, 2, 2, 2, 2, 2)</label></div></div><div class="task" id="q6"><p><b>6．</b>6 阶非同构无向树共有多少棵？（　　）</p><div class="options "><label><input type="radio" name="q6" value="A">A．4</label><label><input type="radio" name="q6" value="B">B．5</label><label><input type="radio" name="q6" value="C">C．6</label><label><input type="radio" name="q6" value="D">D．7</label></div></div><div class="task" id="q7"><p><b>7．</b>在 7 阶无向树中，星形图与路径图的树叶数分别为（　　）</p><div class="options "><label><input type="radio" name="q7" value="A">A．5 和 2</label><label><input type="radio" name="q7" value="B">B．6 和 2</label><label><input type="radio" name="q7" value="C">C．6 和 3</label><label><input type="radio" name="q7" value="D">D．7 和 2</label></div></div><div class="task" id="q8"><p><b>8．</b>树上两不同顶点在二部划分的同一侧，将它们用一条新边相连后，所得图中（　　）</p><div class="options two"><label><input type="radio" name="q8" value="A">A．仍无圈</label><label><input type="radio" name="q8" value="B">B．恰有一个偶圈</label><label><input type="radio" name="q8" value="C">C．恰有一个奇圈</label><label><input type="radio" name="q8" value="D">D．至少有两个圈</label></div></div><div class="task" id="q9"><p><b>9．</b><b>（多选）</b>设 <i>G</i> 是 <i>n</i> 阶 <i>m</i> 条边的无向简单图（<span class="formula"><i>n</i> ≥ 2</span>），下列与“<i>G</i> 是树”等价的有（　　）</p><div class="options two"><label><input type="checkbox" name="q9" value="A">A．任意两点间存在唯一路径</label><label><input type="checkbox" name="q9" value="B">B．<i>G</i> 连通且 <i>m</i> = <i>n</i> − 1</label><label><input type="checkbox" name="q9" value="C">C．<i>G</i> 连通且任何边都是桥</label><label><input type="checkbox" name="q9" value="D">D．<i>G</i> 无奇圈且 <i>m</i> = <i>n</i> − 1</label></div></div><div class="task" id="q10"><p><b>10．</b><b>（多选）</b>关于无向树与森林，下列说法正确的有（　　）</p><div class="options two"><label><input type="checkbox" name="q10" value="A">A．非平凡树至少有 2 片树叶</label><label><input type="checkbox" name="q10" value="B">B．任何非平凡树都是二部图</label><label><input type="checkbox" name="q10" value="C">C．删去树中任意树叶及关联边仍是树</label><label><input type="checkbox" name="q10" value="D">D．森林的每个分支至少有 2 片树叶</label></div></div><div class="task" id="q11"><p><b>11．</b><b>（多选）</b>关于无向树的性质，下列说法正确的有（　　）</p><div class="options two"><label><input type="checkbox" name="q11" value="A">A．删去任意一条边后分支数变为 2</label><label><input type="checkbox" name="q11" value="B">B．分支点都是割点，树叶都不是割点</label><label><input type="checkbox" name="q11" value="C">C．有限树若存在完美匹配则必唯一</label><label><input type="checkbox" name="q11" value="D">D．度数列相同的两棵树必同构</label></div></div><div class="actions"><button id="score">核对第 1–11 题</button><span id="marks" role="status"></span></div><footer>7　/　10</footer></section>
+<section id="s8" data-title="8　易错训练 12–18"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=5">第 7 讲　树　｜　课件第 5–13 页</a></header><div class="task" id="q12"><p><b>12．</b><b>（填空）</b>一片无向森林有 23 个顶点、16 条边，则它有 ______ 个连通分支，至少再添 ______ 条边才能得到一棵树。</p></div><div class="task" id="q13"><p><b>13．</b><b>（判断）</b>在无向树中任取两个不相邻的顶点并添一条新边，所得图一定是二部图。（　　）请给出理由或反例。</p></div><div class="task" id="q14"><p><b>14．</b><b>（填空）</b>一棵无向树有 1 个五度点、2 个三度点，其余顶点均为树叶，则该树有 ______ 片树叶、______ 条边。</p></div><figure><svg role="img" aria-label="图5为8阶无向树，边为AB、BC、CD、DE、EF、CG、GH" viewBox="0 0 430 148"><line x1="30" y1="44" x2="104" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="104" y1="44" x2="178" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="178" y1="44" x2="252" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="252" y1="44" x2="326" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="326" y1="44" x2="400" y2="44" stroke="#262626" stroke-width="2.5"/><line x1="178" y1="44" x2="178" y2="116" stroke="#262626" stroke-width="2.5"/><line x1="178" y1="116" x2="252" y2="116" stroke="#262626" stroke-width="2.5"/><circle cx="30" cy="44" r="16" fill="#1c4365"/><text x="30" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">A</text><circle cx="104" cy="44" r="16" fill="#1c4365"/><text x="104" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">B</text><circle cx="178" cy="44" r="16" fill="#1c4365"/><text x="178" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">C</text><circle cx="252" cy="44" r="16" fill="#1c4365"/><text x="252" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">D</text><circle cx="326" cy="44" r="16" fill="#1c4365"/><text x="326" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">E</text><circle cx="400" cy="44" r="16" fill="#1c4365"/><text x="400" y="49.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">F</text><circle cx="178" cy="116" r="16" fill="#1c4365"/><text x="178" y="121.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">G</text><circle cx="252" cy="116" r="16" fill="#1c4365"/><text x="252" y="121.6" text-anchor="middle" font-size="17" font-family="Georgia" font-weight="bold" fill="white">H</text></svg><figcaption>图 5　第 15、16 题共用，每题都从原图出发</figcaption></figure><div class="task" id="q15"><p><b>15．</b><b>（计算）</b>看图 5：（1）写出所有树叶与分支点，并验证握手定理；（2）写出图 5 的二部划分，并判断分别添边 AH 和添边 AF 后所得新圈的长度。</p><textarea class="work" style="--space:84px" id="w15" aria-label="第15题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q16"><p><b>16．</b><b>（构造）</b>判断图 5 是否存在完美匹配。若存在，用“逐步删叶”的方法写出该唯一完美匹配；若删去顶点 H 并在 B 上挂接一片新叶 I，所得 8 阶树还有完美匹配吗？说明理由。</p><textarea class="work" style="--space:85px" id="w16" aria-label="第16题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q17"><p><b>17．</b><b>（证明）</b>任选无向树 <i>T</i> 中的一个顶点 <i>r</i>，按各顶点到 <i>r</i> 的距离奇偶性给顶点染黑、白两色。证明：任意相邻的两个顶点颜色不同。<p>（1）删去任意边 <i>uv</i> 后，树 <i>T</i> 分成几支？设 <i>r</i> 在 <i>u</i> 所在分支，<i>r</i> 到 <i>v</i> 的唯一路径有何特点？</p><p>（2）据此比较 <i>u</i>、<i>v</i> 到 <i>r</i> 的距离，完成证明。</p></p><textarea class="work" style="--space:92px" id="w17" aria-label="第17题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q18"><p><b>18．</b><b>（选做）</b>证明：当 <span class="formula"><i>n</i> ≥ 2</span> 时，正整数列 <span class="formula">(<i>d</i><sub>1</sub>, …, <i>d<sub>n</sub></i>)</span> 能实现为一棵 <i>n</i> 阶树的度数列，当且仅当其和为 <span class="formula">2<i>n</i> − 2</span>。</p><textarea class="work" style="--space:96px" id="w18" aria-label="第18题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><footer>8　/　10</footer></section>
+<section id="s9" data-title="9　对点训练解析"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=2">第 7 讲　树　｜　课件第 2–13 页</a></header><div class="answer"><h2><span>参考解析</span></h2>
+<h4>一、对点训练</h4>
+<h4>1．连通与无回路在 m = n − 1 下等价</h4><p><b>示例：<i>V</i> = {1, 2, 3, 4, 5, 6}，<i>E</i> = {12, 23, 31, 45, 56}。</b></p>
+<p>（1）该图由一个三角形和一条三点路径组成，共 6 点 5 边，但既不连通（有两个分支），又含圈 1—2—3—1，两条定义条件同时违背。</p>
+<p>（2）不能。由定理 7.1.1，只要无回路且 <span class="formula"><i>m</i> = <i>n</i> − 1</span>，图就必定连通（否则 <i>k</i> ≥ 2 个分支时边数 <span class="formula"><i>n</i> − <i>k</i> ≤ <i>n</i> − 2</span>，矛盾）。</p>
+<h4>2．特别留意 1 阶平凡树</h4>
+<p>（1）错误，1 阶平凡树有 0 片树叶。（2）正确，非平凡树连通且 <span class="formula"><i>n</i> ≥ 2</span>，不存在孤立点，故每点度至少为 1，要么为 1（树叶），要么 <span class="formula">≥ 2</span>（分支点）。（3）正确，代入树叶数公式 <span class="formula">2 = 2 + ∑<sub><i>i</i>≥3</sub>(<i>i</i> − 2)<i>n<sub>i</sub></i></span> 得所有 <span class="formula"><i>n<sub>i</sub></i> = 0</span>（<span class="formula"><i>i</i> ≥ 3</span>），其余顶点度全为 2，连通无圈图只能是一条路径。</p>
+<h4>3．森林公式与加边效果</h4>
+<p>（1）由 <span class="formula"><i>k</i> = <i>n</i> − <i>m</i> = 15 − 9 = 6</span>，知森林由 6 棵树组成。（2）每条跨分支新边使分支数减 1，故至少再添 <span class="formula">6 − 1 = 5</span> 条边。（3）在同一分支内部添边不会连接不同分支，分支数仍为 6；且根据定理 7.1.1，该树内会闭合出唯一一个圈，所得图不再是森林。</p>
+<h4>4．树叶公式与总点数核算</h4>
+<p>（1）二度点不影响树叶数，故 <span class="formula"><i>n</i><sub>1</sub> = 2 + (3 − 2)×4 + (4 − 2)×2 = 10</span>。（2）总顶点数 <span class="formula"><i>n</i> = 10 + 4 + 2 + 5 = 21</span>，总边数 <span class="formula"><i>m</i> = 21 − 1 = 20</span>。验算度数和：<span class="formula">10×1 + 5×2 + 4×3 + 2×4 = 40 = 2×20</span>，完全吻合。</p>
+<h4>5．度数列先查正性，枚举再查邻接结构</h4>
+<p>（1）(3, 2, 2, 1, 0) 含 0，代表有孤立点，不可能连通，故不能成树；(3, 2, 1, 1, 1) 全为正整数且和为 <span class="formula">8 = 2×5 − 2</span>，能成树（如图 3 中间那棵）。（2）6 阶度数列 (3, 2, 2, 1, 1, 1) 对应的两棵非同构树：其一为 {12, 13, 14, 25, 56}，三度点 1 只邻接 1 个二度点（挂出长为 3 的支路）；其二为 {12, 13, 14, 25, 36}，三度点 1 邻接 2 个二度点（挂出两条长为 2 的支路）。</p>
+<h4>6．先定二部划分，再看同侧异侧</h4>
+<p>（1）从 A 出发按距离奇偶分组，得 {A, C, D} 与 {B, E, F}。（2）A 与 E 分属异侧，树中唯一路径 A—B—D—E 长为 3，添边 AE 得到长度为 4 的偶圈。（3）A 与 F 也在异侧，添边 AF 得到偶圈 A—B—D—F—A，长度为 4。</p></div><footer>9　/　10</footer></section>
+<section id="s10" data-title="10　易错训练解析"><header><strong>离散数学　知识清单</strong><a href="../离散数学/7.树.pdf#page=2">第 7 讲　树　｜　课件第 2–13 页</a></header><div class="answer"><h2><span>参考解析</span></h2>
+<h4>二、易错训练</h4>
+<p><b>1–8 题</b>　1．D　　2．A　　3．B　　4．C　　5．C　　6．C　　7．B　　8．C</p>
+<p><b>1．</b>三角形与三点路径的不交并可排除 A、C；六边形可排除 B。无回路且 <span class="formula"><i>m</i> = 6 − 1 = 5</span> 由定理 7.1.1 必为树。</p>
+<p><b>2．</b>10 阶树边数 <span class="formula"><i>m</i> = 10 − 1 = 9</span>，度数之和为 <span class="formula">2<i>m</i> = 18</span>。</p>
+<p><b>3．</b>由森林边数公式得 <span class="formula"><i>m</i> = <i>n</i> − <i>k</i> = 12 − 4 = 8</span>。</p>
+<p><b>4．</b>树叶数 <span class="formula"><i>n</i><sub>1</sub> = 2 + 2×(4 − 2) + 3×(3 − 2) = 9</span>，与二度点个数无关。</p>
+<p><b>5．</b>6 阶树度数和须为 10 且各项 ≥ 1。A 和为 11，B 含 0，D 和为 12，仅 C 满足条件。</p>
+<p><b>6．</b>课件例 7.1.1 给出 6 阶非同构无向树恰有 6 棵。　<b>7．</b>7 阶星形图星心度 6、有 6 片树叶；路径图恰有 2 片树叶。</p>
+<p><b>8．</b>同侧两点的唯一路径长为偶数，加新边后闭合出唯一奇圈。</p>
+<p><b>9．ABC。</b>A、B、C 均为定理 7.1.1 的等价条件。D 错在“无奇圈”不能排除偶圈，如四边形加 1 个孤立点（5 点 4 边无奇圈）不是树。</p>
+<p><b>10．ABC。</b>森林允许含 1 阶平凡树分支（孤立点），它有 0 片树叶，故 D 错。</p>
+<p><b>11．ABC。</b>树中每条边都是桥，删去任意一边即分为 2 支；分支点度 ≥ 2 必为割点，树叶删去后余图仍连通；完美匹配剥叶过程每步唯一。D 错在 6 阶度数列 (3,2,2,1,1,1) 有两棵非同构树。</p>
+<p><b>12．</b>分支数 <span class="formula">23 − 16 = 7</span>，连成一棵树至少需添 <span class="formula">7 − 1 = 6</span> 条边。</p>
+<p><b>13．</b>错误。若所选两点在二部划分的同侧，添边会产生奇圈，不再是二部图（如路径 A—B—C 添边 AC 成三角形）。</p>
+<p><b>14．</b>树叶数 <span class="formula">2 + (5 − 2)×1 + (3 − 2)×2 = 7</span>；总顶点数 <span class="formula">1 + 2 + 7 = 10</span>，故有 9 条边。</p>
+<p><b>15．</b>（1）树叶为 A、F、H（3 片），分支点为 B、C、D、E、G（5 个）。度数和 <span class="formula">1×3 + 2×4 + 3×1 = 14 = 2×7</span>，符合握手定理。（2）二部划分为 {A, C, E, H} 与 {B, D, F, G}。A、H 同侧，路径 A—B—C—G—H 长为 4，添边 AH 得长度为 5 的奇圈；A、F 异侧，路径 A—B—C—D—E—F 长为 5，添边 AF 得长度为 6 的偶圈。</p>
+<p><b>16．</b>存在。逐步删叶：叶 A 强制选 AB，删 A、B；叶 H 强制选 GH，删 G、H；此时 C 成新叶，强制选 CD，删 C、D；余下 EF 必选。故唯一完美匹配为 {AB, CD, EF, GH}。改挂 I 到 B 后，叶 A 强制选 AB，删去 A、B 后顶点 I 变成孤立点无法匹配，故新树不存在完美匹配。</p>
+<p><b>17．</b>（1）树中每条边都是桥，删去边 <i>uv</i> 后分成两支，<i>u</i>、<i>v</i> 分属两支。设 <i>r</i> 在 <i>u</i> 所在分支，则 <i>r</i> 到 <i>v</i> 的唯一路径必须先到达 <i>u</i>，再经边 <i>uv</i> 到达 <i>v</i>。（2）由此 <span class="formula"><i>d</i>(<i>r</i>, <i>v</i>) = <i>d</i>(<i>r</i>, <i>u</i>) + 1</span>，两距离奇偶性相反，故 <i>u</i> 与 <i>v</i> 必异色。</p>
+<p><b>18．</b>必要性由握手定理与 <span class="formula"><i>m</i> = <i>n</i> − 1</span> 直接得。充分性对 <i>n</i> 归纳：<span class="formula"><i>n</i> = 2</span> 时仅有 (1, 1)，对应一条边。设 <span class="formula"><i>n</i> − 1</span> 时成立，当 <span class="formula"><i>n</i> ≥ 3</span> 时，因平均度 <span class="formula">(2<i>n</i> − 2)/<i>n</i> &lt; 2</span> 且总和 <span class="formula">2<i>n</i> − 2 &gt; <i>n</i></span>，数列中既有 1 又有 <span class="formula">≥ 2</span> 的项。删去一个 1，并将某项 <span class="formula"><i>d<sub>k</sub></i> ≥ 2</span> 减 1，所得 <span class="formula"><i>n</i> − 1</span> 项正整数列之和为 <span class="formula">2(<i>n</i> − 1) − 2</span>。由归纳假设它可实现为一棵 <span class="formula"><i>n</i> − 1</span> 阶树，在对应减 1 的顶点上挂接一片新叶即得所求 <i>n</i> 阶树。</p>
+<p class="screen"><a href="../university_problem_bank.html">打开题库</a>　继续练习 DM07-01、DM07-02、DM07-03、DM07-04、DM07-06、DM07-07、DM07-08。　<a href="#s1">返回知识盘点</a></p></div><footer>10　/　10</footer></section></main></div><button class="study-ui" id="topBtn" hidden aria-label="返回顶部"></button>
+<script>
+const id=x=>document.getElementById(x);
+const icons={
+ book:'M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
+ warn:'M10.4 4a1.86 1.86 0 0 1 3.2 0l8 14a1.86 1.86 0 0 1-1.6 2.8H4A1.86 1.86 0 0 1 2.4 18ZM12 9v4m0 3.5v.2',
+ edit:'M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M19 2l3 3L12 15l-4 1 1-4Z',
+ answer:'M9 18h6M10 21h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7Z',
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6ZM17 11.5h1',
+ list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+ save:'M7 18H6a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13.5-1.3A5.3 5.3 0 0 1 18 18h-1M9 14l2 2 4-4',
+ next:'M9 6l6 6-6 6',up:'M5 12l7-7 7 7M12 5v15',down:'M6 9l6 6 6-6',
+ file:'M14 2H5v20h14V7ZM14 2v6h5M9 12h6M9 16h5',
+ bank:'M4 4v16M9 4v16M14 5l5 15',
+ close:'M6 6l12 12M18 6L6 18',touch:'M9 12V6a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v3q0 7-7 7-4 0-6-3l-4-5q-1-3 2-2l3 2v-2M4 8a6.5 6.5 0 0 1 13-2'
+};
+const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
+const all=selector=>[...document.querySelectorAll(selector)];
+all('[data-icon]').forEach(s=>s.outerHTML=icon(s.dataset.icon));
+id('openMenu').innerHTML=icon('list');
+id('closeMenu').innerHTML=icon('close');
+id('topBtn').innerHTML=icon('up');
+id('topBtn').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+let font=17;
+try{font=Number(localStorage.getItem('dm07-size'))||17}catch{}
+function size(change){
+ font=Math.min(22,Math.max(15,font+change));
+ document.documentElement.style.setProperty('--text',font+'px');
+ id('fontSize').textContent=font;
+ id('less').disabled=font===15;
+ id('more').disabled=font===22;
+ try{localStorage.setItem('dm07-size',String(font))}catch{}
+}
+id('more').onclick=()=>size(1);id('less').onclick=()=>size(-1);size(0);
+const contents=[
+ ['book','知识盘点',['无向树与森林的基本概念','树的六个等价刻画定理','森林边数公式与连通分支','树叶数下界与度数计算','树的度数列与非同构树枚举','树的二部性与唯一完美匹配']],
+ ['warn','易错汇总',['只看边数判树','平凡树与树叶边界','森林分支数与添边','二度点与树叶公式','度数列含零与同构遗漏','添边后的圈长奇偶性']],
+ ['edit','易错训练',['选择题　1–11','综合题　12–18']],
+ ['answer','参考解析',['对点训练解析','易错训练解析']]
+];
+function addLabel(el,content,tag='span'){
+ const label=document.createElement(tag);label.className='study-ui';label.innerHTML=content;el.append(label);return label
+}
+function replaceForScreen(el,html){
+ const print=document.createElement('span');print.className='print-only';
+ while(el.firstChild)print.append(el.firstChild);
+ el.append(print);return addLabel(el,html)
+}
+all('h2').forEach((h,i)=>{
+ const group=contents[Math.min(i,3)];
+ h.insertAdjacentHTML('afterbegin',icon(group[0]));
+ const link=h.closest('section').querySelector('header a').cloneNode(false);
+ link.className='source';link.target='_blank';link.rel='noopener';
+ link.innerHTML=icon('file')+'查看课件';h.append(link)
+});
+const num=n=>String(n+1).padStart(2,'0');
+all('h3').forEach((h,i)=>{
+ h.id='topic'+i;const page=h.querySelector('small').textContent.split('　');
+ const heading=replaceForScreen(h,'<em>'+num(i)+'</em><b>'+contents[0][2][i]+'</b><small class="'+(i>3?'later':'')+'">'+page[0]+'</small>');
+ const ref=document.querySelector('#s1 h2 .source').cloneNode(false);
+ ref.hash='page='+page[1].match(/\d+/)[0];
+ ref.innerHTML=icon('file')+page[1];
+ heading.append(ref)
+});
+all('.error').forEach((item,i)=>{
+ item.id='err'+i;replaceForScreen(item,'<em>'+num(i)+'</em>'+item.textContent.split('　')[1]);
+});
+all('.note strong').forEach(el=>el.insertAdjacentHTML('afterbegin',icon('warn')));
+all('.example').forEach((el,i)=>{
+ const solution=el.nextElementSibling;
+ solution.id='solution'+i;
+ const button=addLabel(el,'','button');
+ button.classList.add('example-control');button.setAttribute('aria-controls',solution.id);
+ const toggle=visible=>{
+  solution.classList.toggle('hide-solution',!visible);
+  button.setAttribute('aria-expanded',String(visible));
+  button.innerHTML=(visible?'收起解析':'查看解析')+icon('down');
+ };
+ button.onclick=()=>toggle(solution.classList.contains('hide-solution'));toggle(true)
+});
+const anchors=[all('h3'),all('.error'),[id('s7'),id('s8')],[id('s9'),id('s10')]];
+let active=-1,activeGroup=-1,links=[];
+const chapters=contents.map(([name,title,entries],g)=>{
+ const chapter=document.createElement('div');chapter.className='chapter';
+ chapter.innerHTML='<button aria-expanded="false" aria-controls="unit'+g+'">'+icon(name)+title+icon('down')+'</button><div id="unit'+g+'" class="subnav" hidden></div>';
+ const button=chapter.firstChild,panel=chapter.lastChild;
+ entries.forEach((entry,n)=>{
+  const a=document.createElement('a');a.href='#'+anchors[g][n].id;
+  a.innerHTML='<em>'+num(n)+'</em>'+entry;
+  a.onclick=()=>menu(false);panel.append(a);links.push({a,g,target:anchors[g][n]})
+ });
+ const setOpen=open=>{panel.hidden=!open;button.setAttribute('aria-expanded',String(open))};
+ button.onclick=()=>setOpen(panel.hidden);id('sections').append(chapter);
+ return {chapter,setOpen}
+});
+const mq=matchMedia('(max-width:900px)');
+function menu(open){
+ document.body.classList.toggle('menu',open);
+ id('openMenu').setAttribute('aria-expanded',String(open));
+ if(open)id('closeMenu').focus();
+ else if(mq.matches && id('side').contains(document.activeElement))id('openMenu').focus({preventScroll:true});
+}
+id('openMenu').onclick=()=>menu(true);
+id('closeMenu').onclick=id('dim').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+mq.addEventListener('change',()=>menu(false));
+function update(){
+ const pos=window.scrollY,total=Math.max(document.documentElement.scrollHeight-innerHeight,1);
+ document.querySelector('.reading').style.width=(100*Math.max(0,Math.min(1,pos/total)))+'%';
+ id('topBtn').hidden=pos<450;
+ const y=mq.matches?147:178;
+ let n=0;links.forEach(({target},i)=>{if(target.getBoundingClientRect().top<=y)n=i});
+ if(pos>=total-3)n=links.length-1;
+ if(n===active)return;
+ if(active>=0)links[active].a.removeAttribute('aria-current');
+ const item=links[n];item.a.setAttribute('aria-current','location');
+ if(activeGroup!==item.g){
+  chapters.forEach(({chapter,setOpen},i)=>{chapter.classList.toggle('active',i===item.g);setOpen(i===item.g)});
+  activeGroup=item.g
+ }
+ active=n;
+}
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);addEventListener('load',update);
+update();
+for(const b of document.querySelectorAll('[data-for]')) b.onclick=()=>{const a=id(b.dataset.for);a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden));b.textContent=a.hidden?'查看解析':'收起解析'};
+const keys=['D','A','B','C','C','C','B','C','ABC','ABC','ABC'];
+id('score').onclick=()=>{
+let right=0,missing=0;
+keys.forEach((key,i)=>{
+ const t=id('q'+(i+1)),selected=[...t.querySelectorAll('input:checked')].map(el=>el.value).join('');
+ let mark=t.querySelector('.check');if(!mark){mark=document.createElement('div');mark.className='check';t.append(mark)}
+ mark.dataset.status=!selected?'missing':selected===key?'right':'wrong';
+ if(!selected){missing++;mark.textContent='尚未作答'}
+ else if(selected===key){right++;mark.textContent='正确'}
+ else mark.textContent='再想一想。参考答案为 '+key+'，详见第 10 页。'
+});
+id('marks').textContent='答对 '+right+' 题，未答 '+missing+' 题。'
+};
+for(const n of [12,13,14]){const t=document.createElement("textarea");t.className="work short screen";t.id="w"+n;t.setAttribute("aria-label","第"+n+"题作答");t.placeholder="写下答案"+(n===13?"和理由":"");id("q"+n).append(t)}
+const fields=[...document.querySelectorAll('textarea,input')],storage='dm07-handout-v2';
+function save(){updateProgress();try{localStorage.setItem(storage,JSON.stringify(fields.map(e=>e.tagName==='INPUT'?e.checked:e.value)))}catch{id('autosave').textContent='存储不可用，仅当前页面有效'}}
+try{let data=JSON.parse(localStorage.getItem(storage)||'[]');fields.forEach((e,i)=>{if(e.tagName==='INPUT')e.checked=!!data[i];else e.value=data[i]||''})}catch{}
+fields.forEach(e=>e.addEventListener('input',()=>{save();if(e.tagName==='INPUT'){e.closest('.task').querySelector('.check')?.remove();id('marks').textContent=''}}))
+function updateProgress(){
+ const written=all('textarea').filter(t=>t.value.trim().length).length;
+ const chosen=new Set(all('.options input:checked').map(el=>el.name)).size;
+ id('count').textContent=(written+chosen)+' / 24';
+ id('bar').style.width=(written+chosen)*100/24+'%';
+}
+updateProgress();
+</script></body></html>

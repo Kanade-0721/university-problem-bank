@@ -1,0 +1,2019 @@
+{
+  "id": "theoretical-mechanics-l13-l28",
+  "name": "理论力学（L13–L28）",
+  "code": "PHYS-TM · L13–L28",
+  "description": "对应质点动力学至刚体动能定理（L13–L28）共 16 讲，精选剑桥大学、清华大学、MIT、哈佛大学、中科大、上海交大、加州理工、UCSD 与康奈尔大学共 9 所海内外名校 111 道完整未删节原题，完整保留所有小问、考点、出处与示意图。",
+  "units": [
+    {
+      "id": "L13",
+      "code": "L13",
+      "name": "质点动力学"
+    },
+    {
+      "id": "L14",
+      "code": "L14",
+      "name": "振动问题"
+    },
+    {
+      "id": "L15",
+      "code": "L15",
+      "name": "相平面分析"
+    },
+    {
+      "id": "L16",
+      "code": "L16",
+      "name": "二维三维运动"
+    },
+    {
+      "id": "L17",
+      "code": "L17",
+      "name": "有心力问题"
+    },
+    {
+      "id": "L18",
+      "code": "L18",
+      "name": "行星运动"
+    },
+    {
+      "id": "L19",
+      "code": "L19",
+      "name": "有约束的运动"
+    },
+    {
+      "id": "L20",
+      "code": "L20",
+      "name": "非惯性系质点动力学"
+    },
+    {
+      "id": "L21",
+      "code": "L21",
+      "name": "非惯性系和质点系动量定理"
+    },
+    {
+      "id": "L22",
+      "code": "L22",
+      "name": "质点系动量定理"
+    },
+    {
+      "id": "L23",
+      "code": "L23",
+      "name": "冲击与碰撞"
+    },
+    {
+      "id": "L24",
+      "code": "L24",
+      "name": "变质量系统"
+    },
+    {
+      "id": "L25",
+      "code": "L25",
+      "name": "质点系刚体动量矩"
+    },
+    {
+      "id": "L26",
+      "code": "L26",
+      "name": "刚体定轴转动"
+    },
+    {
+      "id": "L27",
+      "code": "L27",
+      "name": "刚体平面运动"
+    },
+    {
+      "id": "L28",
+      "code": "L28",
+      "name": "动能定理"
+    }
+  ],
+  "questions": [
+    {
+      "id": "MIT-01",
+      "unitId": "L13",
+      "title": "指数形式速度相关阻力作用下的一维质点运动",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.01SC Classical Mechanics, Fall 2016, Problem Set 4, Problem 2 (\"Velocity Dependent Force\")",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ff43aae2332b3882ac4a4727301cec56_MIT8_01F16_pset4.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "速度相关阻力",
+        "一维牛顿第二定律",
+        "可分离变量微分方程",
+        "初值积分"
+      ],
+      "statementZh": "一个质量为 $m$ 的质点平行于 $x$ 轴运动，受到一个与其运动方向相反的速度相关力的作用。该力由下式给出：\n$$\\vec{F} = -b e^{cv}\\,\\hat{\\mathbf{i}}$$\n其中 $b$ 是正的常数（单位 $\\mathrm{N}$），$c$ 也是正的常数（单位 $\\mathrm{s\\cdot m^{-1}}$），$v$ 是速率，即质点速度的大小（单位 $\\mathrm{m\\cdot s^{-1}}$）。如果在 $t = 0$ 时，质点以速率 $v_0$ 运动，求速率 $v(t)$ 作为时间 $t$ 的函数。请用下列部分或全部变量表示你的答案：$b$、$m$、$t$、$c$ 和 $v_0$。",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 官方 PDF 第 2 页，文字完全自洽，配图仅标示单位矢量与速度方向。"
+    },
+    {
+      "id": "MIT-02",
+      "unitId": "L14",
+      "title": "无驱动阻尼与有驱动一维谐振子的完整综述",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.223 Classical Mechanics II, January IAP 2017, Problem Set 3, Problem 27",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/mit8_223_iap17_pset3_sol.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "阻尼谐振子",
+        "欠阻尼/临界/过阻尼",
+        "简谐受迫振动",
+        "稳态解与相位滞后"
+      ],
+      "statementZh": "(a) 无驱动阻尼谐振子的运动方程为：\n$$m\\ddot{x} = -\\lambda \\dot{x} - kx$$\n使用试探解 $x(t) = e^{-ct}$，将其代入方程，并证明根据振子处于欠阻尼、临界阻尼或过阻尼状态，存在以下三种形式的解：\ni) $x(t) = e^{-\\Lambda t}[A\\sin\\omega t + B\\cos\\omega t]$\nii) $x(t) = e^{-\\Lambda t}[At + B]$\niii) $x(t) = Ae^{\\Lambda_1 t} + Be^{\\Lambda_2 t}$\n请用 $m$、$\\lambda$ 和 $k$ 分别求出每一种情形下的各 $\\Lambda$ 值（或 $\\Lambda_1, \\Lambda_2$）和 $\\omega$ 值。（注：$k$ 为保守势能 $U(x) = \\frac{1}{2}kx^2$ 中的“弹簧常数”，$\\lambda$ 为阻尼系数，$m$ 为质量。）\n\n(b) 一个受迫阻尼简谐振子满足方程：\n$$m\\ddot{x} = -\\lambda \\dot{x} - kx + C\\sin\\omega t$$\n其解的形式为 $x(t) = x_I(t) + x_{II}(t)$，其中 $x_I(t)$ 为瞬态解，并具有 (a) 部分所述解的形式。证明稳态解 $x_{II}(t)$ 具有如下形式：\n$$x_{II}(t) = \\frac{D}{\\sqrt{(\\omega^2 - \\omega_0^2)^2 + \\Gamma^2}}\\sin(\\omega t + \\varphi)$$\n并用描述振子性质的常数（$m$、$\\lambda$ 和 $k$）以及驱动项常数（$C$ 和 $\\omega$）表示出 $\\omega_0$、$D$、$\\Gamma$ 和 $\\varphi$。",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 8.223 官方 PDF 第 3 页，无配图，文字完全自洽。"
+    },
+    {
+      "id": "MIT-03",
+      "unitId": "L15",
+      "title": "非线性振子极限环与不动点的分岔分析",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.09 Classical Mechanics III, Fall 2014, Problem Set 10, Problem 4 (\"Bifurcation of a Limit Cycle and Fixed Point\")",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/0ad09728f91e71df7842b636caeec473_MIT8_09F14_pset10.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "相平面一阶方程组",
+        "不动点线性稳定性",
+        "极限环",
+        "Hopf 分岔"
+      ],
+      "statementZh": "考虑一个由以下方程支配的系统：\n$$\\ddot{x} + a\\dot{x}(x^2 + \\dot{x}^2 - 1) + x = 0$$\n(a) [4 分] 令 $\\dot{x} = w$，写出相应的一阶微分方程组。证明当 $a \\neq 0$ 时，该系统具有一个圆形极限环，并求出其振幅和周期。（你可以利用 (c) 部分的结果来论证它是孤立的，因此应在此处或 (c) 部分中加以说明。）\n\n(b) [4 分] 找出 $a > 0$、$a < 0$ 和 $a = 0$ 时所有的不动点并对其进行分类。判定所有情形下的稳定性。判定不动点的类型，但对于处于临界边界的情形，不必超出线性分析的范围。根据不动点的稳定性以及极限环外侧 $\\dot{w}$ 的行为，提出关于该极限环何时稳定、不稳定或半稳定的猜想/结论。\n\n(c) [4 分] 将变量变换为极坐标 $x = r\\cos\\theta$ 和 $w = r\\sin\\theta$。推导关于 $\\dot{r}$ 的一阶方程，并用它来证明你在 (b) 部分中的结论。由此确定该极限环与不动点发生分岔的分岔点。为这一分岔起一个合理的名称会是什么？",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 8.09 官方 PDF 第 3 页，经典非线性相平面与 Hopf 分岔综合题。"
+    },
+    {
+      "id": "MIT-04",
+      "unitId": "L16",
+      "title": "低速线性阻力下液体中的二维平抛运动",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.01SC Classical Mechanics, Fall 2016, Problem Set 4, Problem 5 (\"Drag Force at Low Speeds\")",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ff43aae2332b3882ac4a4727301cec56_MIT8_01F16_pset4.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "二维平抛与线性阻力",
+        "直角坐标系分解",
+        "一阶线性微分方程",
+        "终端速度"
+      ],
+      "statementZh": "在低速情形下（特别是在液体中），流体阻力可近似表示为 $\\vec{F} = -C\\vec{v}$，其中 $C$ 为正常数。在 $t = 0$ 时刻，一个质量为 $m$ 的小球以纯水平初速度 $u$ 沿 $+x$ 方向射入液体中（竖直方向初速度为零），重力加速度为 $g$。选取 $+x$ 轴水平向右、$+y$ 轴竖直向下的直角坐标系：\n(a) 求 $t > 0$ 时小球加速度的 $x$ 分量（用 $v_x, C, g, m, u$ 中的部分或全部变量表示）。\n(b) 求 $t > 0$ 时小球加速度的 $y$ 分量（用 $v_y, C, g, m, u$ 中的部分或全部变量表示）。\n(c) 利用 (a) 部分的结果，求水平速度分量 $v_x(t)$。\n(d) 利用 (b) 部分的结果，求竖直速度分量 $v_y(t)$。\n(e) 求终端速度的水平分量 $v_{xT}$。\n(f) 求终端速度的竖直分量 $v_{yT}$。",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 8.01SC Fall 2016 Problem Set 4 PDF 第 5 页，共 6 小问。"
+    },
+    {
+      "id": "CAM-07",
+      "unitId": "L17",
+      "title": "反立方附加项有心力场中的比内方程与拱点进动",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 2, Q5",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7b.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "有心力比内方程",
+        "轨道微分方程",
+        "拱点角与轨道进动",
+        "闭合轨道条件"
+      ],
+      "statementZh": "一个单位质量的质点 $P$ 在平面内受如下有心力作用而运动：\n$$F(r) = -\\frac{\\lambda}{r^3} - \\frac{\\mu}{r^2},$$\n其中 $\\lambda$ 和 $\\mu$ 为正常数。写出 $u(\\theta)$ 所满足的微分方程，其中 $u = 1/r$。\n\n已知质点 $P$ 从点 $r = r_0,\\; \\theta = 0$ 处以垂直于 $OP$ 方向的速率 $V$ 射出，在假设满足\n$$\\lambda < V^2 r_0^2 < 2\\mu r_0 + \\lambda$$\n的条件下，求轨道方程。请解释这些不等式的物理意义。证明在相邻两个拱点（距离中心最远或最近的点）之间，位矢转过的角度为\n$$\\pi\\left(1 - \\frac{\\lambda}{V^2 r_0^2}\\right)^{-1/2}.$$\n在什么条件下该轨道是一条闭合曲线？",
+      "statementOrig": "A particle $P$ of unit mass moves in a plane under a central force\n$$F(r) = -\\frac{\\lambda}{r^3} - \\frac{\\mu}{r^2},$$\nwhere $\\lambda$ and $\\mu$ are positive constants. Write down the differential equation satisfied by $u(\\theta)$, where $u = 1/r$.\n\nGiven that $P$ is projected with speed $V$ from the point $r = r_0, \\theta = 0$ in the direction perpendicular to $OP$, find the equation of the orbit under the assumptions\n$$\\lambda < V^2 r_0^2 < 2\\mu r_0 + \\lambda.$$\nExplain the significance of these inequalities. Show that between consecutive apsides (points of greatest or least distance) the radius vector turns through an angle\n$$\\pi\\left(1 - \\frac{\\lambda}{V^2 r_0^2}\\right)^{-1/2}.$$\nUnder what condition is the orbit a closed curve?",
+      "notes": "剑桥数学荣誉学位考试（Tripos Part IA）经典有心力进动题，完全自洽无需配图。"
+    },
+    {
+      "id": "MIT-05",
+      "unitId": "L18",
+      "title": "地球圆轨道之间的霍曼转移（Hohmann Transfer）与能量计算",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.01SC Classical Mechanics, Spring 2022 / Fall 2016, Chapter 25: Celestial Mechanics, Example 25.4 (\"Transfer Orbit\")",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter25new.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "霍曼转移轨道",
+        "开普勒椭圆轨道",
+        "角动量与机械能守恒",
+        "变轨速度增量"
+      ],
+      "statementZh": "一艘质量为 $m_s = 3.00\\times 10^3\\ \\mathrm{kg}$ 的航天器在半径为 $2R_e = 1.28\\times 10^4\\ \\mathrm{km}$ 的地球圆轨道上运行，拟将其转移至半径为 $4R_e$ 的共面圆轨道（已知地球质量 $M_e = 5.97\\times 10^{24}\\ \\mathrm{kg}$）：\n(a) 求完成该轨道转移所需的最小能量消耗 $\\Delta E$。\n(b) 采用从内圆轨道上点 $A$ 切入、在外圆轨道上点 $B$ 切出的椭圆转移轨道（即霍曼转移轨道），分别求在交点 $A$ 和点 $B$ 处所需的速度增量 $\\Delta v_A$ 和 $\\Delta v_B$。",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 8.01SC Chapter 25 官方讲义 PDF 第 28 页。"
+    },
+    {
+      "id": "CAM-08",
+      "unitId": "L18",
+      "title": "引力势中的四类开普勒轨道守恒律综合题",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 2, Q2",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7b.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "地球同步轨道",
+        "抛物线与圆轨道速度比",
+        "椭圆近心点与远心点",
+        "双曲线散射最近距离"
+      ],
+      "statementZh": "在以下各轨道问题中，质点在引力势 $\\Phi_g(r) = -k/r$（$k > 0$）中运动。请仅利用能量守恒、角动量守恒以及（针对圆轨道的）径向运动方程来回答全部问题：\n(a) 证明赤道平面内地球同步卫星的轨道半径 $R$ 近似为 $(28)^{-2/3} R_M$，其中 $R_M$ 为月球绕地球运行的轨道半径。\n(b) 一个质点沿抛物线轨道运动，另一个质点沿圆轨道运动。证明若它们经过同一点，则它们在该点的速率之比为 $\\sqrt{2}$。对于绕地球做圆周运动的卫星，其轨道速率与逃逸速度之间有什么关系？如果两质点并非经过同一点，而是具有相同的单位质量角动量，证明抛物线轨道的近心点距离等于圆轨道半径的一半。\n(c) 一个质点以单位质量角动量 $h$ 沿椭圆轨道运动，焦点到近心点（距焦点最近点）和远心点（距焦点最远点）的距离分别为 $p$ 和 $q$。证明\n$$h^2\\left(\\frac{1}{p} + \\frac{1}{q}\\right) = 2k.$$\n并证明质点在近心点的速率 $V$ 与沿半径为 $p$ 的圆轨道运动的质点速率 $v$ 满足 $(1 + p/q)V^2 = 2v^2$。\n(d) 质点 $P$ 最初位于距原点很远处，以速率 $v$ 沿某条轨迹运动；若无任何力作用，该轨迹将是一条距原点最短距离为 $b$ 的直线。设 $P$ 实际轨迹与原点的最短距离为 $d$，证明 $2kd = v^2(b^2 - d^2)$。",
+      "statementOrig": "In these orbital questions, the particles move in a gravitational potential $\\Phi_g(r) = -k/r$ with $k > 0$. In what follows, you should answer all questions using only energy and angular momentum conservation, and (for the circular orbits) the radial component of the equation of motion.\n(a) Show that the radius, $R$, of the orbit of a satellite in geostationary orbit (in the equatorial plane) is approximately $(28)^{-2/3}R_M$, where $R_M$ is the radius of the Moon's orbit around the Earth.\n(b) One particle moves in a parabolic orbit and another particle moves in a circular orbit. Show that if they pass through the same point then the ratio of their speeds at this point is $\\sqrt{2}$. For a satellite orbiting the Earth in a circular orbit, what is the relationship between its orbital speed and its escape velocity? If, instead of passing through the same point, the particles have the same angular momentum per unit mass, show that the periapsis distance of the parabola is half the radius of the circle.\n(c) A particle moves with angular momentum $h$ per unit mass in an ellipse, for which the distances from the focus to the periapsis (closest point to focus) and apoapsis (furthest point) are $p$ and $q$, respectively. Show that\n$$h^2\\left(\\frac{1}{p} + \\frac{1}{q}\\right) = 2k.$$\nShow also that the speed $V$ of the particle at the periapsis is related to the speed $v$ of a particle moving in a circular orbit of radius $p$ by $(1 + p/q)V^2 = 2v^2$.\n(d) A particle $P$ is initially at a very large distance from the origin moving with speed $v$ on a trajectory that, in the absence of any force, would be a straight line for which the shortest distance from the origin is $b$. The shortest distance between $P$'s actual trajectory and the origin is $d$. Show that $2kd = v^2(b^2 - d^2)$.",
+      "notes": "四大经典圆锥曲线轨道小题一次打通，完全自洽无需配图。"
+    },
+    {
+      "id": "MIT-06",
+      "unitId": "L19",
+      "title": "匀速旋转光滑细杆上的珠子运动与约束力分析",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT 8.012 Physics I: Classical Mechanics, Fall 2008, Final Exam, Problem 6 (\"Bead on a Spinning Rod\")",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d81322125af1816e7adc21bf498701bc_final_sol.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "极坐标运动方程",
+        "有约束质点运动",
+        "约束反力",
+        "离心力与科里奥利力"
+      ],
+      "statementZh": "一个质量为 $M$ 的珠子套在一根光滑刚性细杆上，细杆绕其一端以恒定角速度 $\\omega$ 旋转。珠子最初被固定在距杆端 $r_0$ 处。将珠子视为质点并忽略重力：\n(a) [5 分] 为使珠子保持在 $r_0$ 处不动，需要施加多大的力？请说明该力的大小与方向。\n(b) [5 分] 释放珠子后，求珠子在惯性参考系中以极坐标 $(r(t), \\theta(t))$ 表示的位置随时间的变化函数。\n(c) [5 分] 在随细杆一起旋转的参考系中计算珠子所受的惯性力（虚构力）。在旋转参考系和惯性参考系中，细杆对珠子施加的真实约束力分别是什么？",
+      "statementOrig": "",
+      "notes": "原题详见 MIT OCW 8.012 Fall 2008 期末考卷解答 PDF 第 18 页。",
+      "figureCaption": "示意图：匀速旋转光滑细杆上的珠子（极坐标与角速度 ω）",
+      "figureSvg": "<svg viewBox=\"0 0 320 150\" class=\"w-full max-w-xs mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e40af\"/></marker></defs>\n      <line x1=\"50\" y1=\"120\" x2=\"290\" y2=\"120\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\" stroke-width=\"1.2\"/>\n      <line x1=\"50\" y1=\"120\" x2=\"255\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"50\" cy=\"120\" r=\"5\" fill=\"#1e293b\"/>\n      <circle cx=\"165\" cy=\"72\" r=\"10\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"76\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">M</text>\n      <path d=\"M 110 120 A 60 60 0 0 0 105 97\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.4\" marker-end=\"url(#arr)\"/>\n      <text x=\"115\" y=\"110\" font-size=\"12\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">θ = ωt</text>\n      <text x=\"95\" y=\"88\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">r(t)</text>\n      <text x=\"36\" y=\"135\" font-size=\"11\" font-family=\"serif\" fill=\"#334155\">O</text>\n    </svg>"
+    },
+    {
+      "id": "CAM-01",
+      "unitId": "L20",
+      "title": "地球旋转参考系中北向发射子弹的科里奥利东偏",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 2, Q9",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7b.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "旋转参考系运动方程",
+        "科里奥利力",
+        "微扰展开",
+        "地球自转东偏效应"
+      ],
+      "statementZh": "一颗质量为 $m$ 的子弹，在一个相对于惯性系以恒定角速度 $\\boldsymbol{\\omega}$ 旋转的参考系中，从点 $\\mathbf{r}_0$ 以初速度 $\\mathbf{u}$ 发射。子弹在旋转参考系中受到恒定的重力 $m\\mathbf{g}$ 作用。利用矢量运动方程并忽略 $|\\boldsymbol{\\omega}|^2$ 阶项，证明在时刻 $t$，旋转参考系中测得的子弹位置矢量近似为\n$$\\mathbf{r}_0 + \\mathbf{u} t + \\left(\\frac{1}{2}\\mathbf{g} - \\boldsymbol{\\omega} \\times \\mathbf{u}\\right)t^2 + \\frac{1}{3}(\\mathbf{g} \\times \\boldsymbol{\\omega})t^3.$$\n假设子弹在北半球纬度 $\\theta$ 处的海平面发射，发射方向在向北的铅垂面内与竖直向上成 $\\pi/4$ 角。证明当子弹落回海平面时（忽略地球表面曲率），它向东偏移的距离近似等于\n$$\\frac{\\sqrt{2}\\,\\omega |\\mathbf{u}|^3}{3g^2}(3\\sin\\theta - \\cos\\theta),$$\n其中 $\\omega$ 为地球自转角速度。请计算在北纬 $52^\\circ$ 处、当 $|\\mathbf{u}| = 1000\\ \\mathrm{m\\,s^{-1}}$ 时该偏移量的近似大小。",
+      "statementOrig": "A bullet of mass $m$ is fired from a point $\\mathbf{r}_0$ with velocity $\\mathbf{u}$ in a frame that rotates with constant angular velocity $\\boldsymbol{\\omega}$ relative to an inertial frame. The bullet is subject to a gravitational force $m\\mathbf{g}$ which is constant in the rotating frame. Using the vector equation of motion and neglecting terms of order $|\\boldsymbol{\\omega}|^2$, show that the bullet's position vector measured in the rotating frame is approximately\n$$\\mathbf{r}_0 + \\mathbf{u} t + \\left(\\tfrac{1}{2}\\mathbf{g} - \\boldsymbol{\\omega} \\times \\mathbf{u}\\right)t^2 + \\tfrac{1}{3}(\\mathbf{g} \\times \\boldsymbol{\\omega})t^3$$\nat time $t$. Suppose that the bullet is projected from sea level on the Earth at latitude $\\theta$ in the northern hemisphere, at an angle $\\pi/4$ from the upward vertical and in a northward direction. Show that when the particle returns to sea level (neglecting the curvature of the Earth's surface), it has been deflected to the east by an amount approximately equal to\n$$\\frac{\\sqrt{2}\\,\\omega|\\mathbf{u}|^3}{3g^2}(3\\sin\\theta - \\cos\\theta),$$\nwhere $\\omega$ is the angular speed of the Earth. Evaluate the approximate size of this deflection at latitude $52^\\circ$ N for $|\\mathbf{u}| = 1000\\ \\mathrm{m\\,s^{-1}}$.",
+      "notes": "北纬 52° 为英国剑桥所在地纬度，极具剑桥 Tripos 特色。"
+    },
+    {
+      "id": "CAM-02",
+      "unitId": "L21",
+      "title": "绕顶点旋转的正方形光滑线框上小珠的运动与约束力",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 3, Q1",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "旋转参考系加速度公式",
+        "离心力与科里奥利力",
+        "量纲分析",
+        "约束反力"
+      ],
+      "statementZh": "一个正方形线框 $ABCD$ 由细光滑金属丝制成，边长为 $2a$。该线框处于水平面内，并绕通过顶点 $A$ 的竖直轴以恒定角速度 $\\omega$ 旋转。一个可在金属丝上滑动的小珠最初静止于边 $BC$ 的中点处。选取固定于线框上的坐标轴，并令 $x$ 为小珠在边 $BC$ 上距顶点 $B$ 的距离。写出小珠在旋转参考系中的位置矢量。利用旋转参考系中加速度的标准表达式，证明\n$$\\ddot{x} - \\omega^2 x = 0.$$\n由此证明小珠到达线框某个顶点所需的时间为 $\\omega^{-1}\\cosh^{-1} 2$。利用量纲分析解释为什么该时间与 $a$ 无关。求线框对小珠施加的作用力大小的表达式。",
+      "statementOrig": "A square hoop $ABCD$ is made of fine smooth wire and has side length $2a$. The hoop is horizontal and rotating with constant angular speed $\\omega$ about a vertical axis through $A$. A small bead that can slide on the wire is initially at rest at the midpoint of the side $BC$. Choose axes fixed relative to the hoop, and let $x$ be the distance of the bead from the vertex $B$ on the side $BC$. Write down the position vector of the bead in the rotating frame. Using the standard expression for acceleration in a rotating frame, show that\n$$\\ddot{x} - \\omega^2 x = 0.$$\nHence show that the time that the bead takes to reach a corner of the hoop is $\\omega^{-1}\\cosh^{-1} 2$. Using dimensional analysis, explain why this time is independent of $a$. Obtain an expression for the magnitude of the force exerted by the hoop on the bead.",
+      "notes": "旋转非惯性系与约束力、量纲分析的经典结合题。"
+    },
+    {
+      "id": "CAM-03",
+      "unitId": "L22",
+      "title": "质点系对原点与对质心角动量定理的关系推导",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 3, Q2",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7c.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "质点系动量定理",
+        "质心运动",
+        "柯尼希角动量分解",
+        "对质心的角动量定理"
+      ],
+      "statementZh": "在一个质点系中，第 $i$ 个质点质量为 $m_i$，相对于固定原点的位置矢量为 $\\mathbf{r}_i$。该系统的质心位于 $\\mathbf{R}$。证明系统对原点的总角动量 $\\mathbf{L}$ 与对质心的总角动量 $\\mathbf{L}_c$ 满足关系\n$$\\mathbf{L}_c = \\mathbf{L} - \\mathbf{R} \\times \\mathbf{P},$$\n其中 $\\mathbf{P}$ 为系统的总线性动量。已知 $d\\mathbf{P}/dt = \\mathbf{F}$（其中 $\\mathbf{F}$ 为总外力），且 $d\\mathbf{L}/dt = \\mathbf{G}$（其中 $\\mathbf{G}$ 为对原点的总外力矩），证明\n$$\\frac{d\\mathbf{L}_c}{dt} = \\mathbf{G}_c,$$\n其中 $\\mathbf{G}_c$ 为对质心的总外力矩。",
+      "statementOrig": "In a system of particles, the $i$th particle has mass $m_i$ and position vector $\\mathbf{r}_i$ with respect to a fixed origin. The centre of mass of the system is at $\\mathbf{R}$. Show that $\\mathbf{L}$, the total angular momentum of the system about the origin, and $\\mathbf{L}_c$, the total angular momentum of the system about the centre of mass, are related by\n$$\\mathbf{L}_c = \\mathbf{L} - \\mathbf{R} \\times \\mathbf{P},$$\nwhere $\\mathbf{P}$ is the total linear momentum of the system. Given that $d\\mathbf{P}/dt = \\mathbf{F}$, where $\\mathbf{F}$ is the total external force, and $d\\mathbf{L}/dt = \\mathbf{G}$ where $\\mathbf{G}$ is the total external torque about the origin, show that\n$$\\frac{d\\mathbf{L}_c}{dt} = \\mathbf{G}_c,$$\nwhere $\\mathbf{G}_c$ is the total external torque about the centre of mass.",
+      "notes": "理论力学基础定理证明题，直接衔接 L22 质点系动量定理与 L25 动量矩定理。"
+    },
+    {
+      "id": "CAM-04",
+      "unitId": "L22",
+      "title": "相互引力作用下的双质点系与等大反向瞬时冲量",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 3, Q4",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7c.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "质心运动定理",
+        "约化质量",
+        "冲量与动量变化",
+        "双体引力最小间距"
+      ],
+      "statementZh": "质量分别为 $m_1$ 和 $m_2$ 的两个质点在相互万有引力作用下运动。从第一性原理出发，证明量\n$$\\frac{1}{2}\\dot{\\mathbf{r}} \\cdot \\dot{\\mathbf{r}} - \\frac{GM}{r}$$\n为常量，其中 $\\mathbf{r}$ 是一个质点相对于另一个质点的位置矢量，$M = m_1 + m_2$。这两个质点在相距很远时从静止释放并相互靠近。证明它们的重心位置保持固定，并且当它们相距 $r$ 时，其相对速率为 $\\sqrt{2GM/r}$。\n\n$(\\ast)$ 当两个质点相距 $a$ 时，分别给予它们大小均为 $I$、方向相互相反且均垂直于运动方向的冲量（动量变化）。证明此后满足 $r^2\\omega = aI/\\mu$，其中 $\\omega$ 是任一质点相对于质心的角速度，$\\mu$ 是该系统的约化质量。进一步证明，在随后的运动中，两质点之间的最小距离 $d$ 满足\n$$(a^2 - d^2)I^2 = 2GM\\mu^2 d.$$",
+      "statementOrig": "Two particles of masses $m_1$ and $m_2$ move under their mutual gravitational attraction. Show from first principles that the quantity\n$$\\frac{1}{2}\\dot{\\mathbf{r}} \\cdot \\dot{\\mathbf{r}} - \\frac{GM}{r}$$\nis constant, where $\\mathbf{r}$ is the position vector of one particle relative to the other and $M = m_1 + m_2$. The particles are released from rest a long way apart and fall towards each other. Show that the position of their centre of gravity is fixed, and that when they are a distance $r$ apart their relative speed is $\\sqrt{2GM/r}$.\n\n$(\\ast)$ When the particles are a distance $a$ apart, they are given equal and opposite impulses (changes of momentum), each of magnitude $I$, and each perpendicular to the direction of motion. Show that subsequently $r^2\\omega = aI/\\mu$, where $\\omega$ is the angular speed of either particle relative to the centre of mass and $\\mu$ is the reduced mass of the system. Show further that the minimum separation, $d$, of the two particles in the subsequent motion satisfies\n$$(a^2 - d^2)I^2 = 2GM\\mu^2 d.$$",
+      "notes": "原题单中星号 (*) 表示进阶挑战小题，同时综合考察质心系、约化质量与冲量。"
+    },
+    {
+      "id": "CAM-05",
+      "unitId": "L23",
+      "title": "质心系中两保龄球的斜碰撞与恢复系数",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics (Dr R. E. Hunt), Lent Term 2007, Example Sheet 2, Q10",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/reh10/lectures/ia-dyn-problems2.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "质心系碰撞",
+        "斜碰撞",
+        "恢复系数",
+        "动能损失"
+      ],
+      "statementZh": "一个质量为 $m$ 的保龄球以速率 $v$ 滚向一个静止的、质量为 $2m$ 的球。此次碰撞的恢复系数为 $e = \\frac{1}{3}$，且为斜碰撞：碰撞点处两球接触面的法线与第一个球的速度矢量成 $30^\\circ$ 角。请在质心系中求解，找出两球碰撞后的速率。此外，计算两球在质心系中碰撞前和碰撞后的总动能，并证明碰撞后的总动能减小为原来的三分之一。",
+      "statementOrig": "A bowling ball of mass $m$ is rolled at speed $v$ towards a stationary ball of mass $2m$. The collision, which has coefficient of restitution $e = \\frac{1}{3}$, is oblique, so that the normal to the plane of contact between the two balls at the point of collision makes an angle of $30^\\circ$ with the velocity vector of the first ball. Working in the centre of mass frame, find the speeds of the balls after the collision. Also calculate the combined kinetic energy of the balls in the centre of mass frame before and after the collision, and show that it is reduced to one-third of its original value.",
+      "notes": "题目明确要求在质心系（centre of mass frame）中完成碰撞速率与总动能损失计算。"
+    },
+    {
+      "id": "CAM-06",
+      "unitId": "L24",
+      "title": "重力场中恒定燃耗速率烟花火箭的变质量运动",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Cambridge Mathematical Tripos Part IA, Dynamics and Relativity (Prof. Gordon Ogilvie), Lent Term 2017, Example Sheet 3, Q6",
+      "sourceUrl": "http://www.damtp.cam.ac.uk/user/gio10/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "变质量系统动力学",
+        "齐奥尔科夫斯基火箭方程",
+        "重力场垂直发射",
+        "燃料耗尽高度"
+      ],
+      "statementZh": "一枚初始质量为 $m_0$ 的烟花从地面竖直向上发射。燃料以恒定速率 $-dm/dt = \\alpha$ 燃烧，燃气以相对于烟花恒定的速率 $u$ 向后喷出。证明在时刻 $t$（其中 $0 < t < m_0/\\alpha$），烟花的速度为\n$$v(t) = -gt - u \\log\\left(1 - \\frac{\\alpha t}{m_0}\\right),$$\n并且当 $u > m_0 g / \\alpha$ 时该速度为正。\n\n现在假设烟花几乎完全由燃料组成，外壳质量可以忽略不计。证明当所有燃料烧尽时，外壳所达到的高度为\n$$\\frac{m_0}{\\alpha}\\left(u - \\frac{m_0 g}{2\\alpha}\\right).$$",
+      "statementOrig": "A firework of initial mass $m_0$ is fired vertically upwards from the ground. Fuel is burnt at a constant rate $-dm/dt = \\alpha$ and the exhaust is ejected at constant speed $u$ relative to the firework. Show that the speed of the firework at time $t$, where $0 < t < m_0/\\alpha$, is\n$$v(t) = -gt - u \\log\\left(1 - \\frac{\\alpha t}{m_0}\\right),$$\nand that this is positive provided $u > m_0 g / \\alpha$.\n\nSuppose now that nearly all of the firework consists of fuel, the mass of the containing shell being negligible. Show that the height attained by the shell when all of the fuel is burnt is\n$$\\frac{m_0}{\\alpha}\\left(u - \\frac{m_0 g}{2\\alpha}\\right).$$",
+      "notes": "注意英式数学记号中 $\\log$ 表示自然对数 $\\ln$；求解最大高度时需注意广义积分 $\\int_0^1 \\ln(1-s)\\,ds = -1$。"
+    },
+    {
+      "id": "THU-01",
+      "unitId": "L25",
+      "title": "均质细棒上滑块滑动的角动量守恒问题",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题，三、计算题 3（题号 0211）",
+      "sourceUrl": "https://www.scribd.com/document/893777060/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "质点系角动量守恒",
+        "转动惯量叠加",
+        "变转动惯量系统"
+      ],
+      "statementZh": "质量为 $M=0.03\\,\\mathrm{kg}$，长为 $l=0.2\\,\\mathrm{m}$ 的均匀细棒，在一水平面内绕通过棒中心并与棒垂直的光滑固定轴自由转动。细棒上套有两个可沿棒滑动的小物体，每个质量都为 $m=0.02\\,\\mathrm{kg}$。开始时，两小物体分别被固定在棒中心的两侧且距棒中心各为 $r=0.05\\,\\mathrm{m}$，此系统以 $n_1=15\\,\\mathrm{rev/min}$ 的转速转动。若将小物体松开，设它们在滑动过程中受到的阻力正比于它们相对棒的速度，（已知棒对中心轴的转动惯量为 $Ml^2/12$）求：\n(1) 当两小物体到达棒端时，系统的角速度是多少？\n(2) 当两小物体飞离棒端，棒的角速度是多少？",
+      "statementOrig": "",
+      "notes": "国内高校中文原题，文字完全自洽；注意系统内阻力不影响总角动量守恒。"
+    },
+    {
+      "id": "THU-02",
+      "unitId": "L26",
+      "title": "绕绳定滑轮与重物系统的定轴转动动力学",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题，三、计算题 1（题号 0241）",
+      "sourceUrl": "https://www.scribd.com/document/893777060/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "定轴转动动力学方程",
+        "转动惯量",
+        "平动与转动耦合约束"
+      ],
+      "statementZh": "一轴承光滑的定滑轮，质量为 $M=2.00\\,\\mathrm{kg}$，半径为 $R=0.100\\,\\mathrm{m}$，一根不能伸长的轻绳，一端固定在定滑轮上，另一端系有一质量为 $m=5.00\\,\\mathrm{kg}$ 的物体，如图所示。已知定滑轮的转动惯量为 $J=\\frac{1}{2}MR^2$，其初角速度 $\\omega_0=10.0\\,\\mathrm{rad/s}$，方向垂直纸面向里。求：\n(1) 定滑轮的角加速度的大小和方向；\n(2) 定滑轮的角速度变化到 $\\omega=0$ 时，物体上升的高度；\n(3) 当物体回到原来位置时，定滑轮的角速度的大小和方向。",
+      "statementOrig": "",
+      "notes": "轻绳竖直悬挂重物并绕于滑轮上，重物重力矩使初始向里转动的滑轮先减速上升至静止再反向加速下落。",
+      "figureCaption": "示意图：绕绳定滑轮与竖直悬挂重物系统",
+      "figureSvg": "<svg viewBox=\"0 0 260 175\" class=\"w-full max-w-[230px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs><marker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e40af\"/></marker></defs>\n      <line x1=\"90\" y1=\"15\" x2=\"170\" y2=\"15\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <line x1=\"130\" y1=\"15\" x2=\"130\" y2=\"60\" stroke=\"#475569\" stroke-width=\"2\"/>\n      <circle cx=\"130\" cy=\"60\" r=\"32\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n      <circle cx=\"130\" cy=\"60\" r=\"4\" fill=\"#1e293b\"/>\n      <line x1=\"130\" y1=\"60\" x2=\"162\" y2=\"60\" stroke=\"#64748b\" stroke-dasharray=\"3 2\" stroke-width=\"1.2\"/>\n      <text x=\"142\" y=\"55\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">R</text>\n      <text x=\"103\" y=\"56\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">M, J</text>\n      <path d=\"M 110 38 A 28 28 0 0 1 150 38\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.5\" marker-end=\"url(#arr2)\"/>\n      <text x=\"154\" y=\"34\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">ω₀</text>\n      <line x1=\"162\" y1=\"60\" x2=\"162\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n      <rect x=\"145\" y=\"122\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"157\" y=\"141\" font-size=\"12\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">m</text>\n      <line x1=\"196\" y1=\"125\" x2=\"196\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.5\" marker-end=\"url(#arr2)\"/>\n      <text x=\"202\" y=\"144\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#dc2626\">mg</text>\n    </svg>"
+    },
+    {
+      "id": "USTC-01",
+      "unitId": "L26",
+      "title": "考虑滑轮质量的阿德伍德机加速度",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第五章：刚体 §4 例题（第30–31页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch5.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "阿德伍德机",
+        "定轴转动动力学",
+        "无滑绳约束"
+      ],
+      "statementZh": "质量为 $m_1$、$m_2$ 的木块如图吊在阿德伍德机两端，滑轮的质量为 $m$，可以视为一个半径为 $r$ 的圆盘。已知可以忽略绳的质量且滑轮与绳之间的摩擦力足够大，忽略其他摩擦。求木块的加速度。",
+      "statementOrig": "",
+      "notes": "经典含滑轮转动惯量（$I=\\frac{1}{2}mr^2$）阿德伍德机问题，绳两端张力 $T_1 \\neq T_2$。",
+      "figureCaption": "示意图：考虑滑轮转动惯量的阿德伍德机",
+      "figureSvg": "<svg viewBox=\"0 0 260 180\" class=\"w-full max-w-[230px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"85\" y1=\"15\" x2=\"175\" y2=\"15\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <line x1=\"130\" y1=\"15\" x2=\"130\" y2=\"55\" stroke=\"#475569\" stroke-width=\"2\"/>\n      <circle cx=\"130\" cy=\"55\" r=\"28\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n      <circle cx=\"130\" cy=\"55\" r=\"3.5\" fill=\"#1e293b\"/>\n      <text x=\"114\" y=\"52\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">m, r</text>\n      <line x1=\"102\" y1=\"55\" x2=\"102\" y2=\"115\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n      <line x1=\"158\" y1=\"55\" x2=\"158\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n      <rect x=\"86\" y=\"115\" width=\"32\" height=\"28\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"95\" y=\"133\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">m₁</text>\n      <rect x=\"142\" y=\"130\" width=\"32\" height=\"32\" rx=\"3\" fill=\"#e0e7ff\" stroke=\"#3730a3\" stroke-width=\"1.8\"/>\n      <text x=\"151\" y=\"150\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#312e81\">m₂</text>\n    </svg>"
+    },
+    {
+      "id": "USTC-02",
+      "unitId": "L27",
+      "title": "实心球在粗糙斜面上的纯滚动与滑滚运动",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第五章：刚体 §4 例题（第33–35页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch5.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "刚体平面运动",
+        "纯滚动临界条件",
+        "有滑动滚动",
+        "机械能守恒"
+      ],
+      "statementZh": "一个质量为 $m$，半径为 $R$ 的实心球从一个斜面上从静止开始运动。已知斜面的倾角为 $\\theta$，球与斜面之间的摩擦系数为 $\\mu$。求球的质心的加速度。\n对于这个题目，如果知道小球的初始高度为 $h$，求最终的速度 $v$。",
+      "statementOrig": "",
+      "notes": "需分纯滚动（$\\mu \\ge \\frac{2}{7}\\tan\\theta$）与滑滚（$\\mu < \\frac{2}{7}\\tan\\theta$）两种情形讨论。"
+    },
+    {
+      "id": "USTC-03",
+      "unitId": "L27",
+      "title": "水平面弹硬币的冲量与冲量矩分析",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第五章：刚体 §4 例题（第33页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch5.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "质心运动定理（冲量形式）",
+        "冲量矩定理",
+        "平面运动刚体受冲量"
+      ],
+      "statementZh": "弹硬币游戏。一枚硬币质量为 $M$，半径为 $R$。垂直立在光滑水平面上。$t=0$ 时刻，用手指快速地弹硬币的边缘，弹的方向沿水平方向且垂直于硬币平面。已知弹射后硬币中心的水平速度为 $v$，求硬币旋转的角速度 $\\omega$。",
+      "statementOrig": "",
+      "notes": "硬币可视为均质薄圆盘，绕竖直直径的转动惯量为 $I = \\frac{1}{4}MR^2$。"
+    },
+    {
+      "id": "USTC-04",
+      "unitId": "L28",
+      "title": "光滑墙角镜框倾倒的脱离条件与落地角速度",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第五章：刚体 §4 例题（第35–36页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch5.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "刚体动能定理",
+        "柯尼希定理",
+        "定轴转动转平面运动",
+        "脱离约束临界条件"
+      ],
+      "statementZh": "一个高 $L$、质量为 $M$ 的镜框放在墙角，如图所示。镜框上端系着一根细绳，下端放置在墙角。已知镜框与墙的初始夹角为 $\\theta_0=30^\\circ$，镜框与墙和地面的摩擦都可以忽略不计。某一时刻，细绳突然断裂。求镜框完全接触地面时的角速度 $\\omega_f$。",
+      "statementOrig": "",
+      "notes": "两阶段经典综合题：先绕下端定轴转动直至墙面支持力归零脱离墙面，随后在水平动量守恒与机械能守恒（柯尼希动能定理）下倾倒触地。",
+      "figureCaption": "示意图：光滑墙角斜靠镜框（绳断后倾倒与脱离墙面）",
+      "figureSvg": "<svg viewBox=\"0 0 260 175\" class=\"w-full max-w-[230px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"55\" y1=\"20\" x2=\"55\" y2=\"150\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <line x1=\"55\" y1=\"150\" x2=\"225\" y2=\"150\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <line x1=\"55\" y1=\"150\" x2=\"120\" y2=\"42\" stroke=\"#1e40af\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      <line x1=\"55\" y1=\"42\" x2=\"120\" y2=\"42\" stroke=\"#dc2626\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\"/>\n      <text x=\"72\" y=\"36\" font-size=\"10\" fill=\"#dc2626\">细绳（断裂）</text>\n      <path d=\"M 55 112 A 38 38 0 0 1 74 118\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.3\"/>\n      <text x=\"61\" y=\"106\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">θ₀</text>\n      <text x=\"102\" y=\"96\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">M, L</text>\n      <text x=\"38\" y=\"156\" font-size=\"11\" font-family=\"serif\" fill=\"#334155\">O</text>\n    </svg>"
+    },
+    {
+      "id": "CAM-09",
+      "unitId": "L20",
+      "title": "伽利略变换与时空标度不变性",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q1",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "伽利略不变性",
+        "参考系变换",
+        "时空标度"
+      ],
+      "statementZh": "在惯性参考系中，一个质点在静止于 $\\mathbf{x}_o$ 处的另一个重质点作用下沿轨迹 $\\mathbf{x}(t)$ 运动。第一个质点的加速度满足：\n$$m\\ddot{\\mathbf{x}}(t) = -k\\frac{\\mathbf{x}(t)-\\mathbf{x}_o}{|\\mathbf{x}(t)-\\mathbf{x}_o|^d}.$$\n其中 $m$、$k$ 和 $d$ 为常数。现在我们可以在另一个参考系中考察该系统。新参考系中的所有位置通过 $\\mathbf{x}' = f(\\mathbf{x}, t)$ 与旧参考系中的位置相联系。两个参考系使用相同的时钟，即 $t' = t$。特别地，考虑下列变换 (a)–(c)。在每种情况下，求出 $m\\ddot{\\mathbf{x}}'(t')$ 的方程。注意，撇号 $'$ 表示新参考系而非导数。\n(a) $\\mathbf{x}' = R\\mathbf{x}$，其中矩阵 $R$ 满足 $R^T R = 1$；\n(b) $\\mathbf{x}' = \\mathbf{x} + \\mathbf{b}$，其中 $\\mathbf{b}$ 为常矢量；\n(c) $\\mathbf{x}' = \\mathbf{x} - \\mathbf{v}t$，其中 $\\mathbf{v}$ 为常矢量。\n你的结果与物理定律的伽利略不变性有何关系？\n某些特殊的力可能具有额外的对称性。对于什么值的 $d$，方程 (1) 在伽利略时空标度变换 $\\mathbf{x}' = \\lambda\\mathbf{x}$ 和 $t' = \\lambda^2 t$（$\\lambda$ 为常数）下保持不变？\n在课堂上我们得到地球表面的重力加速度方程为 $\\ddot{\\mathbf{x}}(t) = \\mathbf{g}$，其中 $\\mathbf{g}$ 是竖直向下的固定矢量。该方程在伽利略变换下是否不变？如果不是，为什么这并不违背伽利略相对性原理？",
+      "statementOrig": "",
+      "notes": "剑桥大学 DAMTP 2026 年春季学期（Lent 2026）Part IA 动力学习题。"
+    },
+    {
+      "id": "CAM-10",
+      "unitId": "L28",
+      "title": "有势力场、势能曲线定性分析与逃逸速度",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q2",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "有势力",
+        "势能",
+        "逃逸速度"
+      ],
+      "statementZh": "位于位置 $\\mathbf{x}$ 处、质量为 $m$ 的质点受到如下力的作用：\n$$\\mathbf{F} = \\left(-\\frac{a}{r^2} + \\frac{2b}{r^3}\\right)\\hat{\\mathbf{x}},$$\n其中 $\\hat{\\mathbf{x}}$ 是径向单位矢量，$r = |\\mathbf{x}|$ 为距离，$a$ 和 $b$ 为正常数。\n1. 通过找出满足 $\\mathbf{F} = -\\nabla V$ 的势能 $V(r)$，证明 $\\mathbf{F}$ 是有势力（保守力）。（提示：你需要用到结果 $\\nabla r = \\hat{\\mathbf{x}}$。）\n2. 画出势能 $V(r)$ 的草图，并考虑不同的初始位置和速率，定性描述沿径向运动的质点可能出现的各种运动情况。\n3. 如果质点从 $r = 2b/a$ 处出发，为了逃逸至无穷远，它必须具有的最小速率是多少？",
+      "statementOrig": "",
+      "notes": "无须依赖附图即可完整理解与求解。"
+    },
+    {
+      "id": "CAM-11",
+      "unitId": "L18",
+      "title": "卫星自由落向地球的量纲分析与能量积分",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q3",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "量纲分析",
+        "引力势能",
+        "能量守恒"
+      ],
+      "statementZh": "一颗卫星从距离地球 $R$（远大于地球半径）处由静止开始自由落向地球。将地球视为质量为 $M$ 的质点，利用量纲分析证明卫星到达地球所需的时间 $T$ 可表示为：\n$$T = C\\left(\\frac{R^3}{GM}\\right)^{1/2},$$\n其中 $G$ 为万有引力常数，$C$ 为无量纲常数。（距离地心 $r$ 处地球引力场的加速度大小为 $GM/r^2$。）\n卫星的能量守恒方程是什么？通过求解该微分方程，证明 $C = \\frac{\\pi}{2\\sqrt{2}}$。",
+      "statementOrig": "",
+      "notes": "经典的径向自由下落开普勒时间计算。"
+    },
+    {
+      "id": "CAM-12",
+      "unitId": "L16",
+      "title": "速度叉乘力场中的常速率三维运动",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q4",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "矢量运动学",
+        "叉乘力场",
+        "三维轨迹"
+      ],
+      "statementZh": "很久以前，在一个遥远的星系中，建造了一颗完美的球形死星（Death Star）。它周围的力场使相对于死星位于位置 $\\mathbf{x}$ 处的质点获得加速度：\n$$\\ddot{\\mathbf{x}} = \\lambda \\mathbf{x} \\times \\dot{\\mathbf{x}},$$\n其中 $\\lambda > 0$ 为常数。证明质点在此力场中以恒定速率运动。此外，证明加速度的大小也是恒定的。\n(a) 若质点从死星表面一点 $\\mathbf{x} = R\\hat{\\mathbf{x}}_0$ 以速率 $v$ 沿径向射出，证明其轨迹为：\n$$\\mathbf{x} = (vt + R)\\hat{\\mathbf{x}}_0.$$\n(b) 通过考察 $\\mathbf{x}\\cdot\\mathbf{x}$ 的二阶导数，证明对于在此力场中运动的任意质点，它到死星中心的距离 $r$ 满足：\n$$r^2 = v^2\\left((t-t_0)^2 + t_1^2\\right),$$\n其中 $t_0$ 和 $t_1 > 0$ 为常数，$v$ 为质点的速率。求出 $\\mathbf{x}\\cdot\\dot{\\mathbf{x}}$ 的表达式，并证明 $|\\ddot{\\mathbf{x}}| = \\lambda t_1 v^2$。",
+      "statementOrig": "",
+      "notes": "矢量叉乘动力学与不变量推导。"
+    },
+    {
+      "id": "CAM-13",
+      "unitId": "L16",
+      "title": "匀强磁场与重力场中带电粒子的螺旋漂移",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q5",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "洛伦兹力",
+        "螺旋运动",
+        "E×B漂移"
+      ],
+      "statementZh": "质量为 $m$、电荷为 $q$、位置为 $\\mathbf{x}$ 的质点在水平方向的恒定匀强磁场 $\\mathbf{B}$ 中运动，同时受到竖直向下的重力加速度 $\\mathbf{g}$ 的作用。\n1. 写出运动方程，并证明它在平移变换 $\\mathbf{x} \\to \\mathbf{x} + \\mathbf{x}_0$ 下保持不变。\n2. 积分得到：\n$$\\dot{\\mathbf{x}} = \\alpha\\,\\mathbf{x}\\times\\mathbf{n} + \\mathbf{g}t + \\mathbf{a},$$\n其中 $\\alpha = qB/m$，$\\mathbf{n}$ 是沿 $\\mathbf{B}$ 方向的单位矢量，$\\mathbf{a}$ 为常矢量。\n3. 证明通过适当选择原点，可将 $\\mathbf{a}$ 写成 $\\mathbf{a} = a\\mathbf{n}$ 的形式。\n4. 通过选择适当的坐标轴，证明该质点做带有恒定水平漂移的螺旋运动。\n5. 假设现在希望通过施加一个匀强电场 $\\mathbf{E}$ 来消除这一漂移，确定 $\\mathbf{E}$ 的方向和大小。",
+      "statementOrig": "",
+      "notes": "结合平移对称性与电磁场漂移的经典问题。"
+    },
+    {
+      "id": "CAM-14",
+      "unitId": "L13",
+      "title": "线性风阻下昆虫跳跃的二维弹道",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q6",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "线性阻力",
+        "抛体运动",
+        "渐近分析"
+      ],
+      "statementZh": "在 $t=0$ 时刻，一只质量为 $m$ 的昆虫从地面上的 $O$ 点以速度 $\\mathbf{v}$ 跳起，此时吹着速度为 $\\mathbf{u}$ 的风。重力加速度为 $\\mathbf{g}$，空气对昆虫施加的阻力等于 $mk$ 倍的风相对于昆虫的速度。\n(a) 证明昆虫的运动轨迹为：\n$$\\mathbf{x} = \\left(\\mathbf{u} + \\frac{\\mathbf{g}}{k}\\right)t + \\frac{1 - e^{-kt}}{k}\\left(\\mathbf{v} - \\mathbf{u} - \\frac{\\mathbf{g}}{k}\\right).$$\n(b) 在水平风中，如果昆虫竖直向上跳起，证明它落回地面前所经过的时间 $T$ 满足：\n$$1 - e^{-kT} = \\frac{kT}{1+\\gamma},$$\n其中 $\\gamma = kv/g$。用 $\\gamma$、$u$ 和 $T$ 表示射程 $R$ 的表达式（这里 $v = |\\mathbf{v}|$，$g = |\\mathbf{g}|$，$u = |\\mathbf{u}|$）。讨论 $\\gamma$ 很小和很大两种极限情况。",
+      "statementOrig": "",
+      "notes": "矢量常微分方程求解与极限讨论。"
+    },
+    {
+      "id": "CAM-15",
+      "unitId": "L13",
+      "title": "二次阻力介质中竖直上抛小球的返回速率",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 1 (A7a), Q7",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7a.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "二次阻力",
+        "量纲分析",
+        "竖直上抛"
+      ],
+      "statementZh": "一个质量为 $m$ 的小球在会产生大小为 $kv^2$（$v$ 为小球速率）的摩擦阻力的介质中运动。如果将小球以初速率 $u$ 竖直向上抛出：\n1. 利用量纲分析证明，当小球落回抛出点时，其速率 $w$ 可表示为：\n$$w = u f(\\lambda),$$\n其中 $\\lambda = ku^2/(mg)$。\n2. 积分运动方程，证明 $f(\\lambda) = (1+\\lambda)^{-1/2}$。\n3. 讨论 $\\lambda \\gg 1$ 和 $\\lambda \\ll 1$ 两种极限情况下的物理意义。\n（提示：将 $v$ 视为时间的函数可能不是最简单的方法。）",
+      "statementOrig": "",
+      "notes": "提示将 $dv/dt$ 改写为 $v\\,dv/dz$ 积分。"
+    },
+    {
+      "id": "CAM-16",
+      "unitId": "L16",
+      "title": "等角螺线上的平面极坐标运动学与加速度",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 2 (A7b), Q1",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7b.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "平面极坐标",
+        "等角螺线",
+        "加速度分解"
+      ],
+      "statementZh": "一个质点在固定平面内运动，其在时刻 $t$ 的位置矢量为 $\\mathbf{x}$。设 $(r, \\theta)$ 为平面极坐标，$\\hat{\\mathbf{r}}$ 和 $\\hat{\\boldsymbol{\\theta}}$ 分别为 $r$ 增大和 $\\theta$ 增大方向的单位矢量。\n(a) 证明：\n$$\\dot{\\mathbf{x}} = \\dot{r}\\hat{\\mathbf{r}} + r\\dot{\\theta}\\hat{\\boldsymbol{\\theta}}.$$\n该质点以速率 $v$ 沿等角螺线 $r = a\\exp(\\theta\\cot\\alpha)$ 向外运动，其中 $a$ 和 $\\alpha$ 为常数，且 $0 < \\alpha < \\frac{1}{2}\\pi$。证明 $v\\sin\\alpha = r\\dot{\\theta}$，并由此得到：\n$$\\dot{\\mathbf{x}} = v\\cos\\alpha\\,\\hat{\\mathbf{r}} + v\\sin\\alpha\\,\\hat{\\boldsymbol{\\theta}}.$$\n给出加速度 $\\ddot{\\mathbf{x}}$ 的表达式，并证明 $|\\ddot{\\mathbf{x}}|^2 = \\dot{v}^2 + v^2\\dot{\\theta}^2$。\n(b)（*）如果 $\\dot{\\theta}$ 取常数值 $\\omega$，证明加速度的大小为 $v^2/r$，且其方向与位置矢量成 $2\\alpha$ 角。",
+      "statementOrig": "",
+      "notes": "剑桥大学 Part IA 极坐标运动学经典题。"
+    },
+    {
+      "id": "CAM-17",
+      "unitId": "L18",
+      "title": "反平方力场与拉普拉斯-龙格-楞次矢量",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 2 (A7b), Q3",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7b.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "LRL矢量",
+        "反平方力",
+        "圆锥曲线轨道"
+      ],
+      "statementZh": "对于质量为 $m$、受到反平方力 $\\mathbf{F} = -mk\\mathbf{x}/r^3$（其中 $r = |\\mathbf{x}|$）作用的质点，定义矢量 $\\mathbf{l}$ 和 $\\mathbf{e}$ 为：\n$$\\mathbf{l} = \\mathbf{x} \\times \\dot{\\mathbf{x}}, \\qquad \\mathbf{e} = \\frac{\\dot{\\mathbf{x}}\\times\\mathbf{l}}{k} - \\frac{\\mathbf{x}}{r}.$$\n1. 证明 $\\mathbf{l}$ 是常矢量，并推断质点在过原点的平面内运动。\n2. 矢量 $\\mathbf{e}$ 称为拉普拉斯-龙格-楞次（Laplace–Runge–Lenz）矢量。证明它也是常矢量，并证明：\n$$er\\cos\\theta = \\frac{l^2}{k} - r,$$\n其中 $e = |\\mathbf{e}|$，$l = |\\mathbf{l}|$，$\\theta$ 是 $\\mathbf{x}$ 与 $\\mathbf{e}$ 之间的夹角。由此推断轨道为圆锥曲线。",
+      "statementOrig": "",
+      "notes": "反平方力场动力学对称性证明。"
+    },
+    {
+      "id": "CAM-18",
+      "unitId": "L17",
+      "title": "光压阻尼下的太阳引力轨道演化",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 2 (A7b), Q4",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7b.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "有心力",
+        "阻尼轨道",
+        "绝热近似"
+      ],
+      "statementZh": "一个单位质量的质点以速率 $v$ 在太阳引力场中运动，并受到辐射压力的影响。作用在质点上的力为指向太阳的 $\\mu/r^2$ 和阻碍运动的 $kv$，其中 $\\mu$ 和 $k$ 为常数。\n1. 写出矢量运动方程，并证明由 $\\mathbf{H} = e^{kt}\\mathbf{x}\\times\\dot{\\mathbf{x}}$ 定义的矢量 $\\mathbf{H}$ 是常矢量。由此推断质点在过原点的平面内运动。\n2. 建立以下方程：\n$$r^2\\dot{\\theta} = he^{-kt}, \\qquad \\mu r = h^2 e^{-2kt} - r^3(\\ddot{r} + k\\dot{r}),$$\n其中 $r$ 和 $\\theta$ 为以太阳为中心的平面极坐标，$h$ 为常数。\n3. 证明当 $k = 0$ 时，对任意半径 $a$ 都存在圆轨道，并用 $a$ 和 $\\mu$ 求出其角频率 $\\omega$。\n4. 当 $k/\\omega \\ll 1$ 时，$r$ 变化极为缓慢，因此在上述方程中可忽略 $\\dot{r}$ 和 $\\ddot{r}$。验证此时存在近似解：\n$$r = ae^{-2kt}, \\qquad \\dot{\\theta} = \\omega e^{3kt}.$$\n简要定性描述当 $t > 0$ 时该解的行为。质点的速率是增大还是减小？",
+      "statementOrig": "",
+      "notes": "天体力学中波印廷-罗伯逊（Poynting–Robertson）阻尼效应的简化模型。"
+    },
+    {
+      "id": "CAM-19",
+      "unitId": "L17",
+      "title": "吸引反立方有心力下的螺旋坠落与时间",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 2 (A7b), Q6",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7b.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "反立方有心力",
+        "螺旋轨道",
+        "坠落时间"
+      ],
+      "statementZh": "质量为 $m$ 的质点 $P$ 在指向固定点 $O$、大小为 $mk/r^3$ 的有心力作用下运动。初始时刻 $r = a$，且 $P$ 具有垂直于 $OP$ 的速度 $v$，其中 $v^2 < k/a^2$。证明 $P$ 将沿螺线盘旋坠向 $O$ 点（请给出该螺线的几何方程）。并证明它到达 $O$ 点所需的时间为：\n$$T = \\frac{a^2}{\\sqrt{k - a^2 v^2}}.$$",
+      "statementOrig": "",
+      "notes": "反立方力场的经典科茨螺线（Cotes' spiral）解。"
+    },
+    {
+      "id": "CAM-20",
+      "unitId": "L17",
+      "title": "有心力圆轨道的微扰稳定性与闭合条件",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 2 (A7b), Q7",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7b.pdf",
+      "difficulty": "挑战",
+      "topics": [
+        "轨道稳定性",
+        "比内方程",
+        "伯特兰定理"
+      ],
+      "statementZh": "（*）一个质量为 $m$ 的质点在大小为 $F(r)$ 的吸引有心力作用下沿半径为 $R$ 的圆轨道运动。求出联系 $R$、$F(R)$、$m$ 以及单位质量轨道角动量 $l$ 的方程。\n该质点受到形式为 $u(\\theta) = U + \\epsilon(\\theta)$ 的极小径向微扰，其中 $u = 1/r$，$U = 1/R$，且轨道角动量不受影响。求出 $\\epsilon''(\\theta)$ 满足的方程。\n已知随后的轨道既是稳定的又是闭合的，证明：\n$$\\frac{RF'(R)}{F(R)} = \\beta^2 - 3,$$\n其中 $\\beta$ 为有理数。由此推断，如果 $\\beta$ 与 $R$ 无关，则 $F(r)$ 具有 $Ar^\\alpha$ 的形式，其中 $\\alpha$ 为大于 $-3$ 的有理数。为什么人们会预期 $\\beta$ 与 $R$ 无关？",
+      "statementOrig": "",
+      "notes": "带星号（*）的难题，伯特兰定理的入门推导。"
+    },
+    {
+      "id": "CAM-21",
+      "unitId": "L22",
+      "title": "自引力质点系的自相似膨胀解",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q2",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "质点系",
+        "自引力",
+        "动量与角动量"
+      ],
+      "statementZh": "一个由质量为 $m_i$、位置矢量为 $\\mathbf{x}_i$（$i = 1, \\dots, n$）的质点组成的系统，仅在它们相互之间的万有引力作用下运动。\n1. 写出 $\\mathbf{x}_i$ 的运动方程。\n2. 证明运动方程的一个可能解为 $\\mathbf{x}_i = t^{2/3}\\mathbf{a}_i$，其中常矢量 $\\mathbf{a}_i$ 满足：\n$$\\mathbf{a}_i = \\frac{9G}{2}\\sum_{j\\neq i} \\frac{m_j(\\mathbf{a}_i - \\mathbf{a}_j)}{|\\mathbf{a}_i - \\mathbf{a}_j|^3}.$$\n3. 证明对于该系统，关于原点的总角动量和总动量均为零。关于其他任意固定点的角动量是多少？\n4. （*）这种物理设定可以描述什么实际物理系统？",
+      "statementOrig": "",
+      "notes": "对应牛顿宇宙学中的自相似膨胀质点系模型。"
+    },
+    {
+      "id": "CAM-22",
+      "unitId": "L24",
+      "title": "竖直上升火箭的变质量运动方程",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q3",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "变质量系统",
+        "火箭方程",
+        "动量定理"
+      ],
+      "statementZh": "一枚竖直向上飞行的火箭以相对于火箭为 $u$ 的速率竖直向下喷射气体。推导运动方程：\n$$m\\frac{dv}{dt} = -u\\frac{dm}{dt} - gm,$$\n其中 $v$ 和 $m$ 分别为时刻 $t$ 火箭的速率和总质量（包括燃料）。\n如果 $u$ 为常数，且火箭以总质量 $m_0$ 从静止开始启动，证明：\n$$m = m_0 e^{-(gt+v)/u}.$$",
+      "statementOrig": "",
+      "notes": "经典齐奥尔科夫斯基重力场火箭方程推导。"
+    },
+    {
+      "id": "CAM-23",
+      "unitId": "L26",
+      "title": "偏心圆孔圆盘的转动惯量与复摆周期",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q5",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "转动惯量",
+        "平行轴定理",
+        "复摆"
+      ],
+      "statementZh": "(a) 两个半径分别为 $a$ 和 $b$ 的薄圆盘由面密度分别为 $\\rho_a$ 和 $\\rho_b$ 的均匀材料制成，它们位于同一平面内，圆心 $A$ 和 $B$ 由一根长度为 $c$ 的轻质刚性杆连接。求该系统绕过 $B$ 点且垂直于圆盘平面的轴的转动惯量。\n(b) 一个半径为 $a$、圆心为 $A$ 的薄均匀圆盘上挖去了一个半径为 $b$、圆心为 $B$ 的圆孔，其中 $AB = c < a - b$。该圆盘可绕一根穿过圆孔、半径为 $b$ 的光滑固定水平圆杆在竖直平面内自由摆动。利用第 (a) 部分的结果并适当选择 $\\rho_b$，证明其小微振动的周期为 $2\\pi\\sqrt{l/g}$，其中：\n$$l = c + \\frac{a^4 - b^4}{2a^2 c}.$$",
+      "statementOrig": "",
+      "notes": "负质量叠加法求挖孔刚体转动惯量与复摆周期。"
+    },
+    {
+      "id": "CAM-24",
+      "unitId": "L27",
+      "title": "悠悠球的能量守恒、绳张力与冲量",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q6",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "刚体平面运动",
+        "能量守恒",
+        "冲量"
+      ],
+      "statementZh": "一个悠悠球由两个质量均为 $M$、半径均为 $R$ 的均匀圆盘通过一根半径为 $a$ 的短轻轴连接而成，轴上绕有一段细绳。细绳一端系在轴上，另一端固定于点 $P$。将悠悠球扶住使其质心位于 $P$ 点正下方，然后释放。\n假设尚未解开的细绳部分始终近似保持竖直：\n1. 利用能量守恒原理求悠悠球质心的运动方程。\n2. 求悠悠球下落过程中细绳的张力。\n3. 如果最初绕在悠悠球上的绳长为 $L$，求悠悠球刚要到达绳端前的速率。\n4. 解释接下来会发生什么，并求此时细绳张力产生的冲量（即力对时间的积分）。",
+      "statementOrig": "",
+      "notes": "刚体平面运动、能量守恒与绳端冲量的综合题。"
+    },
+    {
+      "id": "CAM-25",
+      "unitId": "L26",
+      "title": "圆柱与薄壁圆筒间的粘性摩擦耦合转动",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q7",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "定轴转动",
+        "摩擦耦合",
+        "角动量守恒"
+      ],
+      "statementZh": "一个质量为 $M$、半径为 $a$ 的均匀圆柱体可绕其水平轴线自由转动。一个质量为 $M/2$、半径为 $a$ 的薄均匀圆柱壳套在圆柱体外部。在 $t = 0$ 时刻，圆柱体的角速度为 $\\Omega$，而圆筒处于静止状态。圆筒对圆柱体施加大小为 $k(\\omega - \\bar{\\omega})$ 的摩擦力矩，其中 $\\omega(t)$ 和 $\\bar{\\omega}(t)$ 分别为时刻 $t$ 圆柱体和圆筒绕轴线的角速度。证明：\n$$\\omega(t) = \\frac{1}{2}\\Omega\\left[1 + \\exp\\left(-\\frac{4kt}{Ma^2}\\right)\\right],$$\n并求出 $\\bar{\\omega}(t)$ 的相应表达式。",
+      "statementOrig": "",
+      "notes": "一阶线性常微分方程组与角动量守恒的结合。"
+    },
+    {
+      "id": "CAM-26",
+      "unitId": "L20",
+      "title": "科里奥利力现象分析：浴缸漩涡、河流与铅垂线",
+      "university": "剑桥大学 (University of Cambridge)",
+      "source": "Mathematical Tripos Part IA, Dynamics and Relativity (Lent 2026), Examples Sheet 3 (A7c), Q10",
+      "sourceUrl": "https://www.damtp.cam.ac.uk/user/examples/A7c.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "科里奥利力",
+        "地球自转",
+        "定性分析"
+      ],
+      "statementZh": "在这组关于科里奥利力的问题中，用 $\\omega$ 表示地球自转角速率，假设事件发生在北半球纬度 $\\theta$ 处，并忽略离心力。\n(a) 北半球的浴缸排水漩涡在平均意义上更有可能是顺时针还是逆时针旋转的？\n(b) 一条笔直的河流以速率 $v$ 沿北偏东 $\\alpha$ 度的方向流动。证明科里奥利力的效应是冲刷右岸。该效应的大小是否依赖于 $\\alpha$？\n(c) 一列火车车厢天花板上悬挂着一根铅垂线，相对于火车静止并自由下垂。当火车以速率 $V$ 沿东北方向行驶时，铅垂线相对于火车静止时的悬挂方向偏转了角度 $\\varphi$。忽略离心力，证明 $\\varphi \\approx (2\\omega V\\sin\\theta)/g$。为什么这里可以忽略离心力？",
+      "statementOrig": "",
+      "notes": "经典科里奥利效应三小问概念与定量分析。"
+    },
+    {
+      "id": "HAR-01",
+      "unitId": "L13",
+      "title": "向上抛出的沙滩球与空气阻力",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 57 (2003-10-13): Throwing a beach ball",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "线性阻力",
+        "竖直上抛",
+        "微分方程"
+      ],
+      "statementZh": "将一个沙滩球以初速度 $v_0$ 竖直向上抛出。假设空气阻力为 $F = -m\\alpha v$。求该球落回地面时的速度 $v_f$（写出隐式方程即可）。与在真空中抛出相比，该球在空中停留的时间是更长还是更短？",
+      "statementOrig": "",
+      "notes": "哈佛物理系每周一题（官方索引：https://www.physics.harvard.edu/undergrad/problems ）。"
+    },
+    {
+      "id": "MIT-07",
+      "unitId": "L13",
+      "title": "非均匀密度悬挂绳的张力分布",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Exam 1, Problem 3: Hanging Rope",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f43769bfcbf2be1a6e706aa240ef486_exam1.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "质点动力学",
+        "静力学平衡",
+        "变密度绳索"
+      ],
+      "statementZh": "考虑一根总质量为 $M$、长度为 $L$ 的绳子，静止悬挂在固定支架下。该绳子的线质量密度随高度变化，表达式为 $\\lambda(z) = \\lambda_0 \\sin(\\pi z / L)$，其中 $\\lambda_0$ 为常数。竖直向下的重力加速度为常数 $g$。\n\n(a) [5 分] 确定常数 $\\lambda_0$。\n\n(b) [5 分] 绳子自由端（底端）的张力大小是多少？\n\n(c) [10 分] 计算沿绳子在支架下方距离 $z$ 处的张力函数。",
+      "statementOrig": "",
+      "notes": "MIT 8.012 第一次期中考试原题，文字完全自洽。"
+    },
+    {
+      "id": "HAR-02",
+      "unitId": "L14",
+      "title": "竖直受迫振动的倒立摆（卡皮察摆）",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 67 (2003-12-22): Inverted pendulum",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "挑战",
+      "topics": [
+        "参数振动",
+        "倒立摆",
+        "快慢变量分离"
+      ],
+      "statementZh": "一个单摆由质量为 $m$ 的小球固定在长度为 $\\ell$ 的无质量细杆末端构成。细杆的另一端被驱动在竖直方向做简谐振动，其位置为 $y(t) = A \\cos(\\omega t)$，其中 $A \\ll \\ell$。结果表明，如果 $\\omega$ 足够大，且单摆初始时几乎竖直倒立，那么随着时间推移，它令人惊讶地不会倒下，而是会（大致）在竖直位置附近来回摆动。请解释单摆为何不会倒下，并求这种来回摆动的频率。",
+      "statementOrig": "",
+      "notes": "经典的卡皮察摆（Kapitza pendulum）动力学稳定问题。"
+    },
+    {
+      "id": "UCSD-01",
+      "unitId": "L14",
+      "title": "阻尼与受迫谐振子",
+      "university": "加州大学圣迭戈分校 (UC San Diego)",
+      "source": "UCSD Physics 110A, Fall 1999, Midterm Exam #1, Problem 1",
+      "sourceUrl": "https://courses.physics.ucsd.edu/2007/Fall/physics110a/OLD/F99_mid1.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "阻尼振动",
+        "受迫振动",
+        "共振与相位"
+      ],
+      "statementZh": "一个阻尼谐振子满足无量纲运动方程\n$$\\ddot{x} + 8\\dot{x} + 36x = 0.$$\n\n(a) 在初始条件 $x(0) = 1$ 和 $\\dot{x}(0) = -3$ 下，写出解 $x(t)$。\n\n(b) 现在以（无量纲）角频率 $\\omega$ 对该振子施加周期驱动力：\n$$\\ddot{x} + 8\\dot{x} + 36x = \\cos(\\omega t).$$\n求振幅达到极大值时的驱动频率 $\\omega_r$。你可以假设时间 $t$ 足够长，使得齐次解分量已经衰减至零（即忽略齐次部分）。求在此频率下的振动振幅（即位移的最大值），并求响应滞后于驱动力的相位角。",
+      "statementOrig": "",
+      "notes": "UCSD 理论力学期中考试原题。"
+    },
+    {
+      "id": "MIT-08",
+      "unitId": "L14",
+      "title": "穿透地球的小黑洞简谐振动",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Exam 1, Problem 5: Will the LHC Destroy the World?",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f43769bfcbf2be1a6e706aa240ef486_exam1.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "简谐振动",
+        "量纲分析",
+        "万有引力"
+      ],
+      "statementZh": "有猜测认为，大型强子对撞机（LHC）——一个以极高能量对撞质子的粒子加速器实验——可能会产生一个吞噬地球的小型黑洞。假设 LHC 确实产生了这样一个质量为 $M$ 的黑洞（初始时满足 $M \\ll M_{\\text{Earth}}$）。一旦形成（初始静止），该黑洞将立即在引力作用下向地球中心下落。本题假设地球具有均匀的体质量密度 $\\rho$，且黑洞在穿过地球时不会吞噬太多地球物质。\n\n(a) [5 分] 利用量纲分析，根据本题的相关参数，给出黑洞穿过地球往复振动的周期的数量级表达式。\n\n(b) [10 分] 现在通过求出黑洞加速度随时间的关系，证明它做简谐振动（类似弹簧振子运动），并推导出振动周期的表达式。该结果与 (a) 中的答案相比如何？\n\n(c) [5 分] 地球的实际质量密度并非均匀，而是越靠近地心密度越大。假设地球仍保持球对称，这一事实会使黑洞的振动周期变短还是变长？请说明理由。\n\n(d) [10 分，附加题] 假设产生该黑洞的粒子对撞将相当于全球一年总能量产量（约 $5 \\times 10^{20}\\,\\text{N}\\cdot\\text{m}$）的能量转化为一个静止的单黑洞。此外，黑洞半径定义为引力逃逸速度超过光速的距离。基于这些假设，利用量纲分析估算黑洞的质量和半径（精确到数量级）。根据这些数值，我们应该担心 LHC 黑洞吗？本题可能用到的重要常数有：引力常数 $G \\approx 7 \\times 10^{-11}\\,\\text{m}^3\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$，光速 $c \\approx 3 \\times 10^8\\,\\text{m/s}$；作为比较，质子半径 $r_{\\text{proton}} \\approx 10^{-15}\\,\\text{m}$，地球半径 $R_{\\text{Earth}} \\approx 6 \\times 10^6\\,\\text{m}$。",
+      "statementOrig": "",
+      "notes": "MIT 8.012 完整含附加题 (d) 考试原题。"
+    },
+    {
+      "id": "MIT-09",
+      "unitId": "L15",
+      "title": "阻尼非线性振子的相平面与不动点分析",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.09 Fall 2014, Problem Set 9, Problem 2: Damped Nonlinear Oscillator",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/40d5efe35b82ffda3b758414a26928b9_MIT8_09F14_pset9.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "相平面分析",
+        "非线性振动",
+        "不动点与线性化"
+      ],
+      "statementZh": "考虑运动方程如下的阻尼非线性振子：\n$$\\dot{\\theta} = w, \\qquad \\dot{w} = -\\frac{1}{q}w - \\sin\\theta,$$\n其中 $q > 0$ 为品质因数。回忆该系统的不动点为 $w = 0$ 且 $\\theta = n\\pi$（$n$ 为任意整数）。\n\n(a) [2 分] 为了分析不动点附近的相轨迹行为，我们可以使用在不动点附近展开非线性项所得到的线性微分方程。求出该阻尼非线性振子各不动点处的线性化方程。\n\n(b) [4 分] 首先考虑 $q = \\infty$ 的情形。不动点附近要么是椭圆振荡，要么是鞍点。推导 (a) 中方程在这两种情况下的解。对于鞍点，确定 $(w, \\theta)$ 相空间中对应于纯增长解和纯衰减解的方向。\n\n在最后两问中考虑存在阻尼的情形，因此使用 (a) 中针对有限 $q > 0$ 的方程。此时不动点要么是吸引子，要么是鞍点。\n\n(c) [4 分] 在吸引子不动点附近，推导决定 $q > 1/2$（欠阻尼）和 $q < 1/2$（过阻尼）相空间轨迹的解，并分别粗略画出一条轨迹。\n\n(d) [5 分] 求出鞍点附近的解，并识别增长模态和衰减模态。指数增长率（$e^{\\kappa t}$ 中的 $\\kappa > 0$）是多少？纯增长解的方向与 $\\theta$ 轴之间的夹角是多少？",
+      "statementOrig": "",
+      "notes": "MIT 8.09 经典力学 III 混沌与相平面专题。"
+    },
+    {
+      "id": "UCSD-02",
+      "unitId": "L15",
+      "title": "一维势场中的相轨迹与振动周期",
+      "university": "加州大学圣迭戈分校 (UC San Diego)",
+      "source": "UCSD Physics 110A, Fall 1999, Midterm Exam #1, Problem 2",
+      "sourceUrl": "https://courses.physics.ucsd.edu/2007/Fall/physics110a/OLD/F99_mid1.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "相平面分析",
+        "分界线",
+        "周期积分"
+      ],
+      "statementZh": "一个质量为 $m$ 的质点在一维空间中受势能\n$$U(x) = U_0 \\left(\\frac{a^2}{x^2} - \\frac{a}{x}\\right)$$\n的作用而运动。\n\n(a) 画出 $U(x)$ 的示意图，标出所有的极小值点和（或）极大值点。\n\n(b) 画出在不同典型能量下的一组（比如至少四条）相曲线。务必标出所有的不动点和分界线，并求出它们对应的能量。\n\n(c) 对于能量为 $E = -\\frac{1}{8}U_0$ 的相曲线，推导出周期 $T$ 的积分表达式。你的表达式应写成 $T = \\tau \\cdot I$ 的形式，其中 $\\tau = \\sqrt{m a^2 / U_0}$ 是该系统的自然时间尺度（由 $a$、$U_0$ 和 $m$ 组成的唯一具有时间量纲的量），而 $I$ 是一个无量纲积分。",
+      "statementOrig": "",
+      "notes": "经典的排斥-吸引复合势相图分析题。"
+    },
+    {
+      "id": "HAR-03",
+      "unitId": "L16",
+      "title": "斜面上初始水平滑动木块的终速",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 45 (2003-07-21): Sliding along a plane",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "二维运动",
+        "滑动摩擦",
+        "极限速度"
+      ],
+      "statementZh": "一个木块放置在倾角为 $\\theta$ 的斜面上，木块与斜面之间的摩擦系数为 $\\mu = \\tan\\theta$。给木块一个初踢，使其最初以速度 $V$ 沿斜面水平方向运动（即垂直于沿斜面向下的方向）。经过很长时间后，木块的速度是多少？",
+      "statementOrig": "",
+      "notes": "经典二维摩擦动力学问题，答案为 $V/2$。"
+    },
+    {
+      "id": "HAR-04",
+      "unitId": "L16",
+      "title": "正 N 边形顶点相互追逐的虫子",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 64 (2003-12-01): Attracting bugs",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "平面极坐标",
+        "追逐曲线",
+        "对数螺线"
+      ],
+      "statementZh": "$N$ 只虫子最初位于边长为 $\\ell$ 的正 $N$ 边形的各个顶点上。在某一时刻，它们同时以相等的速率沿顺时针方向开始爬行，始终直接朝向相邻的虫子移动。它们持续直接朝向相邻的虫子爬行，直到最终全部在原正 $N$ 边形的中心相遇。每只虫子爬行的总路程是多少？每只虫子在相遇前绕中心旋转了多少圈？",
+      "statementOrig": "",
+      "notes": "经典平面极坐标运动学与对数螺线问题。"
+    },
+    {
+      "id": "MIT-10",
+      "unitId": "L17",
+      "title": "平面弹簧双质点系统的守恒量与稳态圆周运动",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.09 Fall 2014, Problem Set 1, Problem 4: Spring System on a Plane",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/0409acb80f5782daf4c91abc249eceb4_MIT8_09F14_pset1.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "有心力",
+        "有效势与圆周运动",
+        "拉格朗日力学"
+      ],
+      "statementZh": "一根原长为 $b$、劲度系数为 $k$ 的无质量弹簧，用来连接质量分别为 $m_1$ 和 $m_2$ 的两个质点。该系统放置在光滑水平桌面上，可以同时发生振动和转动。\n\n(a) 拉格朗日量是什么？请用二维笛卡尔坐标写出。\n\n(b) 选取一组适当的广义坐标，以更好地体现该系统的对称性。在这些变量下，拉格朗日量和运动方程分别是什么？\n\n(c) 从 (b) 中拉格朗日量的循环坐标出发，找出尽可能多的守恒广义动量。如果你觉得漏掉了一些，请尝试改进 (b) 中的坐标选取。证明存在一种只转动而不振动的解，并讨论当转动角速度增大时该解会发生什么变化（不需要闭式解，图解即可）。",
+      "statementOrig": "",
+      "notes": "从约化质量与有心力角度分析稳态圆周运动。"
+    },
+    {
+      "id": "CAL-01",
+      "unitId": "L18",
+      "title": "水星近日点进动",
+      "university": "加州理工学院 (Caltech)",
+      "source": "Caltech Ph 106a, Fall 2007, Homework Assignment No. 3, Problem 2: Precession of the orbit of Mercury",
+      "sourceUrl": "https://www.preskill.caltech.edu/ph106a/106a_prob3_07.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "行星运动",
+        "近日点进动",
+        "广义相对论微扰"
+      ],
+      "statementZh": "(a) 假设平方反比力定律受到一个小微扰的修正，使得势能由下式给出：\n$$V = -\\frac{k}{r}\\bigl(1 + v(r)\\bigr),$$\n其中 $|v(r)| \\ll 1$ 且 $|r v'(r)| \\ll 1$。求质量为 $m$、角动量为 $\\ell$ 的质点在半径为 $r_0$ 的近圆轨道上做径向小振动的频率 $\\omega_r$。由此求出近圆轨道近日点的进动角频率\n$$\\omega_p = \\omega_\\theta - \\omega_r,$$\n其中 $\\omega_\\theta$ 为轨道角频率。\n\n(b) 在广义相对论下，对于在重天体（$M \\gg m$）引力作用下低速运动（$|v| \\ll c$）的质量为 $m$ 的质点，牛顿万有引力定律修正为（在 $r \\gg R$ 时）：\n$$V = -\\frac{GMm}{r} - \\frac{R\\ell^2}{2mr^3},$$\n其中 $R = 2GM/c^2$ 称为质量为 $M$ 的天体的引力半径。假设水星轨道接近半径为 $r_0$ 的圆轨道，估算水星轨道近日点在 100 年内进动的角度。取\n$$GM = 1.33 \\times 10^{20}\\,\\text{m}^3\\,\\text{s}^{-2}, \\qquad r_0 = 5.79 \\times 10^{10}\\,\\text{m}.$$\n水星轨道的实际偏心率为 $e = 0.206$，这会使你的结果产生一个 $(1 - e^2)^{-1}$ 的修正因子。实测值为 $43.1 \\pm 0.4$ 角秒。",
+      "statementOrig": "",
+      "notes": "加州理工学院 John Preskill 教授 Ph 106a 经典作业题。"
+    },
+    {
+      "id": "HAR-05",
+      "unitId": "L18",
+      "title": "穿透地球任意两点的直线隧道旅行时间",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 41 (2003-06-23): Speedy travel",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "万有引力",
+        "引力隧道",
+        "简谐振动"
+      ],
+      "statementZh": "在地球上任意两点（不一定是对跖点）之间钻一条笔直的隧道，将一个物体放入隧道中从静止释放。它需要多长时间才能到达另一端？忽略摩擦，并（错误地）假设地球的密度是均匀常数。",
+      "statementOrig": "",
+      "notes": "著名的“42 分钟引力列车”问题。"
+    },
+    {
+      "id": "HAR-06",
+      "unitId": "L19",
+      "title": "沿光滑曲线轨道滑行的珠子与一维势场比较",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 23 (2003-02-17): V(x) versus a hill",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "约束运动",
+        "法向约束力",
+        "一维势场"
+      ],
+      "statementZh": "在重力作用下，一颗珠子沿一条光滑金属丝滑行，该金属丝的高度由函数 $V(x)$ 给出。求珠子水平加速度 $\\ddot{x}$ 的表达式（它可以依赖于你需要的任何物理量）。你会发现该结果与质点在一维势能 $mgV(x)$ 中运动时的 $\\ddot{x} = -gV'$ 并不相同。但如果你抓住这根金属丝，是否有什么办法可以通过移动它，使得珠子的 $\\ddot{x}$ 正好等于一维势能 $mgV(x)$ 下的结果 $\\ddot{x} = -gV'$？",
+      "statementOrig": "",
+      "notes": "深刻揭示二维约束滑轨与一维有效势的本质区别。"
+    },
+    {
+      "id": "CAL-02",
+      "unitId": "L19",
+      "title": "地球内部引力最速降线隧道（直达巴黎）",
+      "university": "加州理工学院 (Caltech)",
+      "source": "Caltech Ph 106a, Fall 2007, Homework Assignment No. 3, Problem 3: To Paris in a hurry",
+      "sourceUrl": "https://www.preskill.caltech.edu/ph106a/106a_prob3_07.pdf",
+      "difficulty": "挑战",
+      "topics": [
+        "约束运动",
+        "变分法",
+        "最速降线"
+      ],
+      "statementZh": "假设设计一个国际地下铁路系统，列车在光滑的管道中仅靠地球引力滑行。求管道应遵循的轨迹所满足的一阶微分方程（含有一个积分常数），使得列车能以最短的时间到达目的地。你可以忽略地球自转。从地心看，起点和终点之间的张角为 $\\theta_0$。假设轨迹位于包含地心、起点和终点这三点的平面内。（不需要求解该微分方程，只需写出它即可。）",
+      "statementOrig": "",
+      "notes": "将经典最速降线推广到球对称均匀地球引力场。"
+    },
+    {
+      "id": "HAR-07",
+      "unitId": "L20",
+      "title": "地球自转参考系中冰面滑行的冰球",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 53 (2003-09-15): Circles on the ice",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "非惯性系",
+        "科里奥利力",
+        "惯性圆"
+      ],
+      "statementZh": "一个冰球以速率 $v$ 在光滑的冰面上滑行。这里冰面是“水平”的，意味着它在每一点都垂直于悬挂铅垂线的方向。证明在地球自转参考系中观察时，冰球做圆周运动。求该圆周的半径和运动的角频率。假设该圆周的半径远小于地球半径。",
+      "statementOrig": "",
+      "notes": "地球物理中的经典惯性圆（inertial circle）模型。"
+    },
+    {
+      "id": "COR-01",
+      "unitId": "L20",
+      "title": "旋转参考系中的惯性力与粘性流体行星扁率",
+      "university": "康奈尔大学 (Cornell University)",
+      "source": "Cornell University, Physics 3318, Spring 2013, Final Exam, Problem 4",
+      "sourceUrl": "https://www.classe.cornell.edu/~pt267/files/teaching/P3318S13/final_sol.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "非惯性系",
+        "离心势能",
+        "行星扁率"
+      ],
+      "statementZh": "你位于一个绕空间固定轴以恒定角速度 $\\boldsymbol{\\omega}$ 旋转的“体”参考系中。\n\n(a) 假设你只关心旋转参考系对静力学平衡性质的影响（质点在你的参考系中始终静止）。在这种情况下，你只需要考虑一种惯性力；它是哪一种？\n\n(b) 这种惯性力的效应也可以用惯性势能\n$$U_{\\text{fict}} = -A(x^2 + y^2)$$\n来描述，其中 $x$ 和 $y$ 是沿垂直于旋转轴的坐标轴测量的坐标。用 $\\omega$ 和质点质量 $m$ 确定常数 $A$。\n\n(c) 一颗由粘性流体组成的旋转行星符合上述情形：由于粘性摩擦，所有流体质点在体参考系中都静止不动，且流体行星表面是总势能 $U_{\\text{gravity}} + U_{\\text{fict}}$ 的等势面。假设行星旋转得很慢，使得极半径 $R$ 几乎等于赤道半径 $R + h$。用 $\\omega$、$R$ 和行星表面重力加速度 $g$ 对 $h$ 做一个粗略估算。[提示：考虑量纲分析。]",
+      "statementOrig": "",
+      "notes": "康奈尔大学分析力学期末考试原题。"
+    },
+    {
+      "id": "HAR-08",
+      "unitId": "L21",
+      "title": "无穷阿特伍德机",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 43 (2003-07-07): Infinite Atwood's machine",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "挑战",
+      "topics": [
+        "非惯性系",
+        "等效重力",
+        "滑轮系统"
+      ],
+      "statementZh": "考虑如下构成的无穷阿特伍德机：每个滑轮上都跨过一根绳子，绳子的一端连接一个物块，另一端连接下一个滑轮。所有物块的质量都等于 $m$，所有滑轮和绳子均无质量。先将所有物块固定，然后同时释放。最顶端那个物块的加速度是多少？\n\n（我们对这个无穷系统作如下定义：将其视为由 $N$ 个滑轮组成，并用一个非零质量替代原本第 $(N + 1)$ 个滑轮的位置，然后取 $N \\to \\infty$ 的极限。）",
+      "statementOrig": "",
+      "notes": "利用非惯性系等效重力与自相似性求解的经典名题。"
+    },
+    {
+      "id": "HAR-09",
+      "unitId": "L21",
+      "title": "可动光滑半球上的质点脱离问题",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 87 (2004-05-10): Leaving the hemisphere",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "质点系动量守恒",
+        "非惯性系",
+        "脱离条件"
+      ],
+      "statementZh": "一个质量为 $m$ 的质点静止置于质量为 $M$ 的光滑半球顶部，半球本身放置在光滑水平桌面上。给质点一个微小的轻推，使其沿半球表面下滑。质点在何角度 $\\theta$（从半球顶部开始测量）处脱离半球表面？\n\n在回答 $m \\neq M$ 的情况时，只需给出 $\\theta$ 必须满足的方程（它将是一个三次方程）即可。然而，对于 $m = M$ 的特殊情况，该方程不难求解；请在这种情况下求出该角度。",
+      "statementOrig": "",
+      "notes": "动量守恒与非惯性系脱离条件的经典综合题。"
+    },
+    {
+      "id": "CAL-03",
+      "unitId": "L22",
+      "title": "伽利略相对性对称性与守恒律",
+      "university": "加州理工学院 (Caltech)",
+      "source": "Caltech Ph 106a, Fall 2007, Homework Assignment No. 3, Problem 1: Galilean relativity",
+      "sourceUrl": "https://www.preskill.caltech.edu/ph106a/106a_prob3_07.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "质点系动量定理",
+        "质心运动定理",
+        "伽利略变换与诺特定理"
+      ],
+      "statementZh": "经典力学中另一个重要的对称性（课堂上未提及）称为“推进变换”（boost），即变换到一个相对于原坐标系以恒定速度运动的新坐标系：\n$$x'_a = x_a + \\varepsilon n_a t.$$\n证明对于相互作用势仅依赖于质点间距离的（非相对论）质点系统，这是一个对称性变换，并求出与该对称性相对应的守恒律。给出该守恒律的物理解释。（三个独立的推进变换、三个转动、三个空间平移以及时间平移共同构成了经典力学的十参数对称群，即伽利略群。）",
+      "statementOrig": "",
+      "notes": "从诺特定理与对称性视角理解质点系质心匀速运动。"
+    },
+    {
+      "id": "HAR-10",
+      "unitId": "L23",
+      "title": "篮球、网球及多层叠球弹性碰撞",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 1 (2002-09-16): Basketball and tennis ball",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "弹性碰撞",
+        "一维多体碰撞",
+        "速度增益"
+      ],
+      "statementZh": "(a) 一个质量（较小）为 $m_2$ 的网球放在一个质量（较大）为 $m_1$ 的篮球顶部。篮球底部距离地面高度为 $h$，网球底部距离地面高度为 $h + d$。两球同时从静止下落。网球能反弹到多高？注意：在 $m_1 \\gg m_2$ 的近似下求解，并假设所有碰撞均为完全弹性碰撞。\n\n(b) 现在考虑 $n$ 个球 $B_1, \\dots, B_n$，其质量分别为 $m_1, m_2, \\dots, m_n$（满足 $m_1 \\gg m_2 \\gg \\cdots \\gg m_n$），竖直叠放在一起。球 $B_1$ 的底部距地面高度为 $h$，球 $B_n$ 的底部距地面高度为 $h + \\ell$。所有球同时从静止下落。用 $n$ 表示最顶端的球能反弹到的高度。注意：在 $m_1 \\gg m_2 \\gg \\cdots \\gg m_n$ 的近似下求解，并假设碰撞均为完全弹性碰撞。如果 $h = 1\\,\\text{m}$，至少需要多少个球才能使最顶端的球反弹到至少 $1\\,\\text{km}$ 的高度？若要达到地球逃逸速度呢？（仍假设碰撞完全弹性，尽管这在现实中有些荒谬；忽略空气阻力等，并假设 $\\ell$ 可忽略。）",
+      "statementOrig": "",
+      "notes": "多层叠球弹性碰撞超弹性加速经典题。"
+    },
+    {
+      "id": "HAR-11",
+      "unitId": "L23",
+      "title": "重滑块与墙壁间往复弹性碰撞的小球",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 19 (2003-01-20): Block and bouncing ball",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "挑战",
+      "topics": [
+        "弹性碰撞",
+        "绝热不变量",
+        "碰撞次数与圆周率"
+      ],
+      "statementZh": "一个大质量为 $M$ 的滑块在光滑桌面上以速度 $V_0$ 朝墙壁滑行。它与一个最初静止在距墙 $L$ 处的小质量为 $m$ 的小球发生弹性碰撞。小球朝墙壁滑行，弹性反弹后，在滑块与墙壁之间不断来回碰撞。\n\n(a) 滑块能靠近墙壁的最近距离是多少？\n\n(b) 在滑块到达离墙最近的位置之前，小球与滑块共碰撞了多少次？\n\n假设 $M \\gg m$，并将你的答案给出到 $m/M$ 的主导阶。",
+      "statementOrig": "",
+      "notes": "著名的与圆周率 $\\pi$ 相关的 Galperin 碰撞问题变体。"
+    },
+    {
+      "id": "HAR-12",
+      "unitId": "L27",
+      "title": "光滑墙面与地面间滑动的梯子",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 47 (2003-08-04): Sliding ladder",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "刚体平面运动",
+        "能量守恒",
+        "约束脱离"
+      ],
+      "statementZh": "一架长度为 $\\ell$、质量分布均匀的梯子站立在光滑水平地面上，并倚靠在光滑竖直墙壁上。它最初保持静止，其底端与墙壁相距一个无穷小量。随后将其释放，梯子底端沿地面滑离墙壁，顶端沿墙壁下滑。当梯子脱离墙壁的瞬间，其质心速度的水平分量是多少？",
+      "statementOrig": "",
+      "notes": "经典刚体平面运动脱离条件问题。"
+    },
+    {
+      "id": "HAR-13",
+      "unitId": "L24",
+      "title": "穿过静止水滴云下落雨滴的加速度",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 5 (2002-10-14): The raindrop",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "变质量系统",
+        "动量定理",
+        "完全非弹性吸积"
+      ],
+      "statementZh": "假设一朵云由悬浮在空气中（均匀分布且静止）的微小水滴组成，考虑一滴雨滴在其中下落。雨滴的加速度是多少？（假设当雨滴撞击到微小水滴时，小水滴的水并入雨滴中；同时假设雨滴在任何时刻都保持球形。）",
+      "statementOrig": "",
+      "notes": "经典的 $a = g/7$ 变质量问题。"
+    },
+    {
+      "id": "MIT-11",
+      "unitId": "L24",
+      "title": "星际尘埃云中的火箭运动",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Final Exam, Problem 3: Rocket in an Interstellar Cloud",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d81322125af1816e7adc21bf498701bc_final_sol.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "变质量系统",
+        "火箭方程",
+        "阻力与推力"
+      ],
+      "statementZh": "一枚直径为 $2R$、空载质量为 $M_R$、内装质量为 $M_F$ 燃料的圆柱形火箭正在真空中以速度 $v_0$ 滑行。在某一时刻，火箭进入一片均匀的星际粒子云，粒子数密度为 $N$（例如 $\\text{particles/m}^3$），每个粒子的质量为 $m$（$\\ll M_R$）且最初静止。为了补偿粒子碰撞火箭带来的耗散阻力，火箭发动机以速率 $dm/dt = \\gamma$、相对于火箭恒定的速度 $u$ 向后喷射燃料。忽略火箭与星际云粒子之间的引力作用。\n\n(a) [5 分] 假设来自云粒子的耗散阻力具有 $F = -Av^2$ 的形式（$A$ 为常数），推导火箭在点火穿过粒子云时的运动方程（$F = ma$）。\n\n(b) [5 分] 要保持恒定速度 $v_0$，火箭的推力必须是多少？\n\n(c) [5 分] 如果火箭燃料突然耗尽，此后它的速度随时间如何变化？\n\n(d) [5 分，附加题] 假设每个星际云粒子都与火箭发生弹性碰撞，且碰撞非常频繁（即碰撞是连续的），证明耗散阻力与 $v^2$ 成正比，并确定常数 $A$。假设火箭前端鼻锥的张角为 $90^\\circ$。",
+      "statementOrig": "",
+      "notes": "MIT 8.012 期末考题。"
+    },
+    {
+      "id": "HAR-14",
+      "unitId": "L28",
+      "title": "从桌面小孔下垂的绳子（拉直与堆叠对比）",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 61 (2003-11-10): Falling rope",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "动能定理",
+        "变质量与能量耗散",
+        "绳索动力学"
+      ],
+      "statementZh": "(a) 一根长度为 $L$ 的绳子拉成一条直线平放在光滑水平桌面上，只有一端非常小的一段穿过桌面上的小孔向下垂着。释放这一小段，绳子便滑下穿过小孔。在绳子脱离桌面的瞬间，它的速率是多少？\n\n(b) 一根长度为 $L$ 的绳子堆放在桌面上，只有一端非常小的一段穿过桌面上的小孔向下垂着。释放这一小段，绳子展开并滑下穿过小孔。在绳子脱离桌面的瞬间，它的速率是多少？（假设绳子涂有油脂，自身之间没有摩擦。）",
+      "statementOrig": "",
+      "notes": "对比机械能守恒与连续非弹性启动导致的能量损失。"
+    },
+    {
+      "id": "HAR-15",
+      "unitId": "L25",
+      "title": "移动纸张上的纯滚动小球速度不变性",
+      "university": "哈佛大学 (Harvard University)",
+      "source": "David Morin, Problem of the Week, Week 13 (2002-12-09): Unchanged velocity",
+      "sourceUrl": "http://www.uic.unn.ru/~krnv100/pub/problems/harvard-problems-of-the-week.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "刚体角动量",
+        "动量矩定理",
+        "纯滚动"
+      ],
+      "statementZh": "一个小球在水平桌面上做无滑滚动。它滚上了一张纸。你以任意（水平）方式滑动这张纸（即使有突然、剧烈的动作，导致小球相对于纸面打滑也没关系）。当你让小球离开纸面后，它最终会在桌面上重新恢复无滑滚动。证明其最终速度等于初始速度。",
+      "statementOrig": "",
+      "notes": "巧妙利用对接触点的动量矩定理证明。"
+    },
+    {
+      "id": "MIT-12",
+      "unitId": "L26",
+      "title": "矩形薄板受对角力偶冲量后的角速度与角动量",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Problem Set 8, Problem 8: Rectangular Symmetry",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/beb75f47b0625ad80652a57e54161a5b_ps8.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "转动惯量",
+        "垂直轴定理",
+        "角速度与角动量"
+      ],
+      "statementZh": "一块边长为 $a$ 和 $b$ 的均匀平坦矩形薄板静止在自由空间中（最初无任何外力作用）。你在很短的时间间隔 $\\Delta t$ 内，在矩形的两个对角上施加大小相等、方向相反的力 $\\mathbf{F}$（产生平面内对角线方向的角冲量）。\n\n(a) [5 分] 计算该矩形绕通过其质心的水平轴（$x$ 轴）和竖直轴（$y$ 轴）的转动惯量。注意，这不需要计算转动惯量张量。通过证明这些转动惯量满足垂直轴定理 $I_x + I_y = I_z$ 来验证你的答案，其中 $I_z$ 是绕通过质心并垂直纸面穿出的轴（$z$ 轴）的转动惯量（你也应计算它）。\n\n(b) [10 分] 计算冲击后瞬间的角速度矢量 $\\boldsymbol{\\omega}$ 和角动量矢量 $\\mathbf{L}$。证明这两个矢量并不平行，并且当 $a \\neq b$ 时，角速度矢量指向与施力对角线相反的另一条对角线方向。",
+      "statementOrig": "",
+      "notes": "揭示刚体惯量主轴不对称时 $\\boldsymbol{\\omega}$ 与 $\\mathbf{L}$ 不共线的本质。"
+    },
+    {
+      "id": "MIT-13",
+      "unitId": "L25",
+      "title": "双圆盘陀螺仪的进动、内摩擦耦合与能量损失",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 2: The Double Gyroscope [15 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "陀螺仪进动",
+        "刚体角动量守恒",
+        "转动动能损失"
+      ],
+      "statementZh": "一个陀螺仪由两个完全相同的均质圆盘组成，每个圆盘质量为 $M$、半径为 $R$，安装在一根长为 $2D$ 的刚性转轴上。转轴与外侧圆盘固定连接，而内侧圆盘可以自由绕轴旋转，但被轴环限制在距离左侧支点 $D$ 处。转轴在无摩擦支座上绕支点自由转动。最初，外侧圆盘和转轴被加速旋转至角频率 $\\omega_0$。假设转轴和支座的质量可忽略，重力竖直向下，忽略章动。\n\n(a) 假设内侧圆盘不转动，计算陀螺仪的进动角速度 $\\Omega$。假设 $\\omega_0$ 非常大，陀螺近似成立。\n\n(b) 转轴与靠近支点的内侧圆盘之间的摩擦使内侧圆盘加速旋转。假设在转轴与该圆盘内孔的接触面上作用着恒定摩擦力矩 $\\tau$，求两圆盘达到共速后的最终自转角速度 $\\omega$，并用初始进动速率表示最终进动速率。\n\n(c) 在内侧圆盘被加速旋转的过程中，陀螺仪系统损失了多少机械能？",
+      "statementOrig": "",
+      "notes": "MIT 8.012 期末考试经典陀螺仪与角动量守恒综合题。",
+      "figureCaption": "示意图：双圆盘陀螺仪（外盘固连转轴、内盘距支点 D 可自由旋转）",
+      "figureSvg": "<svg viewBox=\"0 0 340 155\" class=\"w-full max-w-xs mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"35\" y1=\"135\" x2=\"35\" y2=\"75\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <polygon points=\"27,135 43,135 35,122\" fill=\"#475569\"/>\n      <line x1=\"35\" y1=\"75\" x2=\"290\" y2=\"75\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n      <circle cx=\"35\" cy=\"75\" r=\"4.5\" fill=\"#1e293b\"/>\n      <ellipse cx=\"155\" cy=\"75\" rx=\"10\" ry=\"38\" fill=\"#e0e7ff\" stroke=\"#3730a3\" stroke-width=\"2\"/>\n      <ellipse cx=\"275\" cy=\"75\" rx=\"10\" ry=\"38\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n      <text x=\"86\" y=\"66\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">D</text>\n      <text x=\"208\" y=\"66\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">D</text>\n      <text x=\"135\" y=\"28\" font-size=\"10\" fill=\"#3730a3\">内盘 (M, R)</text>\n      <text x=\"242\" y=\"28\" font-size=\"10\" fill=\"#1e40af\">外盘 (M, R, ω₀)</text>\n      <text x=\"22\" y=\"66\" font-size=\"10\" fill=\"#334155\">支点</text>\n    </svg>"
+    },
+    {
+      "id": "MIT-14",
+      "unitId": "L26",
+      "title": "铰接双均质杆的静力学平衡与铰链约束力",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 3: Balanced Poles [10 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "刚体静力平衡",
+        "力矩平衡",
+        "铰链约束反力"
+      ],
+      "statementZh": "两根均匀细杆通过无摩擦铰链彼此相连，并分别铰接在竖直墙壁上，如图所示。两杆之间的夹角为 $\\theta$。两根细杆具有相同的恒定线质量密度 $\\lambda$，其中上方的水平杆长度为 $L$。求下方斜杆在连接点 $A$ 处对上方水平杆施加的作用力（分别求出水平分量和竖直分量）。假设重力竖直向下。",
+      "statementOrig": "",
+      "notes": "MIT 8.012 期末考试静力学与力矩平衡原题。"
+    },
+    {
+      "id": "MIT-15",
+      "unitId": "L21",
+      "title": "水平桌面上被加速拉动的阿特伍德机",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 4: The Accelerated Atwood Machine [10 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "非惯性系",
+        "动滑轮约束",
+        "静摩擦与动摩擦"
+      ],
+      "statementZh": "一台理想化的阿特伍德机平放在水平桌面上，由质量分别为 $M$ 和 $3M$ 的两个滑块通过跨过无质量滑轮的无质量轻绳连接而成。滑块与桌面之间的摩擦系数为 $\\mu$。一根系在滑轮中心的绳子向左拉动滑轮，使其以加速度 $A$ 向左加速运动。假设恒定重力加速度 $g$ 垂直桌面指向下方。\n\n(a) 在桌面静止参考系中，两个质量块的水平加速度分别是多少？\n\n(b) 使得质量为 $3M$ 的滑块保持静止的最大加速度 $A$ 是多少？",
+      "statementOrig": "",
+      "notes": "MIT 8.012 期末考试非惯性系与约束加速度原题。"
+    },
+    {
+      "id": "MIT-16",
+      "unitId": "L27",
+      "title": "置于三根均质圆柱上的斜面滚动平台",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 6: Rolling Platform [15 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "刚体平面运动",
+        "纯滚动约束",
+        "转动惯量与加速度"
+      ],
+      "statementZh": "一个质量为 $M$、密度均匀的平板放置在三根均质实心圆柱体上，每根圆柱体的质量均为 $M$、半径均为 $R$。整个结构最初静止在倾角为 $\\theta$ 的斜面上，然后被释放。假设各接触面之间均无滑动，重力竖直向下。\n\n(a) 求平板沿斜面向下的加速度。\n\n(b) 如果将实心圆柱体替换为空心薄壁圆柱体，平板沿斜面的加速度是多少？\n\n(c) 根据 (b) 部分的结果，要搬运类似图示的重型平台，最优的滚木是：(1) 均匀实心圆柱体，(2) 空心圆柱体，还是 (3) 质量集中在中心轴附近的圆柱体？请说明理由。（这正是古埃及人建造金字塔运输巨石时的工程考量。）",
+      "statementOrig": "",
+      "notes": "注意平台速度为圆柱质心速度的 2 倍（$v_{\\text{plat}} = 2v_{\\text{cyl}}$）。",
+      "figureCaption": "示意图：置于三根均质圆柱滚木上的斜面平台（倾角 θ）",
+      "figureSvg": "<svg viewBox=\"0 0 320 165\" class=\"w-full max-w-xs mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"145\" x2=\"290\" y2=\"145\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\" stroke-width=\"1.2\"/>\n      <line x1=\"30\" y1=\"145\" x2=\"280\" y2=\"45\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n      <g transform=\"rotate(-21.8 155 95)\">\n        <circle cx=\"105\" cy=\"83\" r=\"12\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <circle cx=\"155\" cy=\"83\" r=\"12\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <circle cx=\"205\" cy=\"83\" r=\"12\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <rect x=\"82\" y=\"55\" width=\"146\" height=\"16\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n        <text x=\"148\" y=\"67\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">M</text>\n      </g>\n      <text x=\"72\" y=\"138\" font-size=\"12\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">θ</text>\n    </svg>"
+    },
+    {
+      "id": "MIT-17",
+      "unitId": "L23",
+      "title": "自旋下落球体与粗糙地面的斜碰撞冲量",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 7: Spinning Bouncing Ball [15 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "刚体碰撞与冲量",
+        "冲量矩定理",
+        "滑动摩擦冲量"
+      ],
+      "statementZh": "一个质量为 $M$、半径为 $R$ 的均质实心球以角速度 $\\omega$ 绕水平轴自旋，从高度 $H$ 处由静止下落。球撞击水平地面后，以与落地前相同大小的竖直速度反弹。在碰撞过程中，球面相对于地面始终发生滑动（即不进入纯滚动状态），因此球受到大小为 $f = \\mu N$ 的摩擦力作用，其中 $N$ 为球与地面之间的法向接触力，$\\mu$ 为常数。因此，球在竖直和水平方向上均受到冲量作用。假设接触持续时间 $\\Delta t$ 极短。\n\n(a) 球反弹后的速度方向与竖直方向所成的夹角 $\\alpha$ 是多少？\n\n(b) 求球碰撞后的最终转动角速度。\n\n(c) 当下落高度 $H$ 取何值时，球反弹后恰好不再自旋？",
+      "statementOrig": "",
+      "notes": "MIT 8.012 期末考试刚体碰撞与库仑摩擦冲量经典题。"
+    },
+    {
+      "id": "MIT-18",
+      "unitId": "L18",
+      "title": "绕行星圆轨道运行的太空电梯绳索",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2006, Final Exam, Problem 8: Orbiting Rope [10 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/045739f51c6486e9bdc86fec2fe4f602_2006_final.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "行星运动与引力",
+        "离心力平衡",
+        "连续介质张力分布"
+      ],
+      "statementZh": "一根质量为 $m$、长度为 $R$ 的均匀绳索，在质量为 $M$、半径为 $R$ 的球形行星外围以恒定角速度 $\\Omega$ 沿圆轨道运行（其内端贴近行星表面），使得绳索在引力与离心力的平衡下保持沿径向伸直并做圆周运动。本题忽略空气阻力，并假设 $M \\gg m$。\n\n(a) 推导角速度 $\\Omega$ 关于 $m$、$M$ 和 $R$ 的表达式（表达式中未必同时包含全部三个量）。提示：考虑绳索中的张力随径向距离 $r$ 的分布。\n\n(b) 绳索上哪一点所受的张力最大（从而最容易断裂）？\n\n(c) 这种轨道绳索是“太空电梯”的一种构想，允许在不使用火箭的情况下将物质运送至轨道。在这种情况下，对角速度 $\\Omega$ 以及绳索在地球上的锚定点必须施加什么限制？",
+      "statementOrig": "",
+      "notes": "经典太空电梯力学模型，MIT 8.012 期末压轴题。"
+    },
+    {
+      "id": "MIT-19",
+      "unitId": "L23",
+      "title": "两球正交方向相向碰撞后的速度与动能变化",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Exam 2, Problem 2: Collision [20 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/4769e1e9f16e380d2f9a5855e427a3a3_exam2.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "二维碰撞",
+        "动量守恒",
+        "弹性与非弹性碰撞判定"
+      ],
+      "statementZh": "两个质量分别为 $m$ 和 $2m$ 的小球沿相互垂直的方向以相同速率 $v$ 运动并发生碰撞（其中质量为 $2m$ 的球沿水平向右运动，质量为 $m$ 的球沿竖直向上运动）。碰撞后，质量较大的球仍以相同速率 $v$ 运动，但方向变为竖直向下（与其原运动方向垂直），而质量较小的球以速率 $U$ 沿与水平方向成 $\\theta$ 角的方向飞出。假设碰撞过程中无外力作用。\n\n(a) [10 分] 计算质量较小的小球碰撞后的速率 $U$ 和偏转角 $\\theta$。\n\n(b) [10 分] 确定碰撞过程中两球总共损失或增加了多少动能？此次碰撞是弹性碰撞、非弹性碰撞还是超弹性碰撞？",
+      "statementOrig": "",
+      "notes": "MIT 8.012 第二次期中考试原题。",
+      "figureCaption": "示意图：两球正交方向相向碰撞前后速度矢量图",
+      "figureSvg": "<svg viewBox=\"0 0 320 155\" class=\"w-full max-w-xs mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs><marker id=\"arr3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e40af\"/></marker></defs>\n      <text x=\"20\" y=\"20\" font-size=\"10\" fill=\"#64748b\">碰前</text>\n      <circle cx=\"48\" cy=\"75\" r=\"13\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"39\" y=\"79\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">2m</text>\n      <line x1=\"65\" y1=\"75\" x2=\"102\" y2=\"75\" stroke=\"#1e40af\" stroke-width=\"1.6\" marker-end=\"url(#arr3)\"/>\n      <text x=\"80\" y=\"68\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">v</text>\n      <circle cx=\"115\" cy=\"128\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#3730a3\" stroke-width=\"1.8\"/>\n      <text x=\"110\" y=\"131\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">m</text>\n      <line x1=\"115\" y1=\"116\" x2=\"115\" y2=\"85\" stroke=\"#3730a3\" stroke-width=\"1.6\" marker-end=\"url(#arr3)\"/>\n      <text x=\"122\" y=\"104\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#3730a3\">v</text>\n      <line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"140\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n      <text x=\"175\" y=\"20\" font-size=\"10\" fill=\"#64748b\">碰后</text>\n      <circle cx=\"215\" cy=\"75\" r=\"13\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"206\" y=\"79\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">2m</text>\n      <line x1=\"215\" y1=\"90\" x2=\"215\" y2=\"128\" stroke=\"#1e40af\" stroke-width=\"1.6\" marker-end=\"url(#arr3)\"/>\n      <text x=\"223\" y=\"114\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">v</text>\n      <circle cx=\"242\" cy=\"60\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#3730a3\" stroke-width=\"1.8\"/>\n      <text x=\"237\" y=\"63\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">m</text>\n      <line x1=\"250\" y1=\"54\" x2=\"290\" y2=\"28\" stroke=\"#3730a3\" stroke-width=\"1.6\" marker-end=\"url(#arr3)\"/>\n      <line x1=\"250\" y1=\"54\" x2=\"295\" y2=\"54\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n      <text x=\"266\" y=\"34\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#3730a3\">U</text>\n      <text x=\"276\" y=\"50\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\" fill=\"#475569\">θ</text>\n    </svg>"
+    },
+    {
+      "id": "MIT-20",
+      "unitId": "L19",
+      "title": "固定光滑球面顶端滑落小木块的脱离条件",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Exam 2, Problem 3: Cube on a Sphere [20 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/4769e1e9f16e380d2f9a5855e427a3a3_exam2.pdf",
+      "difficulty": "基础",
+      "topics": [
+        "有约束的运动",
+        "能量守恒",
+        "法向反力与脱离角"
+      ],
+      "statementZh": "一个小木块从半径为 $R$ 的固定球体顶端由静止开始下滑（满足 $R$ 远大于木块尺寸）。球体表面完全光滑，恒定重力加速度 $g$ 竖直向下。\n\n(a) [10 分] 求木块在仍与球面保持接触期间，其速率随与球顶夹角 $\\theta$ 变化的函数关系。\n\n(b) [10 分] 木块在与球顶成多大角度时脱离球面？",
+      "statementOrig": "",
+      "notes": "MIT 8.012 第二次期中考试原题。",
+      "figureCaption": "示意图：小木块从光滑固定球体顶端滑落（半径 R，夹角 θ）",
+      "figureSvg": "<svg viewBox=\"0 0 240 160\" class=\"w-full max-w-[210px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M 45 145 A 75 75 0 0 1 195 145 Z\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/>\n      <line x1=\"120\" y1=\"145\" x2=\"120\" y2=\"55\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n      <line x1=\"120\" y1=\"145\" x2=\"162\" y2=\"83\" stroke=\"#1e40af\" stroke-dasharray=\"3 2\" stroke-width=\"1.4\"/>\n      <rect x=\"157\" y=\"70\" width=\"14\" height=\"10\" transform=\"rotate(34 164 75)\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"126\" y=\"106\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">θ</text>\n      <text x=\"144\" y=\"122\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">R</text>\n    </svg>"
+    },
+    {
+      "id": "MIT-21",
+      "unitId": "L24",
+      "title": "粗糙水平桌面上的火箭启动、最大速率与滑行总距离",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.012 Fall 2008, Exam 2, Problem 4: Tabletop Rocket [25 pts]",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/4769e1e9f16e380d2f9a5855e427a3a3_exam2.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "变质量系统",
+        "含摩擦火箭方程",
+        "最大速度与总位移"
+      ],
+      "statementZh": "一枚总质量为 $M_0$ 的火箭（其中一半质量为燃料）静止置于一块很长的水平桌面上。火箭与桌面之间的摩擦系数为 $\\mu$。在 $t = 0$ 时刻，火箭点火，以恒定速率 $\\gamma = |dM/dt|$ 向后喷射燃料，喷气相对于火箭的速度大小为 $v_{\\text{ex}}$。恒定重力加速度 $g$ 竖直向下。\n\n(a) [10 分] 火箭在 $t = 0$ 时刻能够开始运动必须满足什么条件？\n\n(b) [10 分] 假设火箭满足上述条件，求火箭所能达到的最大速率 $V_{\\max}$。\n\n(c) [5 分] 燃料耗尽后，火箭还能继续滑行多远？你可以用 $V_{\\max}$ 表示你的答案。\n\n(d) [附加题 5 分] 火箭总共行进了多远的距离？（提示：需要用到积分 $\\int \\ln x\\,dx = x\\ln x - x$。）",
+      "statementOrig": "",
+      "notes": "MIT 8.012 第二次期中考试压轴变质量题。"
+    },
+    {
+      "id": "THU-03",
+      "unitId": "L13",
+      "title": "加速度为位置函数的质点直线运动",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 1.0004",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "质点动力学",
+        "运动学积分",
+        "变加速直线运动"
+      ],
+      "statementZh": "一质点沿 $x$ 轴运动，其加速度 $a$ 与位置坐标 $x$ 的关系为：$a = 2 + 6x^2\\text{ (SI)}$；如果质点在原点处的速度为零，试求其在任意位置处的速度。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-04",
+      "unitId": "L13",
+      "title": "线性阻力下子弹射入沙土",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 2.0037",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "质点动力学",
+        "线性阻力",
+        "微分方程"
+      ],
+      "statementZh": "质量为 $m$ 的子弹以速度 $v_0$ 水平射入沙土中，设子弹所受阻力与速度反向，大小与速度成正比，比例系数为 $K$，忽略子弹的重力，求：(1) 子弹射入沙土后，速度随时间变化的函数式；(2) 子弹进入沙土的最大深度。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-05",
+      "unitId": "L13",
+      "title": "二次阻力下雨滴下落的瞬时加速度",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 3.0354",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "质点动力学",
+        "空气阻力",
+        "终端速度"
+      ],
+      "statementZh": "质量为 $m$ 的雨滴下降时，因受空气阻力，在落地前已是匀速运动，其速率为 $v = 5.0\\text{ m/s}$。设空气阻力大小与雨滴速率的平方成正比，问：当雨滴下降速率为 $v = 4.0\\text{ m/s}$ 时，其加速度 $a$ 多大？",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-06",
+      "unitId": "L20",
+      "title": "旋转飞轮辐条上的弹簧滑块",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 4.0028",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "非惯性系",
+        "离心力",
+        "弹簧平衡"
+      ],
+      "statementZh": "一水平放置的飞轮可绕通过中心的竖直轴转动，飞轮的辐条上装有一个小滑块，它可在辐条上无摩擦地滑动。一轻弹簧一端固定在飞轮转轴上，另一端与滑块联接。当飞轮以角速度 $\\omega$ 旋转时，弹簧的长度为原长的 $f$ 倍，已知 $\\omega = \\omega_0$ 时，$f = f_0$，求 $\\omega$ 与 $f$ 的函数关系。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-07",
+      "unitId": "L19",
+      "title": "竖直平面内绳系物体的圆周运动",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 5.0044",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "有约束的运动",
+        "圆周运动",
+        "切向加速度"
+      ],
+      "statementZh": "质量为 $m$ 的物体系于长度为 $R$ 的绳子的一个端点上，在竖直平面内绕绳子另一端点（固定）作圆周运动。设 $t$ 时刻物体瞬时速度的大小为 $v$，绳子与竖直向上的方向成 $\\theta$ 角，如图所示。(1) 求 $t$ 时刻绳中的张力 $T$ 和物体的切向加速度 $a_t$；(2) 说明在物体运动过程中 $a_t$ 的大小和方向如何变化？",
+      "statementOrig": "",
+      "notes": "几何角度 $\\theta$ 已由文字完整定义，并附示意图。",
+      "figureCaption": "示意图：竖直平面内绳系物体的圆周运动（夹角 θ）",
+      "figureSvg": "<svg viewBox=\"0 0 220 165\" class=\"w-full max-w-[200px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"110\" cy=\"85\" r=\"58\" fill=\"none\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\"/>\n      <line x1=\"110\" y1=\"85\" x2=\"110\" y2=\"18\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n      <line x1=\"110\" y1=\"85\" x2=\"148\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n      <circle cx=\"110\" cy=\"85\" r=\"3.5\" fill=\"#1e293b\"/>\n      <circle cx=\"148\" cy=\"41\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.8\"/>\n      <text x=\"160\" y=\"45\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e3a8a\">m, v</text>\n      <text x=\"117\" y=\"58\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#1e40af\">θ</text>\n      <text x=\"131\" y=\"72\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\" fill=\"#334155\">R</text>\n    </svg>"
+    },
+    {
+      "id": "THU-08",
+      "unitId": "L23",
+      "title": "光滑水平面两球二维非正碰",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 6.0730",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "冲击与碰撞",
+        "动量守恒",
+        "二维碰撞"
+      ],
+      "statementZh": "光滑水平面上有两个质量不同的小球 $A$ 和 $B$。$A$ 球静止，$B$ 球以速度 $v$ 和 $A$ 球发生碰撞，碰撞后 $B$ 球速度的大小为 $v/2$，方向与 $v$ 垂直，求碰后 $A$ 球运动方向。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-09",
+      "unitId": "L22",
+      "title": "子弹依次射入紧靠的两长方体",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 7.0769",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "中等",
+      "topics": [
+        "质点系动量定理",
+        "动量守恒",
+        "多阶段碰撞"
+      ],
+      "statementZh": "如图所示，有两个长方形的物体 $A$ 和 $B$ 紧靠着静止放在光滑的水平桌面上，已知 $m_A = 2\\text{ kg}$，$m_B = 3\\text{ kg}$。现有一质量 $m = 100\\text{ g}$ 的子弹以速率 $v_0 = 800\\text{ m/s}$ 水平射入长方体 $A$，经 $t = 0.01\\text{ s}$，又射入长方体 $B$，最后停留在长方体 $B$ 内未射出。设子弹射入 $A$ 时所受的摩擦力为 $F = 3 \\times 10^3\\text{ N}$，求：(1) 子弹在射入 $A$ 的过程中，$B$ 受到 $A$ 的作用力的大小。(2) 当子弹留在 $B$ 中时，$A$ 和 $B$ 的速度大小。",
+      "statementOrig": "",
+      "notes": "物理构型已由文字完全确定，并附示意图。"
+    },
+    {
+      "id": "THU-10",
+      "unitId": "L22",
+      "title": "炮弹在轨道最高点炸裂",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 8.5009",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "中等",
+      "topics": [
+        "质点系动量定理",
+        "质心运动定理",
+        "抛体运动"
+      ],
+      "statementZh": "一炮弹发射后在其运行轨道上的最高点 $h = 19.6\\text{ m}$ 处炸裂成质量相等的两块。其中一块在爆炸后 $1$ 秒钟落到爆炸点正下方的地面上。设此处与发射点的距离 $S_1 = 1000\\text{ m}$，问另一块落地点与发射地点间的距离是多少？（空气阻力不计，$g = 9.8\\text{ m/s}^2$）",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-11",
+      "unitId": "L28",
+      "title": "按三次律直线运动时二次阻力做功",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 9.0416",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "动能定理",
+        "变力做功",
+        "线积分"
+      ],
+      "statementZh": "一物体按规律 $x = ct^3$ 在流体媒质中作直线运动，式中 $c$ 为常量，$t$ 为时间。设媒质对物体的阻力正比于速度的平方，阻力系数为 $k$，试求物体由 $x = 0$ 运动到 $x = l$ 时，阻力所作的功。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-12",
+      "unitId": "L16",
+      "title": "椭圆轨道质点的动能与分力做功",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 10.0422",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "二维三维运动",
+        "动能",
+        "变力做功"
+      ],
+      "statementZh": "一质量为 $m$ 的质点在 $Oxy$ 平面上运动，其位置矢量为：$\\mathbf{r} = a\\cos(\\omega t)\\mathbf{i} + b\\sin(\\omega t)\\mathbf{j}\\text{ (SI)}$，式中 $a$、$b$、$\\omega$ 是正值常量，且 $a > b$。(1) 求质点在 $A$ 点 $(a, 0)$ 时和 $B$ 点 $(0, b)$ 时的动能；(2) 求质点所受的合外力 $\\mathbf{F}$ 以及当质点从 $A$ 点运动到 $B$ 点的过程中 $\\mathbf{F}$ 的分力 $F_x$ 和 $F_y$ 分别作的功。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-13",
+      "unitId": "L28",
+      "title": "变力作用下直线运动的动能定理",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 11.0202",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "动能定理",
+        "变力做功",
+        "直线运动"
+      ],
+      "statementZh": "质量 $m = 2\\text{ kg}$ 的物体沿 $x$ 轴作直线运动，所受合外力 $F = 10 + 6x^2\\text{ (SI)}$。如果在 $x = 0$ 处时速度 $v_0 = 0$；试求该物体运动到 $x = 4\\text{ m}$ 处时速度的大小。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-14",
+      "unitId": "L22",
+      "title": "炮车斜射的反冲速度与后退距离",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 12.0452",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "中等",
+      "topics": [
+        "质点系动量定理",
+        "相对速度",
+        "质心位置守恒"
+      ],
+      "statementZh": "如图，水平地面上一辆静止的炮车发射炮弹。炮车质量为 $M$，炮身仰角为 $\\alpha$，炮弹质量为 $m$，炮弹刚出口时，相对于炮身的速度为 $u$，不计地面摩擦：(1) 求炮弹刚出口时，炮车的反冲速度大小；(2) 若炮筒长为 $l$，求发炮过程中炮车移动的距离。",
+      "statementOrig": "",
+      "notes": "几何与物理参数完整，并附示意图。"
+    },
+    {
+      "id": "THU-15",
+      "unitId": "L18",
+      "title": "人造卫星径向爆炸后的远近地点",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 13.0201",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "困难",
+      "topics": [
+        "行星运动",
+        "角动量守恒",
+        "机械能守恒"
+      ],
+      "statementZh": "地球可看作是半径 $R = 6400\\text{ km}$ 的球体，一颗人造地球卫星在地面上空 $h = 800\\text{ km}$ 的圆形轨道上，以 $7.5\\text{ km/s}$ 的速度绕地球运动。在卫星的外侧发生一次爆炸，其冲量不影响卫星当时的绕地圆周切向速度 $v_t = 7.5\\text{ km/s}$，但却给予卫星一个指向地心的径向速度 $v_n = 0.2\\text{ km/s}$。求这次爆炸后使卫星轨道的最低点和最高点各位于地面上空多少公里？",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-16",
+      "unitId": "L28",
+      "title": "靠墙弹簧双木块系统的释放运动",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 14.0183",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "中等",
+      "topics": [
+        "动能定理",
+        "机械能守恒",
+        "动量守恒"
+      ],
+      "statementZh": "两个质量分别为 $m_1$ 和 $m_2$ 的木块 $A$ 和 $B$，用一个质量忽略不计、劲度系数为 $k$ 的弹簧联接起来，放置在光滑水平面上，使 $A$ 紧靠墙壁，如图所示。用力推木块 $B$ 使弹簧压缩 $x_0$，然后释放。已知 $m_1 = m$，$m_2 = 3m$，求：(1) 释放后，$A$、$B$ 两木块速度相等时的瞬时速度的大小；(2) 释放后，弹簧的最大伸长量。",
+      "statementOrig": "",
+      "notes": "系统构型由文字完全给出，并附示意图。"
+    },
+    {
+      "id": "THU-17",
+      "unitId": "L22",
+      "title": "相向可动弧形导轨间的小物体滑行",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 01 力学习题 计算题 15.0209",
+      "sourceUrl": "https://www.scribd.com/document/878737846/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-01-%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98",
+      "difficulty": "中等",
+      "topics": [
+        "质点系动量定理",
+        "动量守恒",
+        "机械能守恒"
+      ],
+      "statementZh": "两个形状完全相同、质量都为 $M$ 的弧形导轨 $A$ 和 $B$，相向地放在地板上，今有一质量为 $m$ 的小物体，从静止状态由 $A$ 的顶端下滑，$A$ 顶端的高度为 $h_0$，所有接触面均光滑。试求小物体在 $B$ 轨上上升的最大高度（设 $A$、$B$ 导轨与地面相切）。",
+      "statementOrig": "",
+      "notes": "完全文字自洽。"
+    },
+    {
+      "id": "THU-18",
+      "unitId": "L26",
+      "title": "同轴双圆盘挂重物的角加速度",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题 计算题 2.0561",
+      "sourceUrl": "https://www.scribd.com/document/893777059/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "刚体定轴转动",
+        "转动定律",
+        "转动惯量"
+      ],
+      "statementZh": "质量分别为 $m$ 和 $2m$、半径分别为 $r$ 和 $2r$ 的两个均匀圆盘，同轴地粘在一起，可以绕通过盘心且垂直盘面的水平光滑固定轴转动，对转轴的转动惯量为 $\\frac{9}{2}mr^2$，大小圆盘边缘都绕有绳子，绳子下端都挂一质量为 $m$ 的重物，如图所示。求盘的角加速度的大小。",
+      "statementOrig": "",
+      "notes": "两绳分别从大小圆盘的左右两侧下垂，并附示意图。",
+      "figureCaption": "示意图：同轴双圆盘两侧绕绳挂等重物系统",
+      "figureSvg": "<svg viewBox=\"0 0 260 175\" class=\"w-full max-w-[230px] mx-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"130\" cy=\"65\" r=\"40\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n      <circle cx=\"130\" cy=\"65\" r=\"20\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n      <circle cx=\"130\" cy=\"65\" r=\"3.5\" fill=\"#1e293b\"/>\n      <line x1=\"110\" y1=\"65\" x2=\"110\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n      <line x1=\"170\" y1=\"65\" x2=\"170\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n      <rect x=\"97\" y=\"132\" width=\"26\" height=\"24\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.6\"/>\n      <text x=\"106\" y=\"148\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\">m</text>\n      <rect x=\"157\" y=\"132\" width=\"26\" height=\"24\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1e40af\" stroke-width=\"1.6\"/>\n      <text x=\"166\" y=\"148\" font-size=\"11\" font-family=\"serif\" font-style=\"italic\">m</text>\n      <text x=\"132\" y=\"55\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">r</text>\n      <text x=\"148\" y=\"42\" font-size=\"10\" font-family=\"serif\" font-style=\"italic\">2r</text>\n    </svg>"
+    },
+    {
+      "id": "THU-19",
+      "unitId": "L25",
+      "title": "双球同时完全非弹性碰撞定轴细杆",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题 选择题 7.0132",
+      "sourceUrl": "https://www.scribd.com/document/893777059/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "刚体动量矩",
+        "角动量守恒",
+        "非弹性碰撞"
+      ],
+      "statementZh": "光滑的水平桌面上，有一长为 $2L$、质量为 $m$ 的匀质细杆，可绕过其中点且垂直于杆的竖直光滑固定轴 $O$ 自由转动，其转动惯量为 $\\frac{1}{3}mL^2$，起初杆静止。桌面上有两个质量均为 $m$ 的小球，各自在垂直于杆的方向上，正对着杆的一端，以相同速率 $v$ 相向运动，如图所示。当两小球同时与杆的两个端点发生完全非弹性碰撞后，就与杆粘在一起转动，则这一系统碰撞后的转动角速度应为：\n(A) $\\frac{2v}{3L}$　(B) $\\frac{4v}{5L}$　(C) $\\frac{6v}{7L}$　(D) $\\frac{8v}{7L}$　(E) $\\frac{12v}{9L}$",
+      "statementOrig": "",
+      "notes": "两球对转轴 $O$ 的角动量同向，并附示意图。"
+    },
+    {
+      "id": "THU-20",
+      "unitId": "L23",
+      "title": "子弹穿透定轴转动均匀细棒",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题 选择题 8.0133",
+      "sourceUrl": "https://www.scribd.com/document/893777059/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "冲击与碰撞",
+        "角动量守恒",
+        "刚体定轴转动"
+      ],
+      "statementZh": "如图所示，一静止的均匀细棒，长为 $L$、质量为 $M$，可绕通过棒的端点且垂直于棒长的光滑固定轴 $O$ 在水平面内转动，转动惯量为 $\\frac{1}{3}ML^2$。一质量为 $m$、速率为 $v$ 的子弹在水平面内沿与棒垂直的方向射出并穿出棒的自由端，设穿过棒后子弹的速率为 $v/2$，则此时棒的角速度应为：\n(A) $\\frac{mv}{ML}$　(B) $\\frac{3mv}{2ML}$　(C) $\\frac{5mv}{3ML}$　(D) $\\frac{7mv}{4ML}$",
+      "statementOrig": "",
+      "notes": "完全文字自洽，并附示意图。"
+    },
+    {
+      "id": "THU-21",
+      "unitId": "L25",
+      "title": "小孩沿平台边缘走动引起平台反冲转动",
+      "university": "清华大学",
+      "source": "清华大学《大学物理》习题库试题及答案 02 刚体习题 选择题 10.0228",
+      "sourceUrl": "https://www.scribd.com/document/893777059/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86-%E4%B9%A0%E9%A2%98%E5%BA%93%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-02-%E5%88%9A%E4%BD%93%E4%B9%A0%E9%A2%98",
+      "difficulty": "基础",
+      "topics": [
+        "刚体动量矩",
+        "角动量守恒",
+        "绝对速度"
+      ],
+      "statementZh": "质量为 $m$ 的小孩站在半径为 $R$ 的水平平台边缘上。平台可以绕通过其中心的竖直光滑固定轴自由转动，转动惯量为 $J$。平台和小孩开始时均静止。当小孩突然以相对于地面为 $v$ 的速率在台边缘沿逆时针转向走动时，则此平台相对地面旋转的角速度和旋转方向分别为：\n(A) $(mR^2/J)(v/R)$，顺时针　(B) $(mR^2/J)(v/R)$，逆时针\n(C) $(mR^2/(J+mR^2))(v/R)$，顺时针　(D) $(mR^2/(J+mR^2))(v/R)$，逆时针",
+      "statementOrig": "",
+      "notes": "注意题干中 $v$ 为相对于地面的绝对速率。"
+    },
+    {
+      "id": "THU-22",
+      "unitId": "L16",
+      "title": "万向框架中转动圆盘两点的速度与加速度",
+      "university": "清华大学",
+      "source": "清华大学航天航空学院 2025理论力学习题课2 例四（唐辛雨、肖智文）",
+      "sourceUrl": "https://www.scribd.com/document/917302025/2025%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98%E8%AF%BE2",
+      "difficulty": "困难",
+      "topics": [
+        "三维运动",
+        "复合运动",
+        "刚体定点转动"
+      ],
+      "statementZh": "圆盘绕杆 $AB$ 以角速度 $\\Omega = 100\\text{ rad/s}$ 转动，$AB$ 杆及框架则绕铅垂轴以角速度 $\\omega = 10\\text{ rad/s}$ 转动。已知 $R = 140\\text{ mm}$，当 $\\theta = 90^\\circ$，$\\dot{\\theta} = 2.5\\text{ rad/s}$，$\\ddot{\\theta} = 0$ 时，试求圆盘上两相互垂直半径端点 $C$ 点及 $D$ 点的速度和加速度。",
+      "statementOrig": "",
+      "notes": "清华大学航天航空学院 2025 年理论力学习题课例题，可点击“附上配图”补传原讲义万向框架图。"
+    },
+    {
+      "id": "THU-23",
+      "unitId": "L27",
+      "title": "四连杆机构的角速度、角加速度及中点加速度",
+      "university": "清华大学",
+      "source": "清华大学航天航空学院 2025理论力学习题课2 例七（唐辛雨、肖智文）",
+      "sourceUrl": "https://www.scribd.com/document/917302025/2025%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6%E4%B9%A0%E9%A2%98%E8%AF%BE2",
+      "difficulty": "中等",
+      "topics": [
+        "刚体平面运动",
+        "四连杆机构",
+        "速度与加速度分析"
+      ],
+      "statementZh": "在四连杆机构中，长为 $r$ 的曲柄 $OA$ 以匀角速度 $\\omega_0$ 转动，连杆 $AB$ 长为 $l = 4r$，某瞬时 $\\angle O_1OA = \\angle O_1BA = 30^\\circ$。求此时 $O_1B$ 的角速度和角加速度，并求连杆中点 $M$ 的加速度。",
+      "statementOrig": "",
+      "notes": "清华大学航天航空学院 2025 年理论力学习题课例题。"
+    },
+    {
+      "id": "SJTU-01",
+      "unitId": "L23",
+      "title": "水平冲量作用下三杆铰链系统的碰撞",
+      "university": "上海交通大学",
+      "source": "上海交通大学机动学院 2005年理论力学期终考试试卷（A）第2题",
+      "sourceUrl": "https://www.scribd.com/document/1003566803/2005%E5%B9%B4%E6%9C%BA%E5%8A%A8%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E8%AF%95%E9%A2%98%E8%A7%A3%E7%AD%94",
+      "difficulty": "困难",
+      "topics": [
+        "冲击与碰撞",
+        "刚体平面运动",
+        "动量矩定理"
+      ],
+      "statementZh": "长为 $l$ 的匀质杆 $OA$、$AB$ 和长为 $\\frac{2l}{3}$ 的匀质杆 $BD$ 用铰链连接，如图所示。$OA$、$BD$、$AB$ 的质量均为 $m$。碰撞前系统静止，在 $OA$ 的中点处作用水平的冲量 $I$，求碰撞后杆 $OA$、$AB$ 和 $BD$ 的角速度。",
+      "statementOrig": "",
+      "notes": "上海交通大学机动学院理论力学期末考试真题，可在卡片内上传/粘贴原卷几何简图。"
+    },
+    {
+      "id": "SJTU-02",
+      "unitId": "L27",
+      "title": "纯滚动圆轮铰接均质杆的瞬时加速度分析",
+      "university": "上海交通大学",
+      "source": "上海交通大学机动学院 2005年理论力学期终考试试卷（A）第3题",
+      "sourceUrl": "https://www.scribd.com/document/1003566803/2005%E5%B9%B4%E6%9C%BA%E5%8A%A8%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E8%AF%95%E9%A2%98%E8%A7%A3%E7%AD%94",
+      "difficulty": "困难",
+      "topics": [
+        "刚体平面运动",
+        "达朗贝尔原理",
+        "纯滚动"
+      ],
+      "statementZh": "一长为 $2r$、质量为 $m$ 的杆，一端铰接于圆轮轮缘上一点 $A$，圆轮放在一粗糙的水平面上，如图所示。设圆轮的质量为 $2m$，半径为 $r$，可以看作匀质圆盘。图示位置 $AB$ 水平，系统无初速地开始运动，用达朗贝尔原理求此时轮心的加速度和杆 $AB$ 的角加速度。",
+      "statementOrig": "",
+      "notes": "上海交通大学机动学院理论力学期末考试真题。"
+    },
+    {
+      "id": "SJTU-03",
+      "unitId": "L19",
+      "title": "圆轨道滑块与均质杆系统的拉格朗日方程",
+      "university": "上海交通大学",
+      "source": "上海交通大学机动学院 2005年理论力学期终考试试卷（A）第4题",
+      "sourceUrl": "https://www.scribd.com/document/1003566803/2005%E5%B9%B4%E6%9C%BA%E5%8A%A8%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E8%AF%95%E9%A2%98%E8%A7%A3%E7%AD%94",
+      "difficulty": "中等",
+      "topics": [
+        "有约束的运动",
+        "分析力学",
+        "第二类拉格朗日方程"
+      ],
+      "statementZh": "如图所示，长为 $l$、质量为 $m$ 的杆 $AB$ 的 $A$ 端与质量为 $m$ 的质点铰接，质点 $m$ 可在光滑的固定圆轨道上滑动。以 $\\theta$ 和 $\\varphi$ 为系统广义坐标：(1) 写出系统的动能和势能；(2) 写出系统的拉格朗日函数；(3) 写出系统的第二类拉格朗日方程。",
+      "statementOrig": "",
+      "notes": "上海交通大学机动学院理论力学期末考试真题。"
+    },
+    {
+      "id": "USTC-05",
+      "unitId": "L14",
+      "title": "A2B 型线性三原子分子的简正频率与简正模",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第八章：振动与波动 §5 例题（第20–22页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch8.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "耦合振动",
+        "简正频率",
+        "简正模",
+        "三原子分子"
+      ],
+      "statementZh": "考虑一个 $A_2B$ 型线性三原子分子模型（如二氧化碳 $\\mathrm{CO_2}$ 分子），中间原子质量为 $m_B$，两侧对称分布的两个原子质量均为 $m_A$，相邻原子间以劲度系数为 $k$ 的轻弹簧相连，仅考虑沿分子轴线方向的一维纵向小振动。求该系统的全部简正频率，并描述各简正模的振动形式。",
+      "statementOrig": "",
+      "notes": "中国科大力学讲义多质点耦合振动经典例题。"
+    },
+    {
+      "id": "USTC-06",
+      "unitId": "L14",
+      "title": "无限长一维弹簧-质点链的简正模与色散关系",
+      "university": "中国科学技术大学",
+      "source": "中国科学技术大学 2023年秋季《力学》课程讲义 第八章：振动与波动 §5 例题（第22–24页）",
+      "sourceUrl": "http://staff.ustc.edu.cn/~leeyoung1987/Mechanics2023Fall/ch8.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "耦合振子链",
+        "简正模",
+        "色散关系",
+        "连续极限"
+      ],
+      "statementZh": "求无限长一维弹簧-质点链的简正频率与简正模，设相邻质点间弹簧的弹性系数为 $\\kappa$，质点平衡位置之间的距离为 $a$，每个质点的质量为 $m$。写出该系统的色散关系 $\\omega(k)$，并讨论长波连续极限（$ka \\ll 1$）下的物理意义。",
+      "statementOrig": "",
+      "notes": "衔接经典耦合振动与晶格动力学/波动方程的核心例题。"
+    },
+    {
+      "id": "PKU-07",
+      "unitId": "L14",
+      "title": "预张力“十字形”四弹簧系统的水平微振动频率",
+      "university": "北京大学 (PKU 25秋期末)",
+      "source": "北京大学工学院 2025 秋理论力学期末试题（张寅）T4",
+      "sourceUrl": "",
+      "difficulty": "中等",
+      "topics": [
+        "微振动",
+        "预张力横向弹簧",
+        "泰勒展开",
+        "能量法"
+      ],
+      "statementZh": "设一个质量为 $m$ 的小物块被四根完全相同的轻质弹簧以“十字形”固定在四面墙壁上，其中弹簧原长为 $l$，劲度系数为 $k$，四个固定点到小物块平衡位置的距离均为 $L$（$L > l$），忽略小物块重力。求小物块沿水平方向的微振动频率 $\\omega$ 和周期 $T$。",
+      "statementOrig": "A small block of mass m is attached to four identical light springs (natural length l, stiffness k) arranged in a cross to four walls at distance L from equilibrium. Ignore gravity. Find the frequency and period of small horizontal oscillations.",
+      "notes": "核心易错点：平衡时弹簧存在预张力 $T_0 = k(L-l) \\neq 0$，垂直方向两根横向弹簧在水平微位移 $x$ 下提供一阶回复力 $-2k(1-l/L)x$，不可忽略！"
+    },
+    {
+      "id": "MIT-22",
+      "unitId": "L25",
+      "title": "边缘铰接圆环上定速爬行的小虫与圆环角速度",
+      "university": "麻省理工学院 (MIT)",
+      "source": "MIT OCW 8.01 Classical Mechanics Fall 2016 Problem Set 11, Problem 1",
+      "sourceUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/8a7ebab932f259be07c4462d5fbc1a92_MIT8_01F16_pset11.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "角动量守恒",
+        "内力驱动",
+        "相对定速运动"
+      ],
+      "statementZh": "一个半径为 $R$、质量为 $m_1$ 的均匀细圆环平放在光滑水平桌面上，圆环边缘的一点 $P$ 与桌面光滑铰接（圆环可绕通过 $P$ 点的竖直轴自由转动）。初始时系统静止，一只质量为 $m_2$ 的小虫从铰接点 $P$ 出发，以相对于圆环恒定的速率 $v$ 沿圆环爬行。取竖直向上（垂直纸面向外）为单位矢量 $\\hat{\\mathbf{k}}$。\n\n(a) 当小虫爬行到圆环半圈处（$P$ 点的对径点）时，圆环的角速度 $\\boldsymbol{\\omega}$ 是多少？（用 $m_1, m_2, v, R, \\hat{\\mathbf{k}}$ 表示）\n\n(b) 当小虫爬行一整圈回到铰接点 $P$ 时，圆环的角速度是多少？",
+      "statementOrig": "A ring of radius R and mass m1 lies on its side on a frictionless table and is pivoted at its rim. A bug of mass m2 walks on the ring with constant speed v relative to the ring starting at the pivot from rest. Find the angular velocity of the ring when the bug is halfway around and when back at the pivot.",
+      "notes": "内力驱动相对定速运动的定轴入门母题：对固定铰接点 P 角动量守恒。"
+    },
+    {
+      "id": "CSTAM-01",
+      "unitId": "L25",
+      "title": "光滑水平面自由圆环上的“小虫玩转大环”",
+      "university": "中国力学学会《力学与实践》",
+      "source": "《力学与实践》经典教学问题“小虫玩转大环”",
+      "sourceUrl": "https://lxsj.cstam.org.cn/cn/article/pdf/preview/146161.pdf",
+      "difficulty": "困难",
+      "topics": [
+        "质心静止",
+        "对质心角动量守恒",
+        "相对定速运动"
+      ],
+      "statementZh": "在光滑水平面上放置一个半径为 $R$、质量为 $m$ 的均匀细圆环，圆环上有一只质量同为 $m$ 的小虫，初始时圆环和小虫均静止。当小虫以相对于圆环的常速率 $v$ 沿着圆环爬行时，求圆环转动的角速度 $\\omega$，并描述圆环环心与小虫在地面参考系中的轨迹特征。",
+      "statementOrig": "A uniform ring of radius R and mass m rests on a smooth horizontal plane with a bug of equal mass m on it. When the bug crawls along the ring at constant relative speed v, find the angular velocity of the ring.",
+      "notes": "自由平面内力驱动进阶题：系统总质心静止且对总质心角动量恒为零。"
+    },
+    {
+      "id": "PKU-04",
+      "unitId": "L25",
+      "title": "真空失重均质球体大圆光滑管道内质点定速运动",
+      "university": "北京大学 (PKU 25秋期末)",
+      "source": "北京大学工学院 2025-2026 学年第（1）学期末试卷 T5（28 分压轴）",
+      "sourceUrl": "",
+      "difficulty": "挑战",
+      "topics": [
+        "三维刚体动力学",
+        "总动量守恒",
+        "对质心角动量守恒",
+        "内力驱动"
+      ],
+      "statementZh": "在真空中处于失重状态的均质球形刚体，半径为 $r$、质量为 $M$。另有质量为 $m$ 的质点 $A$ 在内力驱动下沿球体表面一条大圆上的光滑无质量管道运动，且 $A$ 相对管道的切向速度恒为 $u$。设初始时刻大圆所在平面的单位法向为 $\\mathbf{k}$，球的角速度为 $\\boldsymbol{\\omega}(0) = \\omega_0\\mathbf{k}$。\n\n(1) [3 分] 系统有几个自由度？\n\n(2) [5 分] 叙述求解时建立的坐标系（说明原点与基矢量，坐标架之间的几何和运动关系）。\n\n(3) [14 分] 求球心速度 $\\mathbf{v}_O$ 与角速度 $\\boldsymbol{\\omega}$。\n\n(4) [6 分] 求质点 $A$ 的加速度 $\\mathbf{a}_A$。",
+      "statementOrig": "A uniform sphere (mass M, radius r) floats in weightless vacuum. A particle A of mass m moves inside a smooth massless tube along a great circle on the sphere at constant relative speed u. Initially the great-circle normal is k and sphere angular velocity is omega_0 k. Find DOF, coordinate frames, v_O, omega, and a_A.",
+      "notes": "北大 2025 期末 28 分终极压轴题：系统总动量为零联系 v_O 与 v_A，对总质心角动量守恒解出角速度。"
+    },
+    {
+      "id": "PKU-06",
+      "unitId": "L27",
+      "title": "均质实心台球水平击打直接进入纯滚动的击打高度",
+      "university": "北京大学 (PKU 22秋期末)",
+      "source": "北京大学工学院 2022-2023 学年第（1）学期末试卷 T1",
+      "sourceUrl": "",
+      "difficulty": "基础",
+      "topics": [
+        "转动惯量",
+        "刚体平面冲击",
+        "纯滚动条件"
+      ],
+      "statementZh": "质量为 $m$、半径为 $r$ 的均质实心球：\n\n(1) 计算该均质球绕任意直径的转动惯量 $J$；\n\n(2) 假设该球是台球，静止放在水平面上，今用球杆对球给以水平方向冲击，且冲量作用线与过球心的铅直直径相交，冲击后球立即进入纯滚动（水平面不产生摩擦冲量）。求冲击点距离水平面的高度 $h$。",
+      "statementOrig": "A uniform solid sphere of mass m and radius r rests on a horizontal table. (1) Compute its moment of inertia about a diameter. (2) Find the height h above the table at which a horizontal impulse produces immediate pure rolling.",
+      "notes": "经典 h = 7r/5 纯滚击打高度问题。"
+    },
+    {
+      "id": "PKU-05",
+      "unitId": "L27",
+      "title": "铰链均质细杆的打击中心与碰撞过程无关性",
+      "university": "北京大学 (PKU 25秋期末)",
+      "source": "北京大学工学院 2025-2026 学年第（1）学期末试卷 T4（16 分）",
+      "sourceUrl": "",
+      "difficulty": "中等",
+      "topics": [
+        "刚体冲击",
+        "打击中心",
+        "铰链反力",
+        "碰撞对比"
+      ],
+      "statementZh": "均匀细杆质量为 $M$、长为 $l$，可绕顶端光滑铰链 $O$ 在竖直平面内转动，初始静止且竖直下垂。一质量为 $m$ 的小球以水平速度 $v_0$ 撞击杆上一点 $P$，且 $OP = x$。记碰撞后瞬间杆的角速度为 $\\omega$。\n\n(1) [4 分] 若小球粘在杆上，求使杆在铰链处的水平约束冲量反力为零的冲击位置 $x_c$。\n\n(2) [4 分] 若碰撞为完全弹性碰撞，小球反弹，$x_c$ 是多少？\n\n(3) [4 分] 比较 (1)、(2) 两种情况下杆获得角速度 $\\omega$ 的大小（可给出比值）。\n\n(4) [4 分] 讨论 $x_c$ 是否和冲击过程有关？为什么？",
+      "statementOrig": "A uniform rod (M, l) hangs from a smooth top pivot O. A ball (m, v_0) strikes horizontally at distance x from O. Find the center of percussion x_c for (1) sticking and (2) elastic impact, compare omega, and discuss why x_c is independent of impact details.",
+      "notes": "打击中心标准结论 x_c = J_O/(Md) = 2l/3，与碰撞弹性无关。"
+    },
+    {
+      "id": "PKU-01",
+      "unitId": "L27",
+      "title": "匀质圆柱体纯滚动撞击台阶（朱照宣例 7.23 原型）",
+      "university": "北京大学 (PKU 24秋期末)",
+      "source": "北京大学工学院 2024-2025 学年第（1）学期末试卷 T3（20 分）",
+      "sourceUrl": "",
+      "difficulty": "困难",
+      "topics": [
+        "刚体碰撞",
+        "对棱角动量守恒",
+        "爬坡条件",
+        "不脱离约束"
+      ],
+      "statementZh": "半径为 $R$、质量为 $m$ 的匀质圆柱体在水平面上作纯滚动，质心速度为 $u$，向前滚动时碰到一个高为 $h$ 的台阶而发生完全非弹性碰撞。假设柱体和台阶前缘 $A$ 的摩擦系数充足大（参考朱照宣《理论力学》例 7.23），求：\n\n(1) 碰撞前圆柱体的动能 $E_k$；\n\n(2) 质心速度 $u$ 满足什么条件时，柱体可以不脱离 $A$ 点地滚上台阶继续前进；\n\n(3) 在上述不脱离且能滚上台阶的限制下，台阶高度 $h$ 的取值范围。",
+      "statementOrig": "A uniform cylinder (R, m) rolls without slipping at speed u and hits a rough step of height h inelastically. Find (1) initial kinetic energy, (2) condition on u to climb without leaving corner A, and (3) allowed range of h.",
+      "notes": "北大连续两年期末必考母题：碰撞瞬间对台阶棱 A 角动量守恒，碰后机械能守恒给 u 下界，不脱离支持力 N>=0 给 u 上界。"
+    },
+    {
+      "id": "PKU-02",
+      "unitId": "L27",
+      "title": "双圆盘与均质杆自行车模型纯滚动撞击台阶",
+      "university": "北京大学 (PKU 25秋期末)",
+      "source": "北京大学工学院 2025 秋理论力学期末试题（张寅）T5",
+      "sourceUrl": "",
+      "difficulty": "挑战",
+      "topics": [
+        "多刚体碰撞",
+        "运动学约束",
+        "滚体撞台阶"
+      ],
+      "statementZh": "考虑由两个匀质圆盘与一根匀质杆组成的自行车模型，其中圆盘与杆质量均为 $m$，圆盘半径为 $a$，杆长为 $6a$，与两个圆盘的圆心铰接。初始时系统以速度 $u$ 在光滑水平面上作纯滚动，在运动方向上有一个高度为 $h$ 的台阶，台阶前缘充分粗糙，前轮与台阶发生完全非弹性碰撞。\n\n(1) 假设碰撞后的瞬间前轮质心速度为 $v_A$，与台阶前缘的连线与竖直方向的夹角为 $\\theta$，杆的角速度为 $\\omega$，只用这三个物理量，表示出自行车总质心的速度与后轮质心的速度。\n\n(2) 求出 $u$ 满足什么条件时，前轮可以滚上台阶（假设前轮一定不会脱离台阶前缘，且最后结果不可以出现第一问中的物理量）。",
+      "statementOrig": "A bicycle model of two disks (m, a) and a rod (m, 6a) rolls at speed u and the front wheel hits a rough step of height h inelastically. Express CM and rear wheel velocities after impact, and find the condition on u to climb the step.",
+      "notes": "朱书例 7.23 的多刚体升级压轴版。"
+    },
+    {
+      "id": "CAM-27",
+      "unitId": "L28",
+      "title": "粗糙圆柱顶部均匀细杆的无滑微振动频率",
+      "university": "北京大学 / 剑桥大学 (PKU 24秋期末)",
+      "source": "北京大学工学院 2024-2025 期末 T4（朱照宣习题 7.67 / 剑桥经典题）",
+      "sourceUrl": "https://elearning.raghunathpurcollege.ac.in/files/1450FF0015882458690.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "纯滚动几何",
+        "单自由度能量法",
+        "微振频率"
+      ],
+      "statementZh": "均匀细杆 $AB$ 的长度为 $2a$、质量为 $M$，水平放置在固定不光滑、半径为 $a$ 的水平圆柱体最高点上，平衡时 $AB$ 中点与圆柱最高点重合。现给杆 $AB$ 一竖直面内的微小扰动，使之在平衡位置附近作无滑动的微振动，求其微振频率 $\\omega$。",
+      "statementOrig": "A uniform rod AB of length 2a and mass M rests horizontally on top of a fixed rough horizontal cylinder of radius a. Find the frequency of small rocking oscillations without slipping.",
+      "notes": "纯滚几何 y_C = a cos(theta) + a*theta*sin(theta) 展开至二阶，套 L28 微振秒杀公式 omega = sqrt(V''(0)/M(0))。"
+    },
+    {
+      "id": "KZ-01",
+      "unitId": "L28",
+      "title": "有质量均匀胡克弹簧振子的等效质量与微振频率",
+      "university": "北京大学 (PKU 22秋期末 / Kevin Zhou)",
+      "source": "北京大学工学院 2022-2023 期末 T4 / Kevin Zhou Mechanics IV Handout",
+      "sourceUrl": "https://knzhou.github.io/handouts/M4Sol.pdf",
+      "difficulty": "中等",
+      "topics": [
+        "连续体动能积分",
+        "等效质量 m/3",
+        "能量法微振"
+      ],
+      "statementZh": "设一轻重不可忽略的均匀弹簧质量为 $m$、原长为 $a$，劲度系数为 $k$，假设弹簧满足胡克定律且质量沿长度均匀分布。弹簧上端固定、下端竖直悬挂质量为 $M$ 的物体。在忽略弹簧内部纵波传播（假设各微元速度沿长度线性分布）的近似下，求系统的微振频率 $\\omega$。",
+      "statementOrig": "A uniform Hookean spring of mass m, natural length a, and stiffness k hangs vertically with a mass M attached at its bottom end. Find the angular frequency of small vertical oscillations.",
+      "notes": "经典等效质量 M + m/3 推导，直接用能量法积分弹簧动能即可一行得出。"
+    },
+    {
+      "id": "PKU-03",
+      "unitId": "L28",
+      "title": "光滑地面铅直圆环内小虫相对定速爬行与内力做功",
+      "university": "北京大学 (PKU 22秋期末)",
+      "source": "北京大学工学院 2022-2023 学年第（1）学期末试卷 T5（20 分压轴）",
+      "sourceUrl": "",
+      "difficulty": "困难",
+      "topics": [
+        "水平动量守恒",
+        "内力驱动",
+        "动能定理求内力功"
+      ],
+      "statementZh": "铅直平面内有一质量为 $M$、半径为 $R$ 的匀质细圆环，与水平地面接触光滑。圆环底部有一质量为 $m$ 的小虫，起初系统静止。今小虫突然启动，并以相对于圆环恒定的速率 $u$ 沿环向上爬行。\n\n(1) 求小虫能够爬行到的最大高度；\n\n(2) 求小虫能够爬到圆环顶端所需 $u$ 的最小值；\n\n(3) 求此时小虫从启动开始所做的总功。",
+      "statementOrig": "A uniform hoop (M, R) stands vertically on a frictionless horizontal floor with a bug of mass m initially at rest at the bottom. The bug suddenly starts crawling along the hoop at constant relative speed u. Find (1) max height, (2) min u to reach the top, and (3) total work done by the bug.",
+      "notes": "北大 22 秋压轴：内力做功机械能不守恒！须联立水平动量守恒、相对定速运动学与动能定理。"
+    }
+  ]
+}

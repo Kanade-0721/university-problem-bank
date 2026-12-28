@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 讲　基本组合计数公式｜知识清单与易错训练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161616;background:#e9ece8;font:16px/1.84 "Times New Roman","SimSun","Songti SC",serif}
+main{max-width:794px;margin:auto}section{position:relative;min-height:1122px;background:#fff;padding:41px 66px 72px;margin:22px auto;box-shadow:0 2px 10px #1a39251b;scroll-margin-top:64px}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between}
+nav{position:sticky;top:0;z-index:2;background:#fdfefd;border-bottom:1px solid #cbd2ca;padding:10px max(14px,calc((100% - 741px)/2));gap:10px;font:14px "Microsoft YaHei",sans-serif}
+nav b{color:#276638}nav a,a{color:#196233;text-underline-offset:3px}nav a{text-decoration:none}
+button,select{font:inherit;background:#fff;border:1px solid #b9c5bb;color:#183820;border-radius:4px;cursor:pointer;padding:6px 9px}button:hover{background:#eef6ea}
+header{font:12px "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#60665c;border-bottom:1px solid #cfcfcf;padding-bottom:5px;margin-bottom:18px}
+header a{color:inherit;text-decoration:none}footer{bottom:27px;left:66px;right:66px;position:absolute;justify-content:center;color:#555;font:13px Georgia}
+h1{text-align:center;color:#78932b;font:700 25px/1.5 "Microsoft YaHei",sans-serif;margin:2px 0 15px}
+h2{font:700 21px/35px "Microsoft YaHei",sans-serif;position:relative;width:196px;height:44px;margin:0 0 19px;background:linear-gradient(transparent 22%,#d5a73c 22%);text-align:center;color:white;isolation:isolate}
+h2 span{display:block;background:#37a344;width:152px;height:38px;margin:auto;border-radius:3px 3px 17px 17px}
+h2:before,h2:after{content:"";position:absolute;top:0;border-bottom:10px solid #547626;z-index:-1}h2:before{left:12px;border-left:10px solid transparent}h2:after{right:12px;border-right:10px solid transparent}
+h3{font:bold 18px/1.65 "SimSun","Songti SC",serif;margin:19px 0 9px 1.6em}h3 span{background:#d9d9d9;padding:1px 2px}
+small{color:#646864;font:13px "Microsoft YaHei",sans-serif}h3 small{margin-left:13px}
+p{margin:5px 0}i{font-family:"Times New Roman","Cambria Math",serif}sub,sup{line-height:0}
+.form{text-align:center;font-size:17px;margin:7px 0}.example{margin-top:12px}.example b,.practice b{font-family:"SimSun","Songti SC",serif}
+figure{margin:10px auto 7px;text-align:center;break-inside:avoid}svg{display:block;width:100%;height:auto;max-height:136px;margin:auto}
+figcaption{font-size:14px;color:#424242;margin-top:4px}
+.pair{display:flex;align-items:center;justify-content:space-evenly;gap:12px}.pair>div{width:47%;min-width:0}
+.pair svg{max-height:128px}
+.matrix{display:inline-grid;grid-template-columns:repeat(4,1.25em);border-left:1.5px solid;border-right:1.5px solid;border-radius:12px;padding:3px 8px;font:18px/1.44 "Cambria Math",serif;vertical-align:middle}
+.cmp-table{width:100%;border-collapse:collapse;margin:4px auto;font-size:14.5px;text-align:center}
+.cmp-table th,.cmp-table td{border:1px solid #bfc9be;padding:6px 10px;line-height:1.55}
+.cmp-table th{background:#eef4e9;color:#1d4728;font-weight:700}
+.cmp-table td b{color:#184a2a}
+.error{margin:16px 0 11px;font:700 18px/1.55 "Microsoft YaHei",sans-serif;color:#0070c0}
+.note{background:#ecf2da;padding:2px 8px 6px;font:16px/1.78 "KaiTi","STKaiti","SimSun",serif}
+.note strong{display:block;text-align:center;color:#c00000;font:bold 16px/1.8 "SimSun",serif}
+.note p{margin:1px 0}.practice{margin-top:10px}.work{display:block;background:transparent;width:100%;height:var(--space,105px);border:none;resize:vertical;font:16px/1.8 "KaiTi","STKaiti",serif;padding:6px 8px;color:#133b78}
+.work:focus{outline:1px dashed #9eb795}.work::placeholder{font:13px "Microsoft YaHei",sans-serif;color:#757d78}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0 14px;font:13px "Microsoft YaHei",sans-serif}
+.actions button{color:#25672e;background:#f6faf4;border:1px solid #c4d5be}
+.hint,.check{font:15px/1.65 "KaiTi","SimSun",serif;background:#f0f6ec;padding:9px 13px;margin:7px 0}
+.task{margin:13px 0 5px;break-inside:avoid}.task p{margin:2px 0}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 8px;margin:3px 0 4px 14px}
+.options.two{grid-template-columns:1fr 1fr}.options label{cursor:pointer;display:flex;gap:4px;align-items:baseline}.options label:has(:checked){color:#185f25;background:#e8f3de}
+.options input{margin:0 4px 0 0;accent-color:#2f843b}
+.answer p{margin:7px 0}.answer h4{margin:16px 0 6px;font:bold 17px "Microsoft YaHei",sans-serif;color:#0070c0}
+.link{font:13px "Microsoft YaHei",sans-serif;display:inline-block;text-decoration:none;padding-left:10px}
+#s7 .task{margin:8px 0}#s7 .options{margin-bottom:2px}
+#s8 .task{margin:9px 0}
+@media screen and (max-width:720px){
+section{padding:22px 18px 58px;margin:10px auto;min-height:auto}header{font-size:11px;letter-spacing:0}nav{font-size:13px;padding:9px;gap:6px}nav b{display:none}nav select{max-width:45vw}h1{font-size:22px}h2{font-size:18px}h3{font-size:17px;margin-left:0}h3 small{display:block;margin:4px 0}.options{grid-template-columns:1fr 1fr;margin-left:0}.options.two{grid-template-columns:1fr}.pair svg{max-height:130px}.pair{gap:2px;flex-wrap:wrap}.pair>div{width:100%;margin-bottom:8px}.actions{flex-wrap:wrap}.work{height:90px}}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{width:210mm}section{width:210mm;height:296.8mm;min-height:0;box-shadow:none;break-after:page;margin:0}section:last-child{break-after:auto}nav,.actions,.link,.screen,.hint,.check,.options input{display:none!important}
+a{color:inherit;text-decoration:none}.options label:has(:checked){color:inherit;background:none}.work{resize:none;visibility:hidden}
+}
+@media print{#s7{line-height:1.69}#s7 .task{margin:7px 0}#s3{line-height:1.77}#s8 .work{height:78px}}
+@media screen{.work{border:1px dashed #d7ded5;margin:6px 0;background:#fdfefc;padding:8px}.work:focus{border-color:#77976a}.work.short{height:52px}}
+</style>
+<style>
+.study-ui { display:none }
+@media screen {
+:root{--ink:#152e39;--teal:#087b70;--muted:#5d7280;--wash:#e1f3ee;--line:#dfe8e8;--paper:#f3f7f7;--accent:#b95721;--text:17px;--bar:68px;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{font:15px/1.65 var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.study-ui{display:block}button,select,textarea{font-family:inherit}
+*{scroll-margin-top:calc(var(--bar) + 24px)}
+:focus-visible{outline:3px solid #0fa68f;outline-offset:4px}
+.ico{width:19px;height:19px;display:inline-block;flex:none;vertical-align:middle;margin:0;max-height:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+a{text-decoration:none;color:var(--teal)}a:hover{text-decoration:underline}
+button{border:0;background:none;color:inherit;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:8px 11px;line-height:1.4;transition:background .15s ease}
+button:hover{background:#e7efee}
+.top{background:#fff;border:0;padding:0;position:sticky;top:0;z-index:12;box-shadow:0 1px var(--line);display:block}
+.top .inner,.spread{max-width:1256px;margin:0 auto;padding:0 32px}
+.top .inner,.top .left,.tools,.brand,.settings,.tools a{display:flex;align-items:center}
+.top .inner{height:var(--bar);justify-content:space-between;gap:12px}
+.left,.tools{gap:15px;font:14px var(--sans);color:var(--muted)}
+.brand{font-size:19px;font-weight:730;gap:10px;color:var(--ink);letter-spacing:.4px}
+.brand svg{width:36px;height:36px}
+.brand:hover,.tools a:hover{text-decoration:none}
+.sep{height:20px;width:1px;background:var(--line);margin:0 5px}
+.left .ico{width:14px}.left .current{font-weight:600;color:#344c58}
+.tools a{color:var(--muted);gap:6px;font-weight:500}
+.tools a:hover{color:var(--teal)}
+.settings{gap:1px;background:var(--paper);padding:2px;border-radius:9px;color:#314957}
+.settings button{height:30px;min-width:35px;letter-spacing:.5px;font-weight:600;padding:5px}
+.settings span{min-width:29px;font:13px/1.5 Consolas,monospace;text-align:center;color:var(--muted)}
+.settings button:disabled{opacity:.35;cursor:default}
+button.primary,.actions #score{background:var(--teal);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border:0;border-radius:9px}
+button.primary:hover,.actions #score:hover{background:#045d56}
+.reading{height:2px;position:absolute;bottom:-1px;background:#139487;left:0;width:0}
+#openMenu,#dim,#closeMenu{display:none}
+.spread{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;align-items:start}
+#side{position:sticky;top:calc(var(--bar) + 26px);max-height:calc(100dvh - var(--bar) - 48px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d1dfdc transparent;margin-top:28px;padding:4px 0 8px}
+.side-title{font-weight:600;font-size:14px;display:flex;color:var(--muted);align-items:center;justify-content:space-between;padding:5px 12px 11px}
+.side-title span{display:inline-flex;align-items:center;gap:8px}
+.side-title .ico{width:17px}
+.chapter{margin:3px 0;padding-bottom:4px}
+.chapter>button{font-size:16px;font-weight:650;width:100%;justify-content:flex-start;text-align:left;gap:10px;padding:10px 12px}
+.chapter>button .ico:last-child{margin-left:auto;width:16px;color:var(--muted);transform:rotate(-90deg)}
+.chapter>button[aria-expanded=true] .ico:last-child{transform:none}
+.chapter.active>button,.chapter>button .ico:first-child{color:var(--teal)}
+.chapter.active>button .ico:last-child{color:var(--teal)}
+.subnav{position:relative;padding:2px 0 2px 0}
+.subnav a{font-size:14px;display:flex;align-items:center;gap:10px;padding:9px 9px 9px 21px;border-radius:8px;color:#536a77;line-height:1.55;position:relative;margin:1px 0}
+.subnav a::before{content:"";position:absolute;width:1px;background:#d2dfdf;left:21px;top:0;bottom:0}
+.subnav a:hover{background:#e8efef;text-decoration:none}
+.subnav a[aria-current]{background:#dceeea;color:#056e65;font-weight:600}
+.subnav a[aria-current]::before{background:var(--teal);width:3px;top:9px;bottom:9px;border-radius:5px}
+.subnav a em{font:13px Consolas,monospace;opacity:.78;min-width:22px;margin-left:13px}
+.progress{margin:21px 10px 5px;padding-top:21px;border-top:1px solid #d5e2e0;font-size:13px;color:var(--muted)}
+.progress div{display:flex;justify-content:space-between;align-items:center}
+.progress b{font:600 13px Consolas,monospace;color:var(--teal)}
+.track{height:6px;border-radius:5px;background:#dde7e6;margin:9px 0 11px;overflow:hidden}
+.track span{height:100%;background:var(--teal);border-radius:6px;transition:width .2s}
+.progress small{font:12px var(--sans);display:inline-flex;align-items:center;gap:5px;color:#607780}
+.progress small .ico{width:15px}
+main{max-width:none;width:100%;min-width:0;padding:0 0 50px;margin:28px 0 0;font:var(--text)/1.97 var(--sans);color:#283e49;letter-spacing:.012em}
+section{min-height:0;margin:0;background:white;padding:0 clamp(25px,3.7vw,54px) 30px;border:1px solid var(--line);border-bottom:none;border-top:0;box-shadow:0 6px 18px #203c4603;overflow-wrap:anywhere}
+#s1,#s4,#s7,#s9{padding-top:31px;border-top:1px solid var(--line);border-radius:18px 18px 0 0}
+#s3,#s6,#s8,#s10{border-radius:0 0 18px 18px;border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:28px}
+#s10{margin-bottom:0}
+section header,section footer,h1,#s10 h2{display:none}
+h2{width:auto;height:auto;background:none;text-align:left;color:var(--ink);font:700 27px/1.5 var(--sans);margin:0 0 25px;border-bottom:1px solid var(--line);padding:0 0 22px;display:flex;align-items:center;gap:12px}
+h2:before,h2:after{content:none}h2 span{background:none;display:inline;height:auto;margin:0;width:auto}
+h2 .ico{height:25px;width:25px;color:var(--teal);stroke-width:2.1}
+.source{display:inline-flex;align-items:center;gap:6px;font:13px var(--sans);color:#58717a;margin-left:auto}
+.source .ico{height:16px;width:16px;color:inherit}
+h3,.error{font:700 22px/1.5 var(--sans);margin:0 0 15px;color:var(--ink);display:flex;align-items:center;gap:11px}
+h3 span,.error em{font:600 16px/30px Consolas,monospace;background:var(--wash);color:var(--teal);padding:0 7px;border-radius:7px;flex:none}
+h3 small{margin-left:0;color:var(--teal);font:600 12px/1.7 var(--sans);padding:1px 8px;border-radius:6px;background:#ebf7f3;flex:none}
+h3 small.later{background:#eef0fc;color:#5b5e9c}
+h3:not(:first-of-type),.error:not(:first-of-type){margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+section>p{margin:13px 0}
+section>p b,.practice b{color:var(--ink)}
+i,.matrix{font:italic 1.15em "Cambria Math",Georgia,serif}
+.matrix{font-style:normal}
+.form{font-size:1.02em;background:#edf7f6;color:#13695f;padding:12px;border-radius:12px;margin:20px 0}
+figure{background:#f6fafa;margin:21px 0;border:1px solid #e1ebeb;padding:19px 13px 12px;border-radius:14px}
+figure svg,.pair svg{max-height:158px}
+figcaption{font:13px/1.6 var(--sans);color:#637d86;margin:13px auto 0}
+.cmp-table{font:14.5px/1.65 var(--sans);background:#fff;border-radius:8px;overflow:hidden}
+.cmp-table th,.cmp-table td{border-color:#d8e6e5;padding:9px 12px}
+.cmp-table th{background:#e7f4f1;color:#0e5f57}
+.cmp-table td b{color:#0b685f}
+.example,.example+p{padding:16px 21px;background:#f5f7fb;margin:0;border-left:3px solid #6982aa}
+.example{margin-top:22px;border-radius:0 12px 0 0;font-weight:550;color:var(--ink)}
+.example b,.example+p>b:first-child{font:650 14px var(--sans);color:#405f8f;display:inline-block;margin-right:4px}
+.example+p{padding-top:0;border-radius:0 0 12px 0;color:#405569;font-size:.95em}
+.example+p.hide-solution{display:none}
+.example .example-control{background:none;color:#42628d;display:flex;font:600 13px var(--sans);padding:5px 0 0;margin:4px 0 0;cursor:pointer}
+.example .example-control .ico{width:15px}
+.error em{color:#ab4c1a;background:#fff0df}
+.note{background:#fff6e9;padding:15px 21px 17px;border-radius:11px;font:.95em/1.92 var(--sans);color:#704322}
+.note strong{color:#a44918;text-align:left;font:650 15px/1.75 var(--sans);display:flex;align-items:center;gap:7px}
+.practice{margin-top:19px}
+.practice b{font-family:var(--sans);color:var(--teal)}
+.work,.work.short{background:#fbfcfd;border:1px solid #d2dfe2;border-radius:11px;font:1em/1.8 var(--sans);margin:15px 0 10px;padding:13px 15px;height:var(--space,104px)}
+.work.short{height:62px}.work:focus{outline:2px solid #157e73;outline-offset:0;background:#fff}
+.work::placeholder{color:#72828b;font:14px/1.7 var(--sans)}
+.actions{color:var(--muted);font:14px var(--sans);align-items:center;margin-top:10px}
+.actions button{font-weight:600;border:0;background:#e3f3ef;color:var(--teal);padding:9px 15px}
+.actions button:hover{background:#d5ece6}
+.hint,.check{font:.94em/1.85 var(--sans);border-radius:10px;padding:12px 17px;color:#155e52;background:#eaf7f2}
+.check[data-status=wrong]{color:#9a471b;background:#fff3e5}.check[data-status=missing]{color:var(--muted);background:var(--paper)}
+#s7 .task,#s8 .task{padding:18px 0 24px;margin:0;border-bottom:1px solid var(--line)}
+.task p:first-child>b:first-child{color:var(--teal)}
+#s7 .options,.options{grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0 0;gap:10px}
+.options label{border:1px solid #dbe4e5;align-items:center;padding:9px 13px;gap:8px;border-radius:10px;font-size:.94em;line-height:1.6}
+.options input{width:17px;height:17px;flex:none;accent-color:var(--teal)}
+.options label:has(:checked){border-color:#0d907f;background:#e9f6f2;color:#075d57}
+.options label:hover{border-color:#64a99e}
+#s7 .actions{margin:26px 0 0}
+.answer h4{font:600 19px/1.55 var(--sans);color:var(--teal);margin:23px 0 8px}
+.answer p{margin:10px 0 16px}
+.answer p b{color:#11695f}
+.answer .screen{margin-top:24px;border-top:1px solid var(--line);padding-top:17px;font-size:14px}
+#topBtn{position:fixed;right:20px;bottom:22px;background:#fff;padding:12px;box-shadow:0 2px 12px #0c3e4021;color:var(--teal);border:1px solid var(--line);border-radius:12px}
+[hidden]{display:none!important}
+}
+</style>
+<style>
+@media screen and (max-width:1050px){
+.spread{grid-template-columns:215px minmax(0,1fr);gap:20px}
+.top .inner,.spread{padding:0 20px}
+section{padding-inline:28px}
+.subnav a{padding-right:4px;padding-left:13px;font-size:13px}
+}
+@media screen and (max-width:900px) {
+:root{--bar:60px}
+#side{position:fixed;z-index:14;top:0;bottom:0;left:0;margin:0;background:#fff;width:min(310px,87vw);max-height:none;padding:20px 18px;display:none}
+body.menu{overflow:hidden}
+.menu #side{display:block}
+.menu #dim{display:block;position:fixed;inset:0;background:#102f4066;z-index:13;border-radius:0;width:100%}
+#openMenu,#closeMenu{display:flex;color:var(--ink);padding:8px}
+.spread{display:block;max-width:832px}
+.top .inner{padding:0 15px}
+main{margin-top:18px}.left,.tools{gap:10px}
+#side .subnav a{font-size:15px;padding-left:22px}
+#side .side-title{padding-bottom:7px}
+.brand svg{display:none}
+.tools .sep{display:none}
+}
+@media screen and (max-width:720px) {
+.top .inner{gap:4px;padding-inline:6px 12px}
+.left,.tools{gap:5px}
+.top .left{display:grid;grid-template-columns:auto auto auto;gap:1px 6px;align-items:center}
+#openMenu{grid-row:1/3;grid-column:1}
+.brand,.left .crumb{font-size:11px;line-height:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.left>.current{grid-column:2/4;font-size:15px;line-height:20px}
+.left>.sep,.left>.ico,.tools a span,.primary span,h3 .source{display:none}
+.tools a{padding:6px}
+.tools .primary{padding:7px 9px}
+.settings button{min-width:28px;font-size:13px;padding:4px}
+.settings span{display:none}
+.spread{padding:0}
+main{margin:0;font-size:calc(var(--text) - 1px)}
+section,#s1,#s3,#s4,#s6,#s7,#s8,#s9,#s10{border:0;border-radius:0;padding:0 20px 22px}
+#s1,#s4,#s7,#s9{padding-top:22px}
+#s3,#s6,#s8{margin-bottom:10px}
+h2{font-size:22px;padding-bottom:15px;gap:9px;margin-bottom:19px}h2 .ico{height:22px;width:22px}
+h3,.error{font-size:19px;gap:8px;flex-wrap:wrap}
+h3 span,.error em{font-size:14px;line-height:26px}
+.source{font-size:12px}
+figure{margin-block:17px}
+.pair{flex-direction:row;flex-wrap:wrap}.pair>div{width:100%}
+section .options,#s7 .options{grid-template-columns:1fr 1fr;gap:8px}
+section .options.two,#s7 .options.two{grid-template-columns:1fr}
+.options label{padding:10px 8px;gap:4px;font-size:14px}
+.options label input{width:15px;height:15px}
+.example,.example+p,.note{padding-inline:14px}
+#topBtn{right:11px;bottom:13px}
+}
+@media screen and (max-width:400px){h3 small{font-size:11px;padding:1px 5px}.tools{gap:4px}.error{display:block}.error em{display:inline-block;margin-right:8px}}
+@media screen and (min-width:721px){#s1 h2 .source{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.print-block{display:contents}.study-ui,.example-control,.source{display:none!important}.spread{display:contents}.example+p{display:block!important}}
+</style>
+<style>
+@media screen{
+.print-only{display:none!important}
+h3>.study-ui,.error>.study-ui{display:contents}
+h3 em{font:600 16px/30px Consolas,monospace;background:var(--wash);color:var(--teal);padding:0 7px;border-radius:7px}
+h3>.study-ui{padding:0;background:none;font:inherit;color:inherit}
+.formula{white-space:nowrap}
+h3 b{font-weight:690}
+#openMenu .ico{width:20px}
+.tools .primary .ico{width:17px;height:17px}
+.example .example-control[aria-expanded=true] svg{transform:rotate(180deg)}
+.error{align-items:baseline;flex-wrap:nowrap}
+#s4,#s7,#s9{scroll-margin-top:calc(var(--bar) + 16px)}
+}
+@media print{svg.ico,.study-ui,.screen,#side{display:none!important}.print-only{display:contents}svg.print-only{display:block}}
+</style>
+</head><body><nav class="top" aria-label="学案工具"><div class="inner"><div class="left">
+<button id="openMenu" aria-label="打开目录" aria-controls="side" aria-expanded="false"></button>
+<a class="brand" href="#s1"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#087b70"/><path d="M10 24 17 10 31 17 23 30 10 24 31 17" stroke="#e4fff6" stroke-width="1.7" fill="none"/><g fill="#fff"><circle cx="10" cy="24" r="3.6"/><circle cx="17" cy="10" r="3.4"/><circle cx="23" cy="30" r="3.4"/></g><circle cx="31" cy="17" r="3.8" fill="#ffcc7a"/></svg>离散数学</a>
+<span class="sep"></span><span class="crumb">第 10 讲</span><span data-icon="next"></span><span class="current">基本组合计数公式</span></div>
+<div class="tools"><a href="../university_problem_bank.html" aria-label="打开题库" title="打开题库"><span data-icon="bank"></span><span>题库</span></a><div class="sep"></div>
+<div class="settings" role="group" aria-label="正文字号"><button id="less" aria-label="减小字号">A−</button><span id="fontSize" aria-live="polite">17</span><button id="more" aria-label="增大字号">A+</button></div>
+<button class="primary" aria-label="打印学案" onclick="print()"><span data-icon="print"></span><span>打印学案</span></button></div></div><div class="reading"></div></nav>
+<div class="spread"><button class="study-ui" id="dim" aria-label="收起目录" tabindex="-1"></button><aside class="study-ui" id="side" aria-label="本讲目录">
+<div class="side-title"><span><span data-icon="list"></span>本讲目录</span><button id="closeMenu" aria-label="收起目录"></button></div>
+<div id="sections"></div>
+<div class="progress"><div>答题进度<b id="count"></b></div><div class="track"><span id="bar"></span></div><small><span data-icon="save"></span><span id="autosave">作答自动保存在本机</span></small></div></aside>
+<main><section id="s1" data-title="1　组合思维与基本法则"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=3">第 10 讲　基本组合计数公式　｜　课件第 3–15 页</a></header><h1>第 10 讲　基本组合计数公式</h1><h2><span>知识盘点</span></h2>
+<h3><span>知识点一、</span>组合思维：一一对应、归纳与上下界<small>必学　课件 3–10 页</small></h3>
+<p>1、<b>一一对应（双射）</b>：把难数的实际问题与易数的标准模型建立双射，两者元素个数必然相等。例如 <i>n</i> 人单败淘汰赛决出冠军，每赛一场淘汰 1 人，“比赛场次 ↔ 淘汰人数”，故共需 <span class="formula"><i>n</i> − 1</span> 场；把 3×3×3 立方体切成 27 块，中心小块的 6 个面互不在同一切面上，故至少切 6 刀。</p>
+<p>2、<b>数学归纳法</b>：验证自然数命题 <i>P</i>(<i>n</i>) 可用第一归纳法（由 <i>P</i>(<i>n</i>) 推 <i>P</i>(<i>n</i> + 1)）或第二归纳法（假设一切 <i>k</i> &lt; <i>n</i> 成立以证 <i>P</i>(<i>n</i>)）。双变量命题 <i>P</i>(<i>m</i>, <i>n</i>) 可固定一参对另一参归纳，或做多重归纳（由 (<i>m</i> − 1, <i>n</i>) 与 (<i>m</i>, <i>n</i> − 1) 推 (<i>m</i>, <i>n</i>)）。</p>
+<p>3、<b>上下界逼近</b>：确定极值时，一边证<b>上界</b>（证明不可能更大，或给出必成立的界），一边证<b>下界</b>（构造达到值或反例）。若上界与下界重合，极值即被锁定。例如 <i>K<sub>n</sub></i> 边二染色必现单色三角形的最小顶点数为 6：先证 <i>n</i> ≤ 6（任取一点至少 3 条邻边同色），再以 <i>K</i><sub>5</sub> 构反例证 <i>n</i> &gt; 5。</p>
+<div class="form"><b>双射化归标准模型</b>　｜　<b>归纳递推验证</b>　｜　<b>下界 ≤ 极值 ≤ 上界（重合即定）</b></div>
+<p class="example"><b>【例 1】</b>从 1 到 2<i>n</i> 的整数中挑选若干个数，要求任意两个数都不相邻。最多能选多少个数？</p><p><b>【解析】</b>把相邻两数配成 <i>n</i> 对：{1, 2}, {3, 4}, …, {2<i>n</i> − 1, 2<i>n</i>}。每对至多选 1 个，故所选个数 ≤ <i>n</i>（上界）。另一方面，取全部奇数 {1, 3, …, 2<i>n</i> − 1} 恰有 <i>n</i> 个且互不相邻，说明个数 ≥ <i>n</i>（下界）。上下界重合，最多能选 <i>n</i> 个。</p>
+<h3><span>知识点二、</span>加法法则与乘法法则<small>必学　课件 13–15 页</small></h3>
+<p>1、<b>加法法则（分类选取）</b>：完成一件事有 <i>k</i> 类<b>互不重叠</b>的方式，分别有 <i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>, …, <i>n<sub>k</sub></i> 种方法，则总方法数为各类之和。使用时须同时保证“不重”与“不漏”。</p>
+<p>2、<b>乘法法则（分步选取）</b>：完成一件事须依次经过 <i>k</i> 个<b>相互独立</b>的步骤，每步分别有 <i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>, …, <i>n<sub>k</sub></i> 种方法，则总方法数为各步之积。前一步的不同选法不能改变后一步的可选数目。</p>
+<div class="form"><b>加法法则</b>：<i>N</i> = <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + … + <i>n<sub>k</sub></i>　　　<b>乘法法则</b>：<i>N</i> = <i>n</i><sub>1</sub> · <i>n</i><sub>2</sub> · … · <i>n<sub>k</sub></i></div>
+<p class="example"><b>【例 2】</b>求 1400 的不同正因子个数。若从 A 城经 B 城到 C 城有 3 条转 2 条路，A 直达 C 有 4 条路，A 到 C 共有几种走法？</p><p><b>【解析】</b>分解质因数得 1400 = 2³ × 5² × 7¹。任意正因子形如 2<sup><i>i</i></sup>5<sup><i>j</i></sup>7<sup><i>k</i></sup>，分三步独立选指数：<i>i</i> ∈ {0,1,2,3} 有 4 种，<i>j</i> ∈ {0,1,2} 有 3 种，<i>k</i> ∈ {0,1} 有 2 种，故正因子有 4 × 3 × 2 = 24 个。路线分“经 B”与“直达”两互斥类，前者分步得 3 × 2 = 6 种，合计 6 + 4 = 10 种。</p><footer>1　/　10</footer></section>
+<section id="s2" data-title="2　排列、组合与多重集排列"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=18">第 10 讲　基本组合计数公式　｜　课件第 18–24 页</a></header>
+<h3><span>知识点三、</span>集合的排列、环排列与组合<small>必学　课件 18–22 页</small></h3>
+<p>1、从 <i>n</i> 元集 <i>S</i> 中取 <i>r</i> 个元素，按“有序/无序”与“不重复/允许重复”可分为四类基本选取模型：</p>
+<figure><table class="cmp-table" aria-label="四类基本选取模型对照表"><thead><tr><th>选取方式</th><th>不允许重复（集合）</th><th>允许重复（多重集，且 <i>r</i> ≤ <i>n<sub>i</sub></i>）</th></tr></thead><tbody><tr><th>有序（排列）</th><td><b>集合 <i>r</i> 排列</b>　<i>P</i>(<i>n</i>, <i>r</i>) = <i>n</i>! / (<i>n</i> − <i>r</i>)!</td><td><b>充足型 <i>r</i> 排列</b>　<i>n<sup>r</sup></i></td></tr><tr><th>无序（组合）</th><td><b>集合 <i>r</i> 组合</b>　<i>C</i>(<i>n</i>, <i>r</i>) = <i>n</i>! / [<i>r</i>!(<i>n</i> − <i>r</i>)!]</td><td><b>多重集 <i>r</i> 组合</b>　<i>C</i>(<i>n</i> + <i>r</i> − 1, <i>r</i>)</td></tr></tbody></table><figcaption>表 1　四类基本选取模型对照（<i>r</i> &gt; <i>n</i> 时集合排列与组合均为 0）</figcaption></figure>
+<p>2、<b>环排列</b>：将选出的 <i>r</i> 个不同元素围成圆圈，旋转重合视为同一种。每个圆排列在 <i>r</i> 个位置断开对应 <i>r</i> 个线排列，故 <i>r</i> 环排列数为 <span class="formula"><i>P</i>(<i>n</i>, <i>r</i>) / <i>r</i></span>；当 <i>r</i> = <i>n</i> 时，全环排列数为 <span class="formula">(<i>n</i> − 1)!</span>。</p>
+<p>3、<b>组合基本性质与杨辉三角</b>：① 对称性 <i>C</i>(<i>n</i>, <i>r</i>) = <i>C</i>(<i>n</i>, <i>n</i> − <i>r</i>)（选出 <i>r</i> 个与留下 <i>n</i> − <i>r</i> 个一一对应）；② 吸收律 <i>C</i>(<i>n</i>, <i>r</i>) = (<i>n</i> / <i>r</i>) <i>C</i>(<i>n</i> − 1, <i>r</i> − 1)；③ <b>Pascal 递推</b>：<i>C</i>(<i>n</i>, <i>r</i>) = <i>C</i>(<i>n</i> − 1, <i>r</i> − 1) + <i>C</i>(<i>n</i> − 1, <i>r</i>)，按是否选中特定元素分类即得，逐行排布即杨辉三角。</p>
+<div class="form"><b><i>P</i>(<i>n</i>, <i>r</i>) = <i>n</i>! / (<i>n</i> − <i>r</i>)!</b>　｜　<b><i>r</i> 环排列 = <i>P</i>(<i>n</i>, <i>r</i>) / <i>r</i></b>　｜　<b><i>C</i>(<i>n</i>, <i>r</i>) = <i>C</i>(<i>n</i> − 1, <i>r</i> − 1) + <i>C</i>(<i>n</i> − 1, <i>r</i>)</b></div>
+<p class="example"><b>【例 3】</b>10 名男生与 5 名女生站成一圈，要求任意两名女生不相邻，有多少种站法？</p><p><b>【解析】</b>先让 10 名男生围成一圈，全环排列有 9! = <i>P</i>(10, 10) / 10 种。男生就位后打破旋转对称，圆周上形成 10 个互异空隙，从中选 5 个空隙按序安排女生，有 <i>P</i>(10, 5) 种。总数为 9! · <i>P</i>(10, 5)。</p>
+<h3><span>知识点四、</span>多重集的排列<small>必学　课件 23–24 页</small></h3>
+<p>1、允许元素重复的集合叫<b>多重集</b>，记作 <span class="formula"><i>S</i> = {<i>n</i><sub>1</sub>·<i>a</i><sub>1</sub>, <i>n</i><sub>2</sub>·<i>a</i><sub>2</sub>, …, <i>n<sub>k</sub></i>·<i>a<sub>k</sub></i>}</span>，<i>n<sub>i</sub></i> 为 <i>a<sub>i</sub></i> 的重复度（<i>n<sub>i</sub></i> = +∞ 表示数量充足）。</p>
+<p>2、<b>全排列</b>（<i>r</i> = <i>n</i> = <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + … + <i>n<sub>k</sub></i>）：分步为每类元素挑位置，<i>C</i>(<i>n</i>, <i>n</i><sub>1</sub>)<i>C</i>(<i>n</i> − <i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>)…<i>C</i>(<i>n<sub>k</sub></i>, <i>n<sub>k</sub></i>) 化简即得<b>多项式系数</b>。也可看作先对 <i>n</i> 个元素全排列得 <i>n</i>!，再除以同类元素的内部排列数 <i>n<sub>i</sub></i>!。</p>
+<p>3、<b>充足型 <i>r</i> 排列</b>：若每类元素都满足 <i>r</i> ≤ <i>n<sub>i</sub></i>，则 <i>r</i> 个位置各自独立地有 <i>k</i> 种选法，共 <i>k<sup>r</sup></i> 种。若存在 <i>n<sub>i</sub></i> &lt; <i>r</i>，则须按各类出现次数分类或用补集排除超限情况。</p>
+<div class="form"><b>多重集全排列</b>：<i>N</i> = <i>n</i>! / (<i>n</i><sub>1</sub>! <i>n</i><sub>2</sub>! … <i>n<sub>k</sub></i>!)　　　<b>充足型 <i>r</i> 排列</b>：<i>N</i> = <i>k<sup>r</sup></i>（<i>r</i> ≤ <i>n<sub>i</sub></i>）</div>
+<p class="example"><b>【例 4】</b>用完 A、A、A、B、B、C 排成一行，不同排列有多少个？若 A、B、C 均无限多，任取 4 个排成一行又有多少种？</p><p><b>【解析】</b>全排列共 6 个字母，重复度依次为 3、2、1，故有 6! / (3! 2! 1!) = 60 种。若 3 类字母均无限多，4 个位置每个都有 3 种选法，由乘法法则得 3⁴ = 81 种。</p><footer>2　/　10</footer></section>
+<section id="s3" data-title="3　多重集组合与多项式定理"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=25">第 10 讲　基本组合计数公式　｜　课件第 25–40 页</a></header>
+<h3><span>知识点五、</span>多重集的组合与隔板法<small>必学　课件 25–31 页</small></h3>
+<p>1、对多重集 <i>S</i> = {<i>n</i><sub>1</sub>·<i>a</i><sub>1</sub>, …, <i>n<sub>k</sub></i>·<i>a<sub>k</sub></i>}，当 <i>r</i> ≤ <i>n<sub>i</sub></i> 时，取一个 <i>r</i> 组合等价于确定各类元素的选取个数 (<i>x</i><sub>1</sub>, …, <i>x<sub>k</sub></i>)，满足不定方程 <span class="formula"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + … + <i>x<sub>k</sub></i> = <i>r</i></span>（<i>x<sub>i</sub></i> 为非负整数），也等价于把 <i>r</i> 个<b>相同的球</b>放入 <i>k</i> 个<b>不同的盒</b>（允许空盒）。</p>
+<p>2、<b>0/1 序列双射（隔板法）</b>：用 <i>r</i> 个“1”代表球，<i>k</i> − 1 个“0”代表隔板，排成一行共 <i>r</i> + <i>k</i> − 1 个位置。各隔板切出的 <i>k</i> 段中“1”的个数恰好是 <i>x</i><sub>1</sub>, …, <i>x<sub>k</sub></i>。故方案数等于 <i>r</i> 个 1 与 <i>k</i> − 1 个 0 的多重集全排列数。</p>
+<figure><svg role="img" aria-label="隔板法 0/1 序列图示：5 个 1 与 2 个 0 排成 1 1 0 1 1 1 0 对应 x1=2, x2=3, x3=0" viewBox="0 0 560 116"><rect x="26" y="24" width="44" height="40" rx="8" fill="#e1f3ee" stroke="#087b70" stroke-width="2"/><text x="48" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#085e56">1</text><rect x="82" y="24" width="44" height="40" rx="8" fill="#e1f3ee" stroke="#087b70" stroke-width="2"/><text x="104" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#085e56">1</text><rect x="148" y="18" width="32" height="52" rx="6" fill="#fff0df" stroke="#b95721" stroke-width="2.2"/><text x="164" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#a44918">0</text><rect x="202" y="24" width="44" height="40" rx="8" fill="#e1f3ee" stroke="#087b70" stroke-width="2"/><text x="224" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#085e56">1</text><rect x="258" y="24" width="44" height="40" rx="8" fill="#e1f3ee" stroke="#087b70" stroke-width="2"/><text x="280" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#085e56">1</text><rect x="314" y="24" width="44" height="40" rx="8" fill="#e1f3ee" stroke="#087b70" stroke-width="2"/><text x="336" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#085e56">1</text><rect x="380" y="18" width="32" height="52" rx="6" fill="#fff0df" stroke="#b95721" stroke-width="2.2"/><text x="396" y="50" text-anchor="middle" font-size="18" font-family="Georgia" font-weight="bold" fill="#a44918">0</text><rect x="434" y="24" width="98" height="40" rx="8" fill="#f4f7f8" stroke="#9eb2ba" stroke-width="1.6" stroke-dasharray="5 4"/><text x="483" y="49" text-anchor="middle" font-size="14" font-family="Microsoft YaHei" fill="#5b717c">空（0 个 1）</text><path d="M28 76v8h96v-8M204 76v8h152v-8M436 76v8h94v-8" fill="none" stroke="#5d7280" stroke-width="1.5"/><text x="76" y="102" text-anchor="middle" font-size="14" font-family="Georgia" fill="#152e39">x₁ = 2</text><text x="280" y="102" text-anchor="middle" font-size="14" font-family="Georgia" fill="#152e39">x₂ = 3</text><text x="483" y="102" text-anchor="middle" font-size="14" font-family="Georgia" fill="#152e39">x₃ = 0</text></svg><figcaption>图 1　r = 5、k = 3 时，5 个“1”与 2 个隔板“0”的全排列与非负整数解 (2, 3, 0) 一一对应</figcaption></figure>
+<div class="form"><b>非负整数解</b>：<i>C</i>(<i>k</i> + <i>r</i> − 1, <i>r</i>)　　　<b>正整数解（<i>x<sub>i</sub></i> ≥ 1）</b>：<i>C</i>(<i>r</i> − 1, <i>k</i> − 1)</div>
+<p class="example"><b>【例 5】</b>把 12 本相同手册分给 4 个不同班，每班至少 2 本，一班至多 4 本。求方案数。</p><p><b>【解析】</b>先每班发 2 本，余 4 本，即 <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> + <i>y</i><sub>3</sub> + <i>y</i><sub>4</sub> = 4（<i>y<sub>i</sub></i> ≥ 0）。无上限有 <i>C</i>(4 + 4 − 1, 4) = <i>C</i>(7, 3) = 35 种。扣去一班多拿至少 3 本（即总计 ≥ 5 本）的违例情形：先给一班再发 3 本，余 1 本自由分配有 <i>C</i>(4 + 1 − 1, 1) = 4 种。故共 35 − 4 = 31 种。</p>
+<h3><span>知识点六、</span>二项式定理与多项式定理<small>巩固　课件 33–40 页</small></h3>
+<p>1、<b>二项式定理</b>：(<i>x</i> + <i>y</i>)<sup><i>n</i></sup> = Σ<sub><i>k</i>=0..<i>n</i></sub> <i>C</i>(<i>n</i>, <i>k</i>) <i>x<sup>k</sup>y</i><sup><i>n</i>−<i>k</i></sup>；常用形式 (1 + <i>x</i>)<sup><i>n</i></sup> = Σ<sub><i>k</i>=0..<i>n</i></sub> <i>C</i>(<i>n</i>, <i>k</i>) <i>x<sup>k</sup></i>，令 <i>x</i> = 1 得子集总数 2<sup><i>n</i></sup>。</p>
+<p>2、<b>多项式定理</b>：(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + … + <i>x<sub>t</sub></i>)<sup><i>n</i></sup> 展开后，各项 <i>x</i><sub>1</sub><sup><i>n</i><sub>1</sub></sup>…<i>x<sub>t</sub></i><sup><i>n<sub>t</sub></i></sup>（满足 <i>n</i><sub>1</sub> + … + <i>n<sub>t</sub></i> = <i>n</i>）的系数为多项式系数 <i>n</i>! / (<i>n</i><sub>1</sub>!…<i>n<sub>t</sub></i>!)，它也是把 <i>n</i> 个不同球分入 <i>t</i> 个不同盒且第 <i>i</i> 盒恰含 <i>n<sub>i</sub></i> 个球的方案数。</p>
+<div class="form"><b>展开不同项数</b> = <i>C</i>(<i>n</i> + <i>t</i> − 1, <i>n</i>)　　　<b>多项式系数之和</b> = <i>t<sup>n</sup></i>（令各 <i>x<sub>i</sub></i> = 1）</div>
+<p>3、<b>Fermat 小定理的组合证法</b>：设 <i>p</i> 为素数，在 (1 + 1 + … + 1)<sup><i>p</i></sup> = <i>n<sup>p</sup></i> 中，恰有 <i>n</i> 项系数为 1（某 <i>k<sub>j</sub></i> = <i>p</i>）；其余各项满足 0 ≤ <i>k<sub>i</sub></i> &lt; <i>p</i>，分母不含素因子 <i>p</i>，故多项式系数皆被 <i>p</i> 整除，从而 <i>p</i> | (<i>n<sup>p</sup></i> − <i>n</i>)。</p>
+<p class="example"><b>【例 6】</b>求 (2<i>x</i> − <i>y</i> + <i>z</i>)<sup>6</sup> 展开式中 <i>x</i>²<i>y</i>³<i>z</i> 的系数，以及合并同类项后的不同项数。</p><p><b>【解析】</b>从 6 个因式中选 2 处取 2<i>x</i>、3 处取 −<i>y</i>、1 处取 <i>z</i>，系数为 [6! / (2! 3! 1!)] · 2² · (−1)³ · 1 = 60 × 4 × (−1) = −240。不同项数等于 <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + <i>n</i><sub>3</sub> = 6 的非负整数解数 <i>C</i>(6 + 3 − 1, 6) = <i>C</i>(8, 2) = 28。</p>
+<p><b>【选学】</b>复杂组合恒等式的专题推导（教材 10.3 节）本讲考试不作要求，重点掌握上述公式与模型转化。</p><footer>3　/　10</footer></section>
+<section id="s4" data-title="4　易错点 1、2"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=13">第 10 讲　基本组合计数公式　｜　课件第 13–19 页</a></header><h2><span>易错汇总</span></h2><div class="error">易错点 1　分类重叠或分步不独立，错用加乘法则</div><div class="note"><strong>易错提醒</strong><p>1、用加法法则须保证各类互不重叠；用乘法法则须保证前一步的选择不改变后一步的可选数目。</p><p>2、遇“首位不能为 0”与“末位为偶数”同时受限时，因 0 既限制首位又可作末位，必须按“末位是否为 0”分类讨论。</p></div><div class="practice"><b>【对点训练】1．</b>用数字 0、1、2、3、4 组成没有重复数字的三位偶数，共有多少个？<p>（提示：先按个位数字是否为 0 分类，再逐位用乘法法则计算。）</p></div><textarea class="work" style="--space:131px" id="wd1" aria-label="第d1题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a1">查看解析</button></div><div hidden class="hint" id="a1">分两类：① 个位为 0：百位有 4 种、十位有 3 种，共 12 个；② 个位为 2 或 4（2 种）：百位不能为 0 有 3 种、十位有 3 种，共 2 × 3 × 3 = 18 个。合计 12 + 18 = 30 个。</div><div class="error">易错点 2　环排列旋转去重与“定基准后不再除以人数”混淆</div><div class="note"><strong>易错提醒</strong><p>1、<i>n</i> 个不同元素围成圆圈，旋转重合视为相同，方案数为 (<i>n</i> − 1)!；选 <i>r</i> 个围成圆圈为 <i>P</i>(<i>n</i>, <i>r</i>) / <i>r</i>。</p><p>2、一旦先排好一部分人围成圈（已除以人数打破对称），随后在圆周空隙里插空安排其余人时，每个空隙位置已互异，切勿再次除以人数。</p></div><div class="practice"><b>【对点训练】2．</b>6 位同学围坐圆桌开会，旋转重合视为同一种坐法。<p>（1）共有多少种不同的相对坐法？</p><p>（2）若甲、乙两人必须相邻，共有多少种坐法？</p></div><textarea class="work" style="--space:135px" id="wd2" aria-label="第d2题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a2">查看解析</button></div><div hidden class="hint" id="a2">（1）6 人全环排列为 (6 − 1)! = 120 种。（2）把甲、乙捆绑成 1 个整体，与其余 4 人共 5 个整体做环排列有 (5 − 1)! = 24 种，甲、乙内部互换有 2 种，故共 24 × 2 = 48 种。</div><footer>4　/　10</footer></section>
+<section id="s5" data-title="5　易错点 3、4"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=25">第 10 讲　基本组合计数公式　｜　课件第 25–28 页</a></header><div class="error">易错点 3　均匀分组忘记消除组间次序</div><div class="note"><strong>易错提醒</strong><p>1、把 2<i>n</i> 个不同人分成 <i>n</i> 组、每组 2 人时，连续选人 <i>C</i>(2<i>n</i>, 2)<i>C</i>(2<i>n</i> − 2, 2)…<i>C</i>(2, 2) 暗含了“第 1 组、第 2 组……”的先后顺序。</p><p>2、若各组无编号（盒子相同），必须除以人数相同的组数的阶乘；若各组派往不同地点（盒子不同），则不除。</p></div><div class="practice"><b>【对点训练】3．</b>把 6 名不同志愿者分成 3 组，每组 2 人。<p>（1）若 3 组分别派往 A、B、C 三个不同站点，有多少种分法？</p><p>（2）若仅分成 3 个无编号小组，有多少种分法？</p></div><textarea class="work" style="--space:128px" id="wd3" aria-label="第d3题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a3">查看解析</button></div><div hidden class="hint" id="a3">（1）有序分组：<i>C</i>(6, 2)<i>C</i>(4, 2)<i>C</i>(2, 2) = 15 × 6 × 1 = 90 种。（2）无编号均匀分组，消除 3 组间的排列次序，得 90 ÷ 3! = 15 种。</div><div class="error">易错点 4　隔板法分不清“允许空盒”与“每盒非空”</div><div class="note"><strong>易错提醒</strong><p>1、<i>r</i> 个相同球入 <i>k</i> 个不同盒：允许空盒（<i>x<sub>i</sub></i> ≥ 0）为 <i>C</i>(<i>k</i> + <i>r</i> − 1, <i>r</i>)；每盒非空（<i>x<sub>i</sub></i> ≥ 1）应先各放 1 球或只在 <i>r</i> − 1 个内部空隙插 <i>k</i> − 1 块板，得 <i>C</i>(<i>r</i> − 1, <i>k</i> − 1)。</p><p>2、隔板法只适用于“球相同、盒不同”；若球也互不相同且允许空盒，每球独立选盒，答案是 <i>k<sup>r</sup></i>。</p></div><div class="practice"><b>【对点训练】4．</b>把 8 颗相同的弹珠放进 3 个有编号的盒子。<p>（1）允许有空盒，有多少种放法？</p><p>（2）要求每个盒子至少放 1 颗，有多少种放法？</p><p>（3）若 8 颗弹珠颜色各不相同且允许空盒，又有多少种放法？</p></div><textarea class="work" style="--space:145px" id="wd4" aria-label="第d4题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a4">查看解析</button></div><div hidden class="hint" id="a4">（1）<i>C</i>(8 + 3 − 1, 8) = <i>C</i>(10, 2) = 45 种。（2）<i>C</i>(8 − 1, 3 − 1) = <i>C</i>(7, 2) = 21 种。（3）球不同允许空盒，每颗弹珠有 3 种去向，共 3⁸ = 6561 种。</div><footer>5　/　10</footer></section>
+<section id="s6" data-title="6　易错点 5、6"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=23">第 10 讲　基本组合计数公式　｜　课件第 23–38 页</a></header><div class="error">易错点 5　多重集重复度不足时误套充足型公式</div><div class="note"><strong>易错提醒</strong><p>多重集 <i>r</i> 排列公式 <i>k<sup>r</sup></i> 与 <i>r</i> 组合公式 <i>C</i>(<i>k</i> + <i>r</i> − 1, <i>r</i>) 都要求每类元素重复度 <i>n<sub>i</sub></i> ≥ <i>r</i>。一旦某类数量不足，应先按充足型算总数，再扣去超限的违例方案（或按该类实际选取数分类）。</p></div><div class="practice"><b>【对点训练】5．</b>从多重集 <i>S</i> = {2·<i>a</i>, ∞·<i>b</i>, ∞·<i>c</i>} 中选取 4 个元素组成无序组合，共有多少种不同选法？<p>（提示：可用补集法，先算 <i>a</i> 充足时的总数，再减去 <i>a</i> 至少选 3 个的情形。）</p></div><textarea class="work" style="--space:145px" id="wd5" aria-label="第d5题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a5">查看解析</button></div><div hidden class="hint" id="a5">若 <i>a</i> 充足，共有 <i>C</i>(3 + 4 − 1, 4) = <i>C</i>(6, 2) = 15 种。若 <i>a</i> 至少选 3 个，先取 3 个 <i>a</i>，余下 1 个从 {<i>a</i>, <i>b</i>, <i>c</i>} 任选有 3 种。作差得 15 − 3 = 12 种。</div><div class="error">易错点 6　多项式展开漏乘项内系数或混淆项数与系数和</div><div class="note"><strong>易错提醒</strong><p>1、多项式系数 <i>n</i>! / (<i>n</i><sub>1</sub>!…<i>n<sub>t</sub></i>!) 只计因式选法；若各项带数字或负号（如 −2<i>y</i>、3<i>z</i>），务必把对应幂次乘进去。</p><p>2、求所有项的<b>系数和</b>令所有变量等于 1；求合并后的<b>不同项数</b>用隔板法 <i>C</i>(<i>n</i> + <i>t</i> − 1, <i>n</i>)。</p></div><div class="practice"><b>【对点训练】6．</b>考察 (<i>x</i> − 2<i>y</i> + 3<i>z</i>)<sup>5</sup> 的展开式。<p>（1）展开并合并同类项后共有多少个不同的项？</p><p>（2）求 <i>x</i>²<i>y</i>²<i>z</i> 项的系数。</p><p>（3）求展开式中所有项的系数之和。</p></div><textarea class="work" style="--space:162px" id="wd6" aria-label="第d6题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea><div class="actions"><span>先作答，再核对</span><button aria-expanded="false" data-for="a6">查看解析</button></div><div hidden class="hint" id="a6">（1）<i>C</i>(5 + 3 − 1, 5) = <i>C</i>(7, 2) = 21 项。（2）[5! / (2! 2! 1!)] · 1² · (−2)² · 3¹ = 30 × 4 × 3 = 360。（3）令 <i>x</i> = <i>y</i> = <i>z</i> = 1，得 (1 − 2 + 3)<sup>5</sup> = 2<sup>5</sup> = 32。</div><footer>6　/　10</footer></section>
+<section id="s7" data-title="7　易错训练 1–11"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=13">第 10 讲　基本组合计数公式　｜　课件第 13–40 页</a></header><h2><span>易错训练</span></h2><div class="task" id="q1"><p><b>1．</b>用数字 0、1、2、3、4、5 组成允许重复的三位密码（首位可为 0），且末位必须是偶数，共有多少种？（　　）</p><div class="options "><label><input type="radio" name="q1" value="A">A．72</label><label><input type="radio" name="q1" value="B">B．90</label><label><input type="radio" name="q1" value="C">C．108</label><label><input type="radio" name="q1" value="D">D．180</label></div></div><div class="task" id="q2"><p><b>2．</b>5 名同学围坐圆桌开会（旋转重合视为同一种，翻转不同），不同坐法数为（　　）</p><div class="options "><label><input type="radio" name="q2" value="A">A．12</label><label><input type="radio" name="q2" value="B">B．24</label><label><input type="radio" name="q2" value="C">C．60</label><label><input type="radio" name="q2" value="D">D．120</label></div></div><div class="task" id="q3"><p><b>3．</b>用完字母 M、A、T、H、M、A 排成一行，不同排列数为（　　）</p><div class="options "><label><input type="radio" name="q3" value="A">A．90</label><label><input type="radio" name="q3" value="B">B．180</label><label><input type="radio" name="q3" value="C">C．360</label><label><input type="radio" name="q3" value="D">D．720</label></div></div><div class="task" id="q4"><p><b>4．</b>不定方程 <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 6 的非负整数解共有（　　）</p><div class="options "><label><input type="radio" name="q4" value="A">A．10</label><label><input type="radio" name="q4" value="B">B．20</label><label><input type="radio" name="q4" value="C">C．84</label><label><input type="radio" name="q4" value="D">D．120</label></div></div><div class="task" id="q5"><p><b>5．</b>不定方程 <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 6 的正整数解共有（　　）</p><div class="options "><label><input type="radio" name="q5" value="A">A．10</label><label><input type="radio" name="q5" value="B">B．15</label><label><input type="radio" name="q5" value="C">C．20</label><label><input type="radio" name="q5" value="D">D．35</label></div></div><div class="task" id="q6"><p><b>6．</b>把 7 本相同的笔记本分给 3 个不同小组，允许有小组分不到，共有多少种分法？（　　）</p><div class="options "><label><input type="radio" name="q6" value="A">A．15</label><label><input type="radio" name="q6" value="B">B．21</label><label><input type="radio" name="q6" value="C">C．36</label><label><input type="radio" name="q6" value="D">D．120</label></div></div><div class="task" id="q7"><p><b>7．</b>(<i>x</i> + <i>y</i> + <i>z</i> + <i>w</i>)<sup>5</sup> 展开并合并同类项后，共有多少个不同的项？（　　）</p><div class="options "><label><input type="radio" name="q7" value="A">A．20</label><label><input type="radio" name="q7" value="B">B．35</label><label><input type="radio" name="q7" value="C">C．56</label><label><input type="radio" name="q7" value="D">D．126</label></div></div><div class="task" id="q8"><p><b>8．</b>(2<i>x</i> − <i>y</i>)<sup>5</sup> 展开式中 <i>x</i>³<i>y</i>² 的系数为（　　）</p><div class="options "><label><input type="radio" name="q8" value="A">A．−80</label><label><input type="radio" name="q8" value="B">B．−40</label><label><input type="radio" name="q8" value="C">C．40</label><label><input type="radio" name="q8" value="D">D．80</label></div></div><div class="task" id="q9"><p><b>9．</b><b>（多选）</b>对满足 1 ≤ <i>r</i> &lt; <i>n</i> 的整数，下列关于集合排列与组合的结论正确的有（　　）</p><div class="options two"><label><input type="checkbox" name="q9" value="A">A．<i>P</i>(<i>n</i>, <i>r</i>) = <i>r</i>! · <i>C</i>(<i>n</i>, <i>r</i>)</label><label><input type="checkbox" name="q9" value="B">B．<i>C</i>(<i>n</i>, <i>r</i>) = <i>C</i>(<i>n</i>, <i>n</i> − <i>r</i>)</label><label><input type="checkbox" name="q9" value="C">C．<i>C</i>(<i>n</i>, <i>r</i>) = <i>C</i>(<i>n</i> − 1, <i>r</i> − 1) + <i>C</i>(<i>n</i> − 1, <i>r</i>)</label><label><input type="checkbox" name="q9" value="D">D．<i>n</i> 元集的 <i>r</i> 环排列数为 <i>P</i>(<i>n</i>, <i>r</i>) / <i>n</i></label></div></div><div class="task" id="q10"><p><b>10．</b><b>（多选）</b>下列哪些计数问题的答案等于 <i>C</i>(8, 3) = 56？（　　）</p><div class="options two"><label><input type="checkbox" name="q10" value="A">A．从 8 人中选 3 人组成无职务区分的小组</label><label><input type="checkbox" name="q10" value="B">B．方程 <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 5 的非负整数解数</label><label><input type="checkbox" name="q10" value="C">C．5 颗不同颜色的球放入 4 个不同盒子（可空）</label><label><input type="checkbox" name="q10" value="D">D．5 个 1 与 3 个 0 排成一行的不同序列数</label></div></div><div class="task" id="q11"><p><b>11．</b><b>（多选）</b>设 <i>p</i> 为素数，考察多项式展开 (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub>)<sup><i>p</i></sup>，下列说法正确的有（　　）</p><div class="options two"><label><input type="checkbox" name="q11" value="A">A．所有多项式系数之和为 3<sup><i>p</i></sup></label><label><input type="checkbox" name="q11" value="B">B．由展开式可推出 <i>p</i> | (3<sup><i>p</i></sup> − 1)</label><label><input type="checkbox" name="q11" value="C">C．展开式共有 <i>C</i>(<i>p</i> + 2, 2) 个不同的项</label><label><input type="checkbox" name="q11" value="D">D．除 <i>x</i><sub>1</sub><sup><i>p</i></sup>、<i>x</i><sub>2</sub><sup><i>p</i></sup>、<i>x</i><sub>3</sub><sup><i>p</i></sup> 外，其余多项式系数皆被 <i>p</i> 整除</label></div></div><div class="actions"><button id="score">核对第 1–11 题</button><span id="marks" role="status"></span></div><footer>7　/　10</footer></section>
+<section id="s8" data-title="8　易错训练 12–18"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=15">第 10 讲　基本组合计数公式　｜　课件第 15–40 页</a></header><div class="task" id="q12"><p><b>12．</b><b>（填空）</b>360 的不同正因子共有 ______ 个；从 10 个不同字母中选 4 个排成圆圈，共有 ______ 种不同环排列。</p></div><div class="task" id="q13"><p><b>13．</b><b>（判断）</b>把 8 颗相同的球放进 3 个有编号的盒子，要求每盒非空，方案数为 <i>C</i>(10, 2)。（　　）请给出理由或反例。</p></div><div class="task" id="q14"><p><b>14．</b><b>（填空）</b>(<i>x</i> + 2<i>y</i> − <i>z</i>)<sup>4</sup> 展开式中所有项的系数之和为 ______，含 <i>x</i>²<i>yz</i> 项的系数为 ______。</p></div><div class="task" id="q15"><p><b>15．</b><b>（计算）</b>长度 13 的二进制串中恰有 5 个 1 和 8 个 0。若要求任意两个 1 不相邻，且首尾两位不同时为 1，共有多少串？</p><textarea class="work" style="--space:96px" id="w15" aria-label="第15题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q16"><p><b>16．</b><b>（计算）</b>9 本不同的书中有 4 本红皮书、5 本白皮书，全部排成一排。<p>（1）若白皮书必须全部放在一起，有多少种排法？</p><p>（2）若红皮书与白皮书必须逐本相间，有多少种排法？</p></p><textarea class="work" style="--space:100px" id="w16" aria-label="第16题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q17"><p><b>17．</b><b>（证明）</b>设 <i>n</i> ≥ 2，将 1, …, <i>n</i> 的全部 <i>n</i>! 个排列各写一次。若较大的数排在较小的数之前，两者构成一个<b>逆序对</b>。<p>（1）固定任意两个不同的数 <i>a</i> &gt; <i>b</i>，用一一对应证明：恰好有一半的排列中 <i>a</i> 排在 <i>b</i> 之前。</p><p>（2）求全部 <i>n</i>! 个排列的逆序对总数，以及每个排列的平均逆序对数。</p></p><textarea class="work" style="--space:106px" id="w17" aria-label="第17题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><div class="task" id="q18"><p><b>18．</b><b>（选做）</b>用多项式定理证明 Fermat 小定理：若 <i>p</i> 为素数，<i>n</i> 为正整数，则 <i>p</i> | (<i>n<sup>p</sup></i> − <i>n</i>)。请写清多项式系数的整除性引理与展开代入步骤。</p><textarea class="work" style="--space:112px" id="w18" aria-label="第18题作答" placeholder="在这里写下解题过程，打印时此处留白"></textarea></div><footer>8　/　10</footer></section>
+<section id="s9" data-title="9　对点训练解析"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=13">第 10 讲　基本组合计数公式　｜　课件第 13–38 页</a></header><div class="answer"><h2><span>参考解析</span></h2>
+<h4>一、对点训练</h4>
+<h4>1．按 0 是否在个位互斥分类</h4>
+<p>数字 0 既不能作百位又可作偶数个位，若直接先选个位再选百位，百位的可选个数会随个位是否为 0 而变，违反乘法法则独立性。故分两类：① 个位为 0：百位 4 选 1，十位 3 选 1，得 4 × 3 = 12 个；② 个位为 2 或 4（2 种）：百位不能为 0 有 3 种，十位余 3 种，得 2 × 3 × 3 = 18 个。合计 12 + 18 = 30 个。</p>
+<h4>2．环排列与捆绑法</h4>
+<p>（1）6 位同学围坐圆桌，全环排列数为 (6 − 1)! = 5! = 120 种。</p>
+<p>（2）把甲、乙捆绑看作 1 个整体，与其余 4 人共 5 个整体围成一圈，有 (5 − 1)! = 24 种；再考虑甲、乙在整体内部的左右顺序有 2! = 2 种。由乘法法则，共有 24 × 2 = 48 种。</p>
+<h4>3．有序分组与无序均匀分组</h4>
+<p>（1）三个站点有编号，依次选人：<i>C</i>(6, 2) · <i>C</i>(4, 2) · <i>C</i>(2, 2) = 15 × 6 × 1 = 90 种。</p>
+<p>（2）三个无编号小组人数相同，上述选法把每一种无序分组重复计了 3! = 6 次，故除以 3! 得 90 ÷ 6 = 15 种。</p>
+<h4>4．分清球盒是否相同及空盒限制</h4>
+<p>（1）同球入异盒且允许空盒，对应 <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 8 的非负整数解，有 <i>C</i>(8 + 3 − 1, 8) = <i>C</i>(10, 2) = 45 种。</p>
+<p>（2）每盒至少 1 颗，在 8 颗弹珠形成的 7 个内部空隙中选 2 个插隔板，有 <i>C</i>(7, 2) = 21 种。</p>
+<p>（3）弹珠互异且允许空盒，每颗弹珠独立选 3 个盒子之一，共 3⁸ = 6561 种。</p>
+<h4>5．重复度不足用补集扣除</h4>
+<p>若 <i>a</i> 充足，从 3 类元素中取 4 个的无序组合数为 <i>C</i>(3 + 4 − 1, 4) = <i>C</i>(6, 2) = 15 种。其中 <i>a</i> 超过 2 个（即 <i>a</i> 至少取 3 个）的违例情形：先取 3 个 <i>a</i>，余下 1 个任取 <i>a</i>、<i>b</i>、<i>c</i> 之一，有 <i>C</i>(3 + 1 − 1, 1) = 3 种。作差得 15 − 3 = 12 种。</p>
+<h4>6．多项式展开三问对照</h4>
+<p>（1）不同项数即 <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + <i>n</i><sub>3</sub> = 5 的非负整数解数 <i>C</i>(5 + 3 − 1, 5) = <i>C</i>(7, 2) = 21。</p>
+<p>（2）<i>x</i>²<i>y</i>²<i>z</i> 的系数为 [5! / (2! 2! 1!)] · 1² · (−2)² · 3¹ = 30 × 4 × 3 = 360。</p>
+<p>（3）令 <i>x</i> = <i>y</i> = <i>z</i> = 1，所有项系数和为 (1 − 2 + 3)<sup>5</sup> = 2<sup>5</sup> = 32。</p></div><footer>9　/　10</footer></section>
+<section id="s10" data-title="10　易错训练解析"><header><strong>离散数学　知识清单</strong><a href="../离散数学/10.基本组合计数公式.pdf#page=13">第 10 讲　基本组合计数公式　｜　课件第 13–40 页</a></header><div class="answer"><h2><span>参考解析</span></h2>
+<h4>二、易错训练</h4>
+<p><b>1–8 题</b>　1．C　　2．B　　3．B　　4．C　　5．A　　6．C　　7．C　　8．D</p>
+<p><b>1．</b>首位可为 0 且允许重复，前两位各 6 种，末位取 {0, 2, 4} 有 3 种，共 6 × 6 × 3 = 108 种。</p>
+<p><b>2．</b>5 人全环排列数为 (5 − 1)! = 24 种。</p>
+<p><b>3．</b>6 个字母中 M、A 各 2 个，T、H 各 1 个，多重集全排列为 6! / (2! 2! 1! 1!) = 180。</p>
+<p><b>4．</b>非负整数解数为 <i>C</i>(6 + 4 − 1, 6) = <i>C</i>(9, 3) = 84。　<b>5．</b>正整数解数为 <i>C</i>(6 − 1, 4 − 1) = <i>C</i>(5, 3) = 10。</p>
+<p><b>6．</b>同球入异盒（可空），方案数为 <i>C</i>(7 + 3 − 1, 7) = <i>C</i>(9, 2) = 36。</p>
+<p><b>7．</b>展开不同项数为 <i>C</i>(5 + 4 − 1, 5) = <i>C</i>(8, 3) = 56。</p>
+<p><b>8．</b><i>C</i>(5, 3) · 2³ · (−1)² = 10 × 8 × 1 = 80。</p>
+<p><b>9．ABC。</b>A、B、C 均为集合排列组合基本性质；D 错在分母应为 <i>r</i> 而非 <i>n</i>。</p>
+<p><b>10．ABD。</b>A、B、D 均等于 <i>C</i>(8, 3) = 56；C 中球互异，每球 4 种选法，共 4<sup>5</sup> = 1024 种。</p>
+<p><b>11．ACD。</b>系数和为 3<sup><i>p</i></sup>，不同项数为 <i>C</i>(<i>p</i> + 3 − 1, <i>p</i>) = <i>C</i>(<i>p</i> + 2, 2)，除 3 个系数为 1 的项外其余均被 <i>p</i> 整除，故应推出 <i>p</i> | (3<sup><i>p</i></sup> − 3)，B 错误。</p>
+<p><b>12．</b>360 = 2³ × 3² × 5¹，正因子有 4 × 3 × 2 = 24 个；4 环排列有 <i>P</i>(10, 4) / 4 = 1260 种。</p>
+<p><b>13．</b>错误。<i>C</i>(10, 2) 允许空盒；每盒非空时只在 7 个内部空隙选 2 个插板，共 <i>C</i>(7, 2) = 21 种。</p>
+<p><b>14．</b>令 <i>x</i> = <i>y</i> = <i>z</i> = 1 得系数和 (1 + 2 − 1)<sup>4</sup> = 16；<i>x</i>²<i>yz</i> 系数为 [4! / (2! 1! 1!)] · 2 · (−1) = −24。</p>
+<p><b>15．</b>8 个 0 形成 9 个空隙（含两端），任选 5 个空隙放 1 有 <i>C</i>(9, 5) = 126 串；扣去首尾空隙都被选（余 7 个内部空隙选 3 个）的 <i>C</i>(7, 3) = 35 串，得 126 − 35 = 91 串。</p>
+<p><b>16．</b>（1）5 本白书捆绑为 1 个整体，与 4 本红书全排列 5!，白书内部 5!，共 5! · 5! = 14400 种。（2）位置必为“白红白红白红白红白”，白书 5!、红书 4!，共 5! · 4! = 2880 种。</p>
+<p><b>17．</b>（1）对任一排列互换 <i>a</i> 与 <i>b</i> 的位置，即在“<i>a</i> 在 <i>b</i> 前”与“<i>b</i> 在 <i>a</i> 前”两类排列间建立双射，故各占 <i>n</i>! / 2 个。（2）共有 <i>C</i>(<i>n</i>, 2) 对数，每对贡献 <i>n</i>! / 2 次逆序，总数为 <i>C</i>(<i>n</i>, 2) · <i>n</i>! / 2 = <i>n</i>(<i>n</i> − 1)<i>n</i>! / 4；除以 <i>n</i>! 得平均逆序对数 <i>n</i>(<i>n</i> − 1) / 4。</p>
+<p><b>18．</b>先证引理：若多项式系数 <i>p</i>! / (<i>k</i><sub>1</sub>!…<i>k<sub>n</sub></i>!) ≠ 1，则各 <i>k<sub>i</sub></i> &lt; <i>p</i>，分母不含素因子 <i>p</i>，故整除 (<i>p</i> − 1)!，从而 <i>p</i> 整除该系数。在 (<i>x</i><sub>1</sub> + … + <i>x<sub>n</sub></i>)<sup><i>p</i></sup> 展开式中令各 <i>x<sub>i</sub></i> = 1，得 <i>n<sup>p</sup></i> = Σ <i>p</i>! / (<i>k</i><sub>1</sub>!…<i>k<sub>n</sub></i>!)。右边恰有 <i>n</i> 项等于 1，其余各项皆被 <i>p</i> 整除，故 <i>p</i> | (<i>n<sup>p</sup></i> − <i>n</i>)。</p>
+<p class="screen"><a href="../university_problem_bank.html">打开题库</a>　继续练习 DM10-01、DM10-02、DM10-03、DM10-04、DM10-05、DM10-07、DM10-08。　<a href="#s1">返回知识盘点</a></p></div><footer>10　/　10</footer></section></main></div><button class="study-ui" id="topBtn" hidden aria-label="返回顶部"></button>
+<script>
+const id=x=>document.getElementById(x);
+const icons={
+ book:'M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
+ warn:'M10.4 4a1.86 1.86 0 0 1 3.2 0l8 14a1.86 1.86 0 0 1-1.6 2.8H4A1.86 1.86 0 0 1 2.4 18ZM12 9v4m0 3.5v.2',
+ edit:'M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M19 2l3 3L12 15l-4 1 1-4Z',
+ answer:'M9 18h6M10 21h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7Z',
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6ZM17 11.5h1',
+ list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+ save:'M7 18H6a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13.5-1.3A5.3 5.3 0 0 1 18 18h-1M9 14l2 2 4-4',
+ next:'M9 6l6 6-6 6',up:'M5 12l7-7 7 7M12 5v15',down:'M6 9l6 6 6-6',
+ file:'M14 2H5v20h14V7ZM14 2v6h5M9 12h6M9 16h5',
+ bank:'M4 4v16M9 4v16M14 5l5 15',
+ close:'M6 6l12 12M18 6L6 18'
+};
+const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
+const all=selector=>[...document.querySelectorAll(selector)];
+all('[data-icon]').forEach(s=>s.outerHTML=icon(s.dataset.icon));
+id('openMenu').innerHTML=icon('list');
+id('closeMenu').innerHTML=icon('close');
+id('topBtn').innerHTML=icon('up');
+id('topBtn').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+let font=17;
+try{font=Number(localStorage.getItem('dm10-size'))||17}catch{}
+function size(change){
+ font=Math.min(22,Math.max(15,font+change));
+ document.documentElement.style.setProperty('--text',font+'px');
+ id('fontSize').textContent=font;
+ id('less').disabled=font===15;
+ id('more').disabled=font===22;
+ try{localStorage.setItem('dm10-size',String(font))}catch{}
+}
+id('more').onclick=()=>size(1);id('less').onclick=()=>size(-1);size(0);
+const contents=[
+ ['book','知识盘点',['组合思维：一一对应、归纳与上下界','加法法则与乘法法则','集合的排列、环排列与组合','多重集的排列','多重集的组合与隔板法','二项式定理与多项式定理']],
+ ['warn','易错汇总',['加乘法则的适用条件','环排列去重与定基准','均匀分组消除组间次序','隔板法与空盒限制','多重集重复度不足','多项式系数与项数']],
+ ['edit','易错训练',['选择题　1–11','综合题　12–18']],
+ ['answer','参考解析',['对点训练解析','易错训练解析']]
+];
+function addLabel(el,content,tag='span'){
+ const label=document.createElement(tag);label.className='study-ui';label.innerHTML=content;el.append(label);return label
+}
+function replaceForScreen(el,html){
+ const print=document.createElement('span');print.className='print-only';
+ while(el.firstChild)print.append(el.firstChild);
+ el.append(print);return addLabel(el,html)
+}
+all('h2').forEach((h,i)=>{
+ const group=contents[Math.min(i,3)];
+ h.insertAdjacentHTML('afterbegin',icon(group[0]));
+ const link=h.closest('section').querySelector('header a').cloneNode(false);
+ link.className='source';link.target='_blank';link.rel='noopener';
+ link.innerHTML=icon('file')+'查看课件';h.append(link)
+});
+const num=n=>String(n+1).padStart(2,'0');
+all('h3').forEach((h,i)=>{
+ h.id='topic'+i;const page=h.querySelector('small').textContent.split('　');
+ const heading=replaceForScreen(h,'<em>'+num(i)+'</em><b>'+contents[0][2][i]+'</b><small class="'+(page[0]==='巩固'?'later':'')+'">'+page[0]+'</small>');
+ const ref=document.querySelector('#s1 h2 .source').cloneNode(false);
+ ref.hash='page='+page[1].match(/\d+/)[0];
+ ref.innerHTML=icon('file')+page[1];
+ heading.append(ref)
+});
+all('.error').forEach((item,i)=>{
+ item.id='err'+i;replaceForScreen(item,'<em>'+num(i)+'</em>'+item.textContent.split('　')[1]);
+});
+all('.note strong').forEach(el=>el.insertAdjacentHTML('afterbegin',icon('warn')));
+all('.example').forEach((el,i)=>{
+ const solution=el.nextElementSibling;
+ solution.id='solution'+i;
+ const button=addLabel(el,'','button');
+ button.classList.add('example-control');button.setAttribute('aria-controls',solution.id);
+ const toggle=visible=>{
+  solution.classList.toggle('hide-solution',!visible);
+  button.setAttribute('aria-expanded',String(visible));
+  button.innerHTML=(visible?'收起解析':'查看解析')+icon('down');
+ };
+ button.onclick=()=>toggle(solution.classList.contains('hide-solution'));toggle(true)
+});
+const anchors=[all('h3'),all('.error'),[id('s7'),id('s8')],[id('s9'),id('s10')]];
+let active=-1,activeGroup=-1,links=[];
+const chapters=contents.map(([name,title,entries],g)=>{
+ const chapter=document.createElement('div');chapter.className='chapter';
+ chapter.innerHTML='<button aria-expanded="false" aria-controls="unit'+g+'">'+icon(name)+title+icon('down')+'</button><div id="unit'+g+'" class="subnav" hidden></div>';
+ const button=chapter.firstChild,panel=chapter.lastChild;
+ entries.forEach((entry,n)=>{
+  const a=document.createElement('a');a.href='#'+anchors[g][n].id;
+  a.innerHTML='<em>'+num(n)+'</em>'+entry;
+  a.onclick=()=>menu(false);panel.append(a);links.push({a,g,target:anchors[g][n]})
+ });
+ const setOpen=open=>{panel.hidden=!open;button.setAttribute('aria-expanded',String(open))};
+ button.onclick=()=>setOpen(panel.hidden);id('sections').append(chapter);
+ return {chapter,setOpen}
+});
+const mq=matchMedia('(max-width:900px)');
+function menu(open){
+ document.body.classList.toggle('menu',open);
+ id('openMenu').setAttribute('aria-expanded',String(open));
+ if(open)id('closeMenu').focus();
+ else if(mq.matches && id('side').contains(document.activeElement))id('openMenu').focus({preventScroll:true});
+}
+id('openMenu').onclick=()=>menu(true);
+id('closeMenu').onclick=id('dim').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+mq.addEventListener('change',()=>menu(false));
+function update(){
+ const pos=window.scrollY,total=Math.max(document.documentElement.scrollHeight-innerHeight,1);
+ document.querySelector('.reading').style.width=(100*Math.max(0,Math.min(1,pos/total)))+'%';
+ id('topBtn').hidden=pos<450;
+ const y=mq.matches?147:178;
+ let n=0;links.forEach(({target},i)=>{if(target.getBoundingClientRect().top<=y)n=i});
+ if(pos>=total-3)n=links.length-1;
+ if(n===active)return;
+ if(active>=0)links[active].a.removeAttribute('aria-current');
+ const item=links[n];item.a.setAttribute('aria-current','location');
+ if(activeGroup!==item.g){
+  chapters.forEach(({chapter,setOpen},i)=>{chapter.classList.toggle('active',i===item.g);setOpen(i===item.g)});
+  activeGroup=item.g
+ }
+ active=n;
+}
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);addEventListener('load',update);
+update();
+for(const b of document.querySelectorAll('[data-for]')) b.onclick=()=>{const a=id(b.dataset.for);a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden));b.textContent=a.hidden?'查看解析':'收起解析'};
+const keys=['C','B','B','C','A','C','C','D','ABC','ABD','ACD'];
+id('score').onclick=()=>{
+let right=0,missing=0;
+keys.forEach((key,i)=>{
+ const t=id('q'+(i+1)),selected=[...t.querySelectorAll('input:checked')].map(el=>el.value).join('');
+ let mark=t.querySelector('.check');if(!mark){mark=document.createElement('div');mark.className='check';t.append(mark)}
+ mark.dataset.status=!selected?'missing':selected===key?'right':'wrong';
+ if(!selected){missing++;mark.textContent='尚未作答'}
+ else if(selected===key){right++;mark.textContent='正确'}
+ else mark.textContent='再想一想。参考答案为 '+key+'，详见第 10 页。'
+});
+id('marks').textContent='答对 '+right+' 题，未答 '+missing+' 题。'
+};
+for(const n of [12,13,14]){const t=document.createElement("textarea");t.className="work short screen";t.id="w"+n;t.setAttribute("aria-label","第"+n+"题作答");t.placeholder="写下答案"+(n===13?"和理由":"");id("q"+n).append(t)}
+const fields=[...document.querySelectorAll('textarea,input')],storage='dm10-handout-v2';
+function save(){updateProgress();try{localStorage.setItem(storage,JSON.stringify(fields.map(e=>e.tagName==='INPUT'?e.checked:e.value)))}catch{id('autosave').textContent='存储不可用，仅当前页面有效'}}
+try{let data=JSON.parse(localStorage.getItem(storage)||'[]');fields.forEach((e,i)=>{if(e.tagName==='INPUT')e.checked=!!data[i];else e.value=data[i]||''})}catch{}
+fields.forEach(e=>e.addEventListener('input',()=>{save();if(e.tagName==='INPUT'){e.closest('.task').querySelector('.check')?.remove();id('marks').textContent=''}}))
+function updateProgress(){
+ const written=all('textarea').filter(t=>t.value.trim().length).length;
+ const chosen=new Set(all('.options input:checked').map(el=>el.name)).size;
+ id('count').textContent=(written+chosen)+' / 24';
+ id('bar').style.width=(written+chosen)*100/24+'%';
+}
+updateProgress();
+</script></body></html>

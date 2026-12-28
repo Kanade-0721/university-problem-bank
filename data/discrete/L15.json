@@ -1,0 +1,149 @@
+[
+  {
+    "id": "DM15-01",
+    "type": "选择题",
+    "title": "哪句话有确定真值",
+    "topics": [
+      "命题",
+      "开放语句"
+    ],
+    "difficulty": "基础",
+    "page": 8,
+    "ref": "ls",
+    "origin": "习题改编",
+    "location": "命题的判断与分类",
+    "statementZh": "下列哪一项是命题？",
+    "solution": "C。第三句为假，例如 4 不是素数，但它是有确定真值的陈述句。",
+    "options": [
+      "请关闭投影仪。",
+      "$x+2=5$，其中 $x$ 未指定且未量化。",
+      "每个大于 2 的偶数都是素数。",
+      "今天有作业吗？"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "DM15-02",
+    "type": "判断题",
+    "title": "蕴含真时的前件",
+    "topics": [
+      "蕴含",
+      "真值"
+    ],
+    "difficulty": "基础",
+    "page": 16,
+    "ref": "lc",
+    "origin": "习题改编",
+    "location": "第5题",
+    "statementZh": "若 $p\\to q$ 为真且 $q$ 为真，则 $p$ 必为真。",
+    "solution": "错误。取 $p=0,q=1$，两个条件都成立，但 $p$ 为假。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM15-03",
+    "type": "填空题",
+    "title": "公式有几层",
+    "topics": [
+      "公式层次",
+      "合式公式"
+    ],
+    "difficulty": "基础",
+    "page": 27,
+    "ref": "ls",
+    "origin": "考点拓展",
+    "location": "公式的构成",
+    "statementZh": "规定原子层次为 0，每次联结取直接子公式层次最大值加 1。$\\neg(p\\to(q\\vee\\neg r))$ 的层次为 ____。",
+    "solution": "4。从 $\\neg r$ 开始，自内向外依次是 1、2、3、4 层。"
+  },
+  {
+    "id": "DM15-04",
+    "type": "选择题",
+    "title": "必要条件的方向",
+    "topics": [
+      "必要条件",
+      "符号化"
+    ],
+    "difficulty": "中等",
+    "page": 18,
+    "ref": "ls",
+    "origin": "习题改编",
+    "location": "命题符号化",
+    "statementZh": "令 $p$ 表示已注册，$q$ 表示能选课，$r$ 表示已缴费。“只有已注册且已缴费，才能选课”应写成哪一式？",
+    "solution": "B。能选课意味着两项条件都满足。题干未说两项满足后就一定能选课。",
+    "options": [
+      "$(p\\wedge r)\\to q$",
+      "$q\\to(p\\wedge r)$",
+      "$q\\leftrightarrow(p\\wedge r)$",
+      "$q\\to(p\\vee r)$"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "DM15-05",
+    "type": "计算题",
+    "title": "真值表与公式分类",
+    "topics": [
+      "真值表",
+      "可满足性"
+    ],
+    "difficulty": "中等",
+    "page": 29,
+    "ref": "lc",
+    "origin": "习题改编",
+    "location": "第5(d)题",
+    "statementZh": "按 $00,01,10,11$ 的顺序求 $(p\\vee q)\\to(p\\wedge q)$ 的真值列，列出全部成假赋值并判定公式类型。",
+    "solution": "真值列是 $1,0,0,1$。恰有一项为真时前件真而后件假，即 01、10。公式可满足但不是重言式。"
+  },
+  {
+    "id": "DM15-06",
+    "type": "计算题",
+    "title": "三条约束能否同时成立",
+    "topics": [
+      "相容性",
+      "赋值"
+    ],
+    "difficulty": "中等",
+    "page": 28,
+    "ref": "lc",
+    "origin": "习题改编",
+    "location": "第3题",
+    "statementZh": "系统须同时满足 $p\\leftrightarrow q$、$q\\to r$、$\\neg p\\vee\\neg r$。求所有满足约束的三元赋值。",
+    "solution": "若 $p=1$，则 $q=r=1$，第三式为假。若 $p=0$，则 $q=0$，此时 $r$ 任取。答案为 $000,001$。"
+  },
+  {
+    "id": "DM15-07",
+    "type": "证明题",
+    "title": "逆否与逆命题",
+    "topics": [
+      "逆否命题",
+      "重言式"
+    ],
+    "difficulty": "中等",
+    "page": 32,
+    "ref": "lc",
+    "origin": "习题改编",
+    "location": "第5(e)题",
+    "statementZh": "用蕴含式成假的条件证明 $(p\\to q)\\leftrightarrow(\\neg q\\to\\neg p)$ 是重言式，并说明换成逆命题后是否仍成立。",
+    "solution": "两侧恰在 $p=1,q=0$ 时同为假，其余情形同为真。若右侧换成 $q\\to p$，取 $p=0,q=1$，左真右假，所得等价式不再恒真。"
+  },
+  {
+    "id": "DM15-08",
+    "type": "计算题",
+    "title": "等价联结词的真假",
+    "topics": [
+      "等价",
+      "真值"
+    ],
+    "difficulty": "中等",
+    "page": 19,
+    "ref": "n15",
+    "origin": "习题改编",
+    "location": "Problem 2",
+    "statementZh": "分别判断三句的真值，并写出每句两侧的真值对。① $5<3$ 当且仅当 9 是偶数。② 7 是素数当且仅当 $2^3=6$。③ 空集是有限集当且仅当 $0!=1$。",
+    "solution": "① 两侧为 $(0,0)$，等价式真。② 为 $(1,0)$，等价式假。③ 为 $(1,1)$，等价式真。等价联结词比较两侧真值是否相同，不要求两侧有因果关系。"
+  }
+]
